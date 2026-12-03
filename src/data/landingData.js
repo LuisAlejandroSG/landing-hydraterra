@@ -1,89 +1,307 @@
+// Fuente de verdad oficial Andes GreenTech SpA & HydraTerra® (Ficha Técnica v2.0 — Mayo 2026)
+
+export const companyInfo = {
+  name: "Andes GreenTech SpA",
+  brand: "Andes GreenTech",
+  productBrand: "HydraTerra®",
+  tagline: "Ciencia aplicada. Productos reales.",
+  patent: "PCT/CL2023/050098",
+  address: "Colo Colo 222 Of. 205, Concepción, Chile",
+  city: "Concepción, Chile",
+  region: "Región del Biobío",
+  email: "contacto@andesgreentech.cl",
+  phoneDisplay: "+56 9 7861 0220",
+  phoneHref: "tel:+56978610220",
+  whatsappNumber: "56978610220",
+  whatsappUrl: "https://wa.me/56978610220",
+  instagram: "@hydraterracl",
+  instagramUrl: "https://www.instagram.com/hydraterracl",
+  linkedinUrl: "https://www.linkedin.com/company/andesgreentech",
+  website: "https://andesgreentech.cl",
+  web3formsKey: "c1167fba-2a86-49ec-aaf5-26cf4c59dc71",
+};
+
+export const navigationConfig = {
+  mainLinks: [
+    { name: "Inicio", href: "/" },
+    { name: "Nosotros", href: "/nosotros" },
+    { name: "Servicios", href: "/servicios" },
+    { name: "HydraTerra", href: "/hydraterra", highlight: true },
+  ],
+  hydraterraAnchors: [
+    { name: "¿Cómo funciona?", href: "#como-funciona" },
+    { name: "¿Cómo se usa?", href: "#como-se-usa" },
+    { name: "Aplicaciones", href: "#usos" },
+    { name: "Ciencia y Datos", href: "#resultados" },
+    { name: "Fichas PDF", href: "#documentacion" },
+  ],
+  footerServices: [
+    { name: "Desarrollo de biopolímeros", href: "/servicios#biotecnologia" },
+    { name: "Consultoría técnico-científica", href: "/servicios#consultoria" },
+    { name: "I+D Aplicada y formulación", href: "/servicios#investigacion" },
+    { name: "Capacitación y transferencia", href: "/servicios#capacitacion" },
+  ],
+};
+
+export const officialProducts = {
+  hydraterra: {
+    id: "hydraterra",
+    name: "HydraTerra®",
+    subtitle: "Retenedor de humedad inteligente de origen vegetal",
+    tagline: "La forma inteligente de regar.",
+    category: "Bioestimulante No Microbiano",
+    presentation: "250 g",
+    presentationDetail: "Doypack Kraft con ventana de control (y formatos agrícolas a pedido)",
+    absorption: "Hasta 300× p/p",
+    persistence: "Hasta ~30 días",
+    ph: "5,79",
+    ec: "3,52 mS/cm",
+    bulkDensity: "311,3 g/L",
+    organicMatter: "66,4%",
+    shelfLife: "24 meses",
+    patent: "PCT/CL2023/050098",
+    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+    image: "/images/pack-hydraterra-250g.jpg",
+    fallbackImage: "/images/hydraterra-bag-250g.png",
+    composition: [
+      {
+        component: "Polisacáridos de origen vegetal",
+        percentage: "99,2%",
+        role: "Éteres de celulosa superabsorbentes de origen vegetal. Constituyen la matriz de retención y liberación hídrica controlada.",
+      },
+      {
+        component: "Materia orgánica total",
+        percentage: "66,4%",
+        role: "Carbono orgánico funcional de origen vegetal. Se integra al suelo al biodegradarse el producto.",
+      },
+      {
+        component: "Ácidos orgánicos naturales",
+        percentage: "0,8%",
+        role: "Compuestos quelantes y reticulantes de ocurrencia natural.",
+      },
+    ],
+  },
+};
+
+export const dosageTable = [
+  {
+    id: "maceteros",
+    label: "Maceteros y plantas de hogar",
+    unit: "maceteros",
+    min: 2,
+    max: 10,
+    unitLabel: "g/macetero",
+    notes: "Mezclar en el sustrato previo a la plantación o incorporar alrededor del sistema radicular.",
+  },
+  {
+    id: "cesped",
+    label: "Césped y áreas verdes",
+    unit: "m²",
+    min: 30,
+    max: 50,
+    unitLabel: "g/m²",
+    notes: "Incorporar al suelo antes de la siembra o previo a la instalación de césped en rollo.",
+  },
+  {
+    id: "viveros",
+    label: "Viveros (plantines en bandeja)",
+    unit: "litros de sustrato",
+    min: 5,
+    max: 10,
+    unitLabel: "g/L sustrato",
+    notes: "Mezclar homogéneamente con el sustrato previo al llenado de bandejas.",
+  },
+  {
+    id: "hortalizas",
+    label: "Hortalizas (cebolla, tomate, lechuga)",
+    unit: "plantas",
+    min: 0.3,
+    max: 0.5,
+    unitLabel: "g/planta",
+    notes: "Aplicar directamente al hoyo de plantación durante el trasplante.",
+  },
+  {
+    id: "frutales",
+    label: "Árboles frutales",
+    unit: "árboles",
+    min: 30,
+    max: 150,
+    unitLabel: "g/planta",
+    notes: "Aplicar al hoyo de plantación o mediante drench localizado. Dosis mayor para árboles adultos.",
+  },
+  {
+    id: "forestal",
+    label: "Forestal (pino, eucaliptus, nativo)",
+    unit: "plantas",
+    min: 1,
+    max: 2,
+    unitLabel: "g/planta",
+    notes: "Aplicar directamente al hoyo de plantación o vía drench en el momento del establecimiento.",
+  },
+  {
+    id: "extensivos",
+    label: "Cultivos extensivos (papa, trigo)",
+    unit: "hectáreas",
+    min: 20000,
+    max: 40000,
+    unitLabel: "kg/ha",
+    displayRange: "20 – 40 kg/ha",
+    notes: "Aplicar al surco o mezclar con el suelo previo o durante la siembra. Ajustar según textura del suelo.",
+  },
+];
+
 export const docContent = {
   "ficha-agricola": {
-    badge: "Ficha Técnica Oficial",
-    title: "Ficha Técnica HydraTerra — Línea Agrícola",
-    body: `
-      <p><strong>Composición:</strong> Polímero superabsorbente a base de polisacáridos vegetales reticulados (100% libre de acrilamida y derivados del petróleo).</p>
-      <p><strong>Capacidad de retención:</strong> Hasta 280 - 300 ml de agua por gramo en agua destilada; 120 - 160 ml/g en soluciones nutritivas de suelo.</p>
-      <p><strong>Granulometría:</strong> Polvo granular 0.8 – 2.0 mm para rápida hidratación en surco y franja de riego.</p>
-      <p><strong>Vida útil activa en suelo:</strong> 24 a 36 meses antes de su biodegradación microbiológica completa.</p>
-      <p><strong>Efecto en fertilización:</strong> Disminuye la lixiviación de nitrógeno y fósforo, reteniéndolos en la rizosfera.</p>
-    `,
+    badge: "Ficha Técnica Oficial v2.0",
+    title: "Ficha Técnica HydraTerra® — 250 g",
+    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+    sections: [
+      {
+        label: "Identificación y Patente",
+        text: "Bioestimulante No Microbiano fabricado en Chile por Andes GreenTech SpA. Protegido por Patente Internacional PCT/CL2023/050098.",
+      },
+      {
+        label: "Composición Oficial",
+        text: "99,2% polisacáridos de origen vegetal (éteres de celulosa superabsorbentes) + 0,8% ácidos orgánicos naturales (66,4% materia orgánica total). 100% libre de acrilatos, polímeros petroquímicos y microplásticos.",
+      },
+      {
+        label: "Desempeño Hídrico",
+        text: "Absorbe hasta 300× su peso en agua (p/p) manteniendo humedad disponible estable en la zona radicular durante hasta ~30 días entre riegos.",
+      },
+      {
+        label: "Propiedades Físico-Químicas",
+        text: "pH (1% p/v): 5,79 · Conductividad eléctrica: 3,52 mS/cm · Densidad aparente: 311,3 g/L · Clasificación DS 57/2019 / NCh 2245: No peligroso.",
+      },
+      {
+        label: "Pre-hidratación y Almacenamiento",
+        text: "Mezclar hasta 1 g por 300 mL de agua limpia (usar antes de 24 horas). Vida útil en envase original cerrado: 24 meses.",
+      },
+    ],
   },
   "ficha-jardin": {
     badge: "Guía Casa & Jardín",
-    title: "Ficha Técnica — Huerto, Macetas y Césped",
-    body: `
-      <p><strong>Macetas nuevas:</strong> Mezclar 2.5 g (1 cucharadita rasa) por cada litro de tierra o sustrato antes de plantar.</p>
-      <p><strong>Plantas ya establecidas:</strong> Hacer 3-4 punciones verticales de 10-15 cm de profundidad en el sustrato, introducir el producto seco y regar abundantemente dos veces con intervalo de 30 minutos.</p>
-      <p><strong>Césped y prados:</strong> 30 a 50 g/m² incorporados en los primeros 10 cm previo a la siembra o instalación de palmetas.</p>
-      <p><strong>Seguridad:</strong> Producto no tóxico, pH neutro (6.5 - 7.2), 100% inocuo para niños, mascotas y lombrices.</p>
-    `,
+    title: "Guía de Dosificación — Maceteros, Huerto y Césped",
+    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+    sections: [
+      {
+        label: "Maceteros",
+        text: "Incorporar 2 a 10 g por macetero mezclados en el sustrato previo a la plantación o alrededor del sistema radicular.",
+      },
+      {
+        label: "Hortalizas de huerto",
+        text: "0,3 a 0,5 g por planta aplicados directamente en el hoyo de plantación durante el trasplante.",
+      },
+      {
+        label: "Césped y áreas verdes",
+        text: "30 a 50 g/m² incorporados al suelo antes de la siembra o previo a la instalación de césped en rollo.",
+      },
+      {
+        label: "Inocuidad",
+        text: "No considerado peligroso para la salud humana (DS 57/2019 / NCh 2245), libre de microplásticos y sin períodos de carencia.",
+      },
+    ],
   },
-  ecopote: {
-    badge: "Innovación Forestal",
-    title: "Eco-Pote HydraTerra",
-    body: `
-      <p><strong>Descripción:</strong> Contenedor celulósico biodegradable pre-dosificado con matriz activa de hidrogel HydraTerra.</p>
-      <p><strong>Aplicación:</strong> Diseñado para reforestación nativa y plantación en laderas de secano de difícil acceso, entregando humedad continua durante la primera temporada estival crítica.</p>
-      <p><strong>Biodegradabilidad:</strong> El pote se integra al suelo en 6 a 12 meses transformándose en materia orgánica nutritiva.</p>
-    `,
+  "ficha-viveros": {
+    badge: "Guía Agro, Viveros y Forestal",
+    title: "Dosis para Cultivos, Frutales, Viveros y Forestación",
+    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+    sections: [
+      {
+        label: "Viveros (bandejas)",
+        text: "5 a 10 g/L de sustrato mezclados homogéneamente previo al llenado de bandejas.",
+      },
+      {
+        label: "Árboles frutales",
+        text: "30 a 150 g/planta aplicados al hoyo de plantación o mediante drench localizado.",
+      },
+      {
+        label: "Forestal y cultivos extensivos",
+        text: "1 a 2 g/planta en establecimiento forestal y 20 a 40 kg/ha en cultivos extensivos.",
+      },
+    ],
   },
   flyer: {
-    badge: "Folleto Comercial",
-    title: "Flyer Corporativo HydraTerra",
-    body: `
-      <p><strong>Resumen Ejecutivo:</strong> Comparativa técnica de ahorro hídrico (-60% frecuencia de riego), reducción de consumo energético en bombeo y aumento comprobado de prendimiento radicular en campo.</p>
-      <p><strong>Formatos comerciales:</strong> Doypack 250g con cierre hermético, Bolsa 1 Kg, Saco 5 Kg y Saco Industrial 25 Kg.</p>
-      <p><strong>Certificaciones:</strong> Ensayos agronómicos certificados y análisis libre de residuos ecotóxicos.</p>
-    `,
+    badge: "Resumen Técnico-Comercial",
+    title: "Propiedad Intelectual e Inocuidad HydraTerra®",
+    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+    sections: [
+      {
+        label: "Presentación Oficial",
+        text: "HydraTerra® 250 g (hasta 300× absorción, ~30 días de estabilidad hídrica) y formatos para proyectos agrícolas a pedido.",
+      },
+      {
+        label: "Respaldo Científico",
+        text: "Desarrollado en Concepción, Chile por Andes GreenTech SpA bajo Patente Internacional PCT/CL2023/050098.",
+      },
+    ],
   },
 };
 
 export const videoContent = {
   animacion: {
-    badge: "Simulación Interactiva",
-    title: "Ciclo de Absorción y Biodegradación HydraTerra",
-    body: `
-      <div class="space-y-2.5">
-        <div class="p-3 rounded-lg bg-[#58A646]/15 border border-[#58A646]/30">
-          <strong class="text-[#154726] block text-xs font-bold mb-0.5">Fase 1: Captura Hídrica (0 - 45 min)</strong>
-          <span class="text-[#2C5E4F] text-[11px]">Los gránulos poliméricos secos absorben el agua de riego o precipitación multiplicando su volumen hasta 300 veces, formando perlas de gel ricas en agua y minerales.</span>
-        </div>
-        <div class="p-3 rounded-lg bg-[#3FA9D6]/15 border border-[#3FA9D6]/30">
-          <strong class="text-[#154726] block text-xs font-bold mb-0.5">Fase 2: Entrega Osmótica Inteligente</strong>
-          <span class="text-[#2C5E4F] text-[11px]">Las raíces y pelos absorbentes succionan gradualmente solo el agua que necesitan según el gradiente hídrico, manteniendo oxigenación y evitando encharcamientos o asfixia.</span>
-        </div>
-        <div class="p-3 rounded-lg bg-[#D4A843]/20 border border-[#D4A843]/40">
-          <strong class="text-[#154726] block text-xs font-bold mb-0.5">Fase 3: Bio-integración al Suelo</strong>
-          <span class="text-[#2C5E4F] text-[11px]">Al cumplir su ciclo de vida útil (2 a 3 años), los microorganismos benéficos del suelo degradan la estructura transformándola en CO₂, agua y humus nutritivo enriquecedor.</span>
-        </div>
-      </div>
-    `,
+    badge: "Ciclo de Acción en Rizosfera",
+    title: "Absorción, Estabilidad Hídrica y Biodegradación HydraTerra®",
+    phases: [
+      {
+        title: "Etapa 1: Captura Hídrica (Hasta 300× p/p)",
+        text: "Al contacto con el agua de riego o lluvia, la matriz de éteres de celulosa vegetal se hidrata formando un reservorio en gel que frena las pérdidas por drenaje rápido y evaporación.",
+        tone: "green",
+      },
+      {
+        title: "Etapa 2: Liberación Gradual (Hasta ~30 días)",
+        text: "Entrega humedad estable según la demanda de la planta sin reemplazar el programa de riego, ampliando la ventana de agua útil en la rizosfera.",
+        tone: "blue",
+      },
+      {
+        title: "Etapa 3: Biodegradación 100% en Carbono Orgánico",
+        text: "Al concluir su ciclo funcional, se biodegrada completamente aportando 66,4% de materia orgánica funcional de origen vegetal al suelo, sin microplásticos ni residuos persistentes.",
+        tone: "gold",
+      },
+    ],
   },
   "ensayo-campo": {
-    badge: "Galería Multimedia",
-    title: "Hidratación de Gel en Plantación de Paltos",
-    body: `<p>Registro en terreno en el Valle de Quillota: aplicación de 12 gramos de HydraTerra pre-hidratado por planta en establecimiento de paltos Hass sobre camellón, logrando reducir los riegos semanales a la mitad durante el verano y reduciendo la caída fisiológica de flores.</p>`,
+    badge: "Validación Agronómica",
+    title: "Establecimiento de Cultivos con HydraTerra®",
+    sections: [
+      {
+        text: "Aplicación en hoyo de plantación y vía drench localizado en cultivos agrícolas y frutales para estabilizar la humedad radicular durante la etapa crítica de prendimiento.",
+      },
+    ],
   },
   "comparativa-riego": {
-    badge: "Evidencia Agronómica",
-    title: "Desarrollo Radicular a los 45 Días",
-    body: `<p>Comparación visual entre testigo y cultivo tratado con HydraTerra: se registra un incremento del 65% en biomasa de raíces secundarias y abundantes pelos absorbentes firmemente adheridos a las micro-perlas de hidrogel.</p>`,
+    badge: "Evidencia de Laboratorio",
+    title: "Comparativa de Retención Hídrica en Sustrato",
+    sections: [
+      {
+        text: "Ensayo comparativo entre suelo testigo sin aditivos y sustrato con biopolímero superabsorbente vegetal HydraTerra®, evidenciando mayor estabilidad de agua útil en la rizosfera.",
+      },
+    ],
   },
   laboratorio: {
-    badge: "Laboratorio I+D",
-    title: "Prueba de Hinchamiento 300x en Timelapse",
-    body: `<p>Ensayo gravimétrico en laboratorio Andes GreenTech demostrando la extraordinaria velocidad de absorción y la elasticidad estructural del gel tras múltiples ciclos sucesivos de deshidratación y rehidratación forzada.</p>`,
+    badge: "Laboratorio I+D Concepción",
+    title: "Prueba de Pre-hidratación 300× (1 g en 300 mL)",
+    sections: [
+      {
+        text: "Ensayo gravimétrico en laboratorio Andes GreenTech demostrando la formación de gel homogéneo de origen 100% vegetal sin polímeros sintéticos derivados del petróleo.",
+      },
+    ],
   },
   reforestacion: {
-    badge: "Caso de Éxito Forestal",
-    title: "Reforestación de Bosque Esclerófilo",
-    body: `<p>Proyecto piloto de restauración ecológica con especies nativas protegidas (Quillay, Peumo, Espino y Molle) con una tasa histórica de 92% de sobrevivencia al primer verano sin requerir riego de soporte con camión aljibe.</p>`,
+    badge: "Aplicación Forestal y Viveros",
+    title: "Establecimiento en Plantaciones y Viveros",
+    sections: [
+      {
+        text: "Uso de 1–2 g/planta en establecimiento forestal y 5–10 g/L de sustrato en bandejas de vivero para reducir mortalidad por estrés hídrico en trasplante y transporte.",
+      },
+    ],
   },
   "huerto-urbano": {
-    badge: "Tutorial Casa & Jardín",
-    title: "Aplicación en Macetas y Huertos Urbanos",
-    body: `<p>Guía práctica audiovisual de 1 minuto para preparar sustrato enriquecido con HydraTerra en almácigos de tomates, albahaca y plantas de balcón sometidas a radiación solar intensa.</p>`,
+    badge: "Casa & Jardín",
+    title: "Aplicación Práctica en Maceteros y Césped",
+    sections: [
+      {
+        text: "Dosificación oficial de 2–10 g por macetero y 30–50 g/m² en césped y áreas verdes para mantener plantas más sanas y espaciar la frecuencia de riego.",
+      },
+    ],
   },
 };

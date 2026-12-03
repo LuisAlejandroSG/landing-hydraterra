@@ -1,44 +1,58 @@
 "use client";
 
 import { motion } from "framer-motion";
+import { IconArrowRight } from "@/components/BrandIcons";
+import { HydraEmoji } from "@/components/HydraEmojis";
 
 export default function CtaBanner() {
   return (
-    <section className="py-8 px-4 sm:px-6 max-w-4xl mx-auto">
+    <section className="py-10 px-4 sm:px-6 max-w-5xl mx-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.97 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="bg-[#3FA9D6] rounded-sm p-8 sm:p-10 text-center text-white  relative overflow-hidden"
+        className="bg-[#47A7D3] rounded-3xl p-8 sm:p-12 text-center text-white relative overflow-hidden shadow-[0_20px_50px_rgba(11,79,138,0.22)]"
       >
-        {/* Subtle decorative water wave sheen */}
+        <div
+          aria-hidden="true"
+          className="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-[#58A646]/55 pointer-events-none"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute -top-20 -left-20 w-64 h-64 rounded-full bg-[#154726]/25 pointer-events-none"
+        />
 
-        <div className="relative z-10 inline-flex items-center gap-2 bg-white/20 px-4 py-1.5 rounded-sm text-white text-xs sm:text-sm font-semibold mb-3 border border-white/20">
-          <span>Soluciones para Agro y Reforestación</span>
-        </div>
+        <div className="relative z-10 flex flex-col items-center gap-4">
+          <HydraEmoji name="bioshield" size="md" ring="white" />
 
-        <h2 className="relative z-10 font-sans font-extrabold text-xl sm:text-2xl md:text-3xl leading-snug max-w-xl mx-auto mb-3">
-          ¿Quieres incorporar HydraTerra en tu proceso productivo?
-        </h2>
+          <span className="inline-block bg-white/20 px-4 py-1 rounded-full text-white text-xs font-extrabold uppercase tracking-wider">
+            Soluciones para Agro, Viveros y Forestal
+          </span>
 
-        <p className="relative z-10 text-white/95 text-xs sm:text-sm md:text-base max-w-xl mx-auto mb-6 leading-relaxed font-normal">
-          Solicita asesoría técnica personalizada, protocolos de ensayo en campo o formatos industriales para proyectos agrícolas y forestales a gran escala.
-        </p>
+          <h2 className="font-display text-2xl sm:text-4xl leading-snug max-w-2xl">
+            ¿Quieres incorporar HydraTerra® en tu operación?
+          </h2>
 
-        <div className="relative z-10 flex flex-wrap justify-center items-center gap-3.5">
-          <a
-            href="#contacto"
-            className="bg-[#D4A843] hover:bg-[#C89D3C] text-[#154726] font-extrabold text-xs sm:text-sm px-6 py-2.5 rounded-sm  transition-all  inline-flex items-center gap-2"
-          >
-            <span>Cotizar ahora</span>
-          </a>
-          <a
-            href="#contacto"
-            className="bg-[#154726] hover:bg-[#1e5c33] text-white font-bold text-xs sm:text-sm px-6 py-2.5 rounded-sm  transition-all  inline-flex items-center gap-2"
-          >
-            <span>Hablar con ventas</span>
-          </a>
+          <p className="text-white/95 text-sm sm:text-base max-w-xl leading-relaxed">
+            Solicita asesoría técnica personalizada, protocolos de ensayo o formatos de <strong>HydraTerra®</strong> para tu cultivo o vivero.
+          </p>
+
+          <div className="flex flex-wrap justify-center items-center gap-3.5 pt-2">
+            <a
+              href="#contacto"
+              className="bg-[#DDA83F] hover:bg-[#C89D3C] text-[#154726] font-extrabold text-sm px-7 py-3 min-h-12 rounded-full shadow-md transition-colors inline-flex items-center gap-2"
+            >
+              <span>Cotizar ahora</span>
+              <IconArrowRight className="w-4 h-4" />
+            </a>
+            <a
+              href="#calculadora"
+              className="bg-[#154726] hover:bg-[#1e5c33] text-white font-bold text-sm px-6 py-3 min-h-12 rounded-full shadow-md transition-colors inline-flex items-center gap-2"
+            >
+              <span>Ir a la calculadora</span>
+            </a>
+          </div>
         </div>
       </motion.div>
     </section>

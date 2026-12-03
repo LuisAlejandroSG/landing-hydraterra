@@ -1,10 +1,11 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
 
 export default function ScienceBehind() {
+  const prefersReducedMotion = useReducedMotion();
   const { ref, inView } = useInView({
     triggerOnce: true,
     threshold: 0.15,
@@ -15,81 +16,87 @@ export default function ScienceBehind() {
       label: "Capacidad de absorción",
       prefix: "Hasta ",
       value: 300,
-      suffix: "x",
-      text: "Absorbe y retiene hasta 300 veces su propio peso en agua purificada o de riego.",
+      suffix: "×",
+      text: "HydraTerra® absorbe hasta 300× su peso en agua (p/p) formando un reservorio activo en la zona radicular.",
     },
     {
-      label: "Origen del polímero",
-      staticValue: "Vegetal",
-      text: "Formulado a base de polisacáridos orgánicos naturales, libre de derivados del petróleo.",
+      label: "Composición vegetal",
+      staticValue: "99,2%",
+      text: "Éteres de celulosa superabsorbentes de origen vegetal y 0,8% ácidos orgánicos naturales.",
     },
     {
-      label: "Biodegradación en suelo",
-      staticValue: "Completa",
-      text: "Se reintegra por acción microbiológica como humus y materia orgánica sin dejar residuos.",
+      label: "Estabilidad hídrica",
+      staticValue: "Hasta ~30 días",
+      text: "Mantiene agua útil disponible en la rizosfera durante el período crítico de establecimiento y entre riegos.",
     },
     {
-      label: "Frecuencia de riego",
-      prefix: "-",
-      value: 60,
+      label: "Biodegradación total",
+      prefix: "",
+      value: 100,
       suffix: "%",
-      text: "Reducción comprobada en requerimiento hídrico y frecuencia de riegos semanales.",
+      text: "Aporta 66,4% de carbono orgánico funcional al degradarse. Libre de acrilatos, petróleo y microplásticos.",
     },
     {
-      label: "Retención útil (%)",
-      staticValue: "50-80",
-      text: "Porcentaje de aumento en la capacidad de retención de humedad disponible en el sustrato.",
+      label: "Perfil físico-químico",
+      staticValue: "pH 5,79",
+      text: "pH neutro (1% p/v), conductividad eléctrica 3,52 mS/cm y densidad aparente 311,3 g/L. Seguro para cultivos sensibles.",
     },
     {
-      label: "Seguridad ambiental",
+      label: "Seguridad y Patente",
       staticValue: "No tóxico",
-      text: "Completamente seguro para operadores, mascotas, lombrices, polinizadores y napas.",
+      text: "No peligroso (DS 57/2019 / NCh 2245), metales pesados bajo norma y Patente Internacional PCT/CL2023/050098.",
     },
   ];
 
   return (
-    <section className="py-12 sm:py-16 px-4 sm:px-6 max-w-4xl mx-auto text-center" ref={ref}>
-      <motion.h2
-        initial={{ opacity: 0, y: 20 }}
+    <section
+      id="resultados"
+      className="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto text-center"
+      ref={ref}
+    >
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.5 }}
-        className="text-3xl sm:text-4xl font-serif font-normal text-[#2C5E4F] leading-tight mb-10"
+        className="border-t border-[#2C5E4F]/20 pt-8 mb-10"
       >
-        La ciencia detrás
-        <br />
-        del material
-      </motion.h2>
+        <p className="text-xs font-bold uppercase tracking-widest text-[#58A646] mb-2">
+          Especificaciones Verificadas · Fichas v2.0 Mayo 2026
+        </p>
+        <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#2C5E4F] leading-tight">
+          La ciencia detrás del material
+        </h2>
+      </motion.div>
 
-      {/* 3x2 Outlined Cards Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {cards.map((card, idx) => (
           <motion.div
             key={card.label}
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 22 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: idx * 0.08 }}
-            className="border border-[#8AB8C9] rounded-sm p-5 bg-white/50 hydra-card flex flex-col justify-between text-center"
+            transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+            className="bg-white rounded-3xl p-6 shadow-md border-2 border-white hover:border-[#58A646] transition-all flex flex-col justify-between text-center"
           >
             <div className="flex items-center justify-center gap-1.5 mb-2">
-              <span className="block text-xs uppercase tracking-wider text-[#2C5E4F]/80 font-bold">
+              <span className="block text-xs uppercase tracking-wider text-[#2C5E4F]/85 font-bold">
                 {card.label}
               </span>
             </div>
 
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-[#2C5E4F] border-b border-[#8AB8C9]/50 pb-2.5 mb-2.5">
+            <div className="text-2xl sm:text-3xl font-serif font-bold text-[#154726] border-b border-[#8AB8C9]/50 pb-2.5 mb-2.5">
               {card.staticValue ? (
                 card.staticValue
               ) : (
                 <>
                   {card.prefix}
-                  {inView ? (
+                  {inView && !prefersReducedMotion ? (
                     <CountUp
                       start={0}
                       end={card.value}
-                      duration={2.2}
-                      delay={0.1 + idx * 0.05}
+                      duration={1.8}
+                      delay={0.08 + idx * 0.05}
                     />
                   ) : (
                     card.value
@@ -99,7 +106,7 @@ export default function ScienceBehind() {
               )}
             </div>
 
-            <p className="text-xs sm:text-sm text-[#2C5E4F]/90 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#2C5E4F]/95 leading-relaxed">
               {card.text}
             </p>
           </motion.div>

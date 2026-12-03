@@ -2,11 +2,13 @@
 
 @theme {
   --color-hydra-bg: #E8F3F8;
+  --color-hydra-surface: #F3F9FC;
   --color-hydra-green: #58A646;
   --color-hydra-greenDark: #478c37;
   --color-hydra-forest: #154726;
   --color-hydra-forestLight: #1e5c33;
   --color-hydra-blue: #3FA9D6;
+  --color-hydra-blueDeep: #0B4F8A;
   --color-hydra-gold: #D4A843;
   --color-hydra-goldDark: #C89D3C;
   --color-hydra-tealText: #2C5E4F;
@@ -19,6 +21,12 @@
 }
 
 @layer base {
+  html {
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
     background-color: var(--color-hydra-bg, #E8F3F8);
     font-family: var(--font-sans);
@@ -31,9 +39,49 @@
   .serif-heading,
   .font-display {
     font-family: var(--font-serif);
+    font-weight: 400;
+    font-synthesis-weight: none;
+  }
+
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-hydra-forest, #154726);
+    outline-offset: 2px;
   }
 }
 
+/* Visually hidden utility (keeps content in the accessibility tree; reveals on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
 
 /* Custom subtle scrollbars for carousels */
 .no-scrollbar::-webkit-scrollbar {
@@ -43,6 +91,95 @@
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+/* Native Scroll-Snap Carousel Track */
+.carousel-track {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+.carousel-slide {
+  scroll-snap-align: start;
+}
+
+/* Native Modal <dialog> top-layer animation & background scroll containment */
+dialog.hydra-dialog {
+  margin: auto;
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.95) translateY(8px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.1s;
+  }
+}
+
+dialog.hydra-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.hydra-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  transition-property: background-color, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.1s;
+  }
+}
+
+dialog.hydra-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1) translateY(0);
+
+    @starting-style {
+      transform: scale(0.95) translateY(8px);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgb(0 0 0 / 0.6);
+
+    @starting-style {
+      background-color: rgb(0 0 0 / 0);
+    }
+  }
+}
+
+/* Form post-interaction validation (:user-invalid with fallback class) */
+.contact-error-msg {
+  display: none;
+}
+
+.contact-field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #d93025;
+  box-shadow: 0 0 0 2px rgb(217 48 37 / 0.35);
+}
+
+.contact-field-control:is(:user-invalid, .user-invalid-fallback) + .contact-error-msg {
+  display: flex;
 }
 
 /* Soil & Hydrogel Hero Effect */
@@ -60,7 +197,313 @@
   border-bottom: 1px solid rgba(44, 94, 79, 0.22);
 }
 
-/* Cards */
+/* Cards & Bio-Tech Editorial Surfaces */
 .hydra-card {
-  transition: border-color 0.2s ease;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.hydra-glass {
+  background-color: rgb(255 255 255 / 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(138 184 201 / 0.45);
+  box-shadow: 0 12px 40px rgb(21 71 38 / 0.07);
+}
+
+.hydra-glass-interactive {
+  position: relative;
+  overflow: hidden;
+  background-color: rgb(255 255 255 / 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(138 184 201 / 0.45);
+  box-shadow: 0 10px 30px rgb(21 71 38 / 0.06);
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+}
+
+.hydra-glass-interactive::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-hydra-green), var(--color-hydra-blue));
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.hydra-glass-interactive:hover {
+  border-color: rgb(88 166 70 / 0.55);
+  box-shadow: 0 16px 40px rgb(21 71 38 / 0.11);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateY(-3px);
+  }
+}
+
+.hydra-glass-interactive:hover::before {
+  opacity: 1;
+}
+
+.hydra-forest-surface {
+  background-color: var(--color-hydra-forest);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 85% 10%, rgb(63 169 214 / 0.16), transparent 65%),
+    radial-gradient(ellipse 50% 50% at 10% 90%, rgb(88 166 70 / 0.18), transparent 65%);
+}
+
+/* Responsive Single-Tree Site Navigation (modern-web-guidance `navbar`) */
+.site-header.is-measuring * {
+  transition: none !important;
+}
+
+.site-header .header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header .menu-button {
+  anchor-name: --menu-button;
+}
+
+.site-header .site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(85dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  padding: 1rem;
+  overflow: auto;
+  list-style: none;
+  border-radius: 1.25rem;
+  border: 2px solid rgb(138 184 201 / 0.55);
+  background-color: rgb(243 249 252 / 0.98);
+  box-shadow: 0 20px 50px rgb(21 71 38 / 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity 0.2s ease, translate 0.2s ease, display 0.2s ease, overlay 0.2s ease;
+  transition-behavior: allow-discrete;
+}
+
+@supports not (inset-block-start: anchor(--menu-button bottom)) {
+  .site-header .site-menu {
+    inset-block-start: 4.75rem;
+  }
+}
+
+.site-header:not(.is-wide) .site-menu:not(:is(:popover-open, .\:popover-open, [data-fallback-open="true"])) {
+  display: none;
+}
+
+.site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open, [data-fallback-open="true"]) {
+  display: flex;
+  opacity: 1;
+  translate: 0 0;
+
+  @starting-style {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.site-header .site-menu li > a {
+  inline-size: 100%;
+}
+
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  opacity: 1;
+  translate: none;
+}
+
+.site-header.is-wide .site-menu li > a {
+  inline-size: auto;
+}
+
+.site-header.is-wide .site-nav-cta-item {
+  margin-inline-start: 0.75rem;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+/* Current page indicator (WCAG 1.4.1: underline + weight, not color alone) */
+.site-nav-link[aria-current="page"] {
+  color: var(--color-hydra-forest);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--color-hydra-green);
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 6px;
+}
+
+@media (forced-colors: active) {
+  .site-nav-link[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+/* Accessible Tabs (modern-web-guidance `tabs`: border pseudo-element, zero layout shift) */
+.hydra-tablist {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  gap: 0.25rem;
+}
+
+.hydra-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.hydra-tab[aria-selected="true"] {
+  color: var(--color-hydra-forest);
+}
+
+.hydra-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--color-hydra-green);
+}
+
+/* Brand-Consistent Native Range Slider (modern-web-guidance `slider`) */
+.hydra-range {
+  --slider-track-size: 0.5rem;
+  --slider-thumb-size: 1.35rem;
+  --slider-track-radius: 999px;
+  --slider-thumb-radius: 50%;
+  --slider-track-color: rgb(138 184 201 / 0.55);
+  --slider-fill-color: var(--color-hydra-green);
+  --slider-thumb-color: var(--color-hydra-forest);
+  --slider-direction: to right;
+  --slider-progress: calc(
+    progress(var(--control-value, 50), var(--attr-min, 0), var(--attr-max, 100)) * 100%
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  .hydra-range {
+    --slider-progress: calc(
+      (var(--control-value, 50) - var(--attr-min, 0)) /
+      (var(--attr-max, 100) - var(--attr-min, 0)) * 100%
+    );
+  }
+}
+
+.hydra-range::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: linear-gradient(
+    var(--slider-direction),
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress)
+  );
+}
+
+.hydra-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+  border: 2px solid #ffffff;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 2px 8px rgb(21 71 38 / 0.3);
+}
+
+.hydra-range::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border: 0;
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-track-color);
+}
+
+.hydra-range::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: var(--slider-track-radius);
+  background: var(--slider-fill-color);
+}
+
+.hydra-range::-moz-range-thumb {
+  inline-size: var(--slider-thumb-size);
+  block-size: var(--slider-thumb-size);
+  border: 2px solid #ffffff;
+  border-radius: var(--slider-thumb-radius);
+  background: var(--slider-thumb-color);
+  box-shadow: 0 2px 8px rgb(21 71 38 / 0.3);
+}
+
+.hydra-range:focus-visible {
+  outline: 3px solid var(--color-hydra-forest);
+  outline-offset: 4px;
+}
+
+/* Full-overlay native range input for the Before/After visual comparator */
+.soil-compare-range {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  margin: 0;
+  cursor: ew-resize;
+}
+
+.soil-compare-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+}
+
+.soil-compare-range::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 0;
+}
+
+.soil-compare-range:focus-visible {
+  outline: 3px solid var(--color-hydra-gold);
+  outline-offset: -3px;
 }

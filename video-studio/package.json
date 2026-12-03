@@ -1,0 +1,26 @@
+{
+  "name": "hydraterra-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion promotional video studio for HydraTerra® by Andes GreenTech",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "build": "remotion render HydraTerraPromo out/HydraTerra-Promo-Vertical.mp4",
+    "still": "remotion still HydraTerraPromo",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.280",
+    "@remotion/google-fonts": "^4.0.280",
+    "@remotion/shapes": "^4.0.280",
+    "@remotion/transitions": "^4.0.280",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.280"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^5.6.3"
+  }
+}
