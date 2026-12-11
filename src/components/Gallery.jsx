@@ -10,7 +10,7 @@ const GALLERY_ITEMS = [
     title: "Demostración oficial de retención hídrica HydraTerra®",
     type: "video",
     img: "/images/poster-hydraterra-video.jpg",
-    videoUrl: "/videos/hydraterra-video-presentacion.mp4",
+    videoUrl: "/videos/video_hydraterra_explicación_10segundos.mp4",
   },
   {
     id: "laboratorio",
@@ -131,7 +131,7 @@ export default function Gallery({ onOpenModal }) {
       {/* Featured Real Presentation Video */}
       <div className="mb-8 rounded-sm overflow-hidden border border-[#8AB8C9]/50 bg-[#154726] shadow-md max-w-3xl mx-auto">
         <video
-          src="/videos/hydraterra-video-presentacion.mp4"
+          src="/videos/video_hydraterra_explicación_10segundos.mp4"
           poster="/images/poster-hydraterra-video.jpg"
           controls
           playsInline

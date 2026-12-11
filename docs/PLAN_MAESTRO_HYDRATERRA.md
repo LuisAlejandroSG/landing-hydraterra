@@ -27,7 +27,7 @@ Corresponde al compilado estático de un proyecto antiguo en Astro + Sanity CMS 
 - **Activos Oficiales Rescatados**:
   1. **Fichas Técnicas Oficiales v2.0 (Mayo 2026)**: `Ficha Tecnica Hydraterra.pdf` y `Ficha Tecnica Bioshield.pdf`.
   2. **Backend de Contacto Funcional (`Web3Forms`)**: `access_key` activo (`c1167fba-2a86-49ec-aaf5-26cf4c59dc71`) + datos corporativos verificados (`Colo Colo 222 Of. 205, Concepción, Región del Biobío`, `+56 9 7861 0220`, `contacto@andesgreentech.cl`, `@hydraterracl`, LinkedIn).
-  3. **Material Audiovisual y Fotográfico Real**: `hero-video.mp4`, `hydraterra-video-presentacion.mp4`, `imagen_cientifico.jpg`, `hydraterra-bag.png` y registros reales de terreno (`IMG-20260325-WA*.jpg`).
+  3. **Material Audiovisual y Fotográfico Real**: `hero-video.mp4`, `video_hydraterra_explicación_10segundos.mp4`, `imagen_cientifico.jpg`, `hydraterra-bag.png` y registros reales de terreno (`IMG-20260325-WA*.jpg`).
 
 ---
 

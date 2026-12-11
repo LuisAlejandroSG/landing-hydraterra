@@ -214,22 +214,11 @@ export default function Navbar() {
                       href={link.href}
                       aria-current={isCurrent ? "page" : undefined}
                       onClick={handleCloseMenu}
-                      className={`group inline-flex items-center gap-2 px-4 py-2 min-h-11 rounded-full text-sm font-extrabold tracking-tight transition-all duration-200 border ${
-                        isCurrent
-                          ? "bg-gradient-to-r from-[#154726] via-[#1F6A3B] to-[#0B4F8A] text-white border-white/25 shadow-[0_8px_22px_rgba(21,71,38,0.28)]"
-                          : "bg-gradient-to-r from-[#EAF7E4] via-[#EFF9F8] to-[#E2F2FB] text-[#154726] border-[#58A646]/40 hover:border-[#2E9B4F] hover:shadow-[0_6px_18px_rgba(46,155,79,0.2)] hover:-translate-y-0.5"
-                      }`}
-                    >
-                      <span
-                        className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-110 ${
-                          isCurrent ? "bg-white/15" : "bg-white shadow-xs"
+                      className={`group inline-flex items-center gap-2 px-4 py-2 min-h-11 rounded-full text-sm font-extrabold tracking-tight transition-all duration-200 border ${isCurrent
+                        ? "bg-gradient-to-r from-[#154726] via-[#1F6A3B] to-[#0B4F8A] text-white border-white/25 shadow-[0_8px_22px_rgba(21,71,38,0.28)]"
+                        : "bg-gradient-to-r from-[#EAF7E4] via-[#EFF9F8] to-[#E2F2FB] text-[#154726] border-[#58A646]/40 hover:border-[#2E9B4F] hover:shadow-[0_6px_18px_rgba(46,155,79,0.2)] hover:-translate-y-0.5"
                         }`}
-                      >
-                        <HydraTerraMark
-                          className="w-4 h-4"
-                          variant={isCurrent ? "white" : "color"}
-                        />
-                      </span>
+                    >
                       <span>{link.name}®</span>
                     </Link>
                   </li>

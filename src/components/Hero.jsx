@@ -55,9 +55,6 @@ export default function Hero() {
               href="#como-se-usa"
               className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#154726] via-[#247A42] to-[#3B9E4B] hover:from-[#1B5C31] hover:via-[#2E934E] hover:to-[#4CB356] text-white text-sm sm:text-base font-extrabold pl-3 pr-3.5 py-2.5 min-h-13 rounded-full shadow-[0_14px_30px_rgba(21,71,38,0.28)] hover:shadow-[0_18px_36px_rgba(46,155,79,0.36)] border border-white/25 transition-all duration-200 hover:-translate-y-0.5"
             >
-              <span className="w-9 h-9 rounded-full bg-white/95 flex items-center justify-center shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105">
-                <HydraTerraMark className="w-6 h-6" variant="color" />
-              </span>
               <span className="tracking-wide">Ver cómo se aplica</span>
               <span className="w-7 h-7 rounded-full bg-white/18 group-hover:bg-white/28 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
                 <IconArrowRight className="w-4 h-4 text-white" />

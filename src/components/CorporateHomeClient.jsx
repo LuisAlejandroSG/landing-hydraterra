@@ -201,9 +201,7 @@ export default function CorporateHomeClient() {
                 href="/hydraterra"
                 className="group inline-flex items-center gap-3 bg-gradient-to-r from-[#2E9B4F] via-[#4BB051] to-[#3FA9D6] hover:from-[#37AF5B] hover:via-[#58BE5E] hover:to-[#4EB8E4] text-white font-extrabold text-sm sm:text-base pl-3 pr-3.5 py-2.5 min-h-13 rounded-full transition-all duration-200 shadow-[0_14px_34px_rgba(0,0,0,0.28)] hover:shadow-[0_18px_40px_rgba(88,166,70,0.4)] hover:-translate-y-0.5 border border-white/30"
               >
-                <span className="w-9 h-9 rounded-full bg-white flex items-center justify-center shadow-sm shrink-0 transition-transform duration-200 group-hover:scale-105">
-                  <HydraTerraMark className="w-6 h-6" variant="color" />
-                </span>
+
                 <span className="tracking-wide">Conoce HydraTerra®</span>
                 <span className="w-7 h-7 rounded-full bg-white/20 group-hover:bg-white/30 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-1">
                   <IconArrowRight className="w-4 h-4 text-white" />
@@ -317,7 +315,7 @@ export default function CorporateHomeClient() {
             <div className="lg:col-span-6 space-y-4">
               <div className="rounded-3xl overflow-hidden border-4 border-white/85 bg-[#154726] shadow-[0_24px_55px_rgba(21,71,38,0.3)]">
                 <video
-                  src="/videos/hydraterra-video-presentacion.mp4"
+                  src="/videos/video_hydraterra_explicación_10segundos.mp4"
                   poster="/images/poster-hydraterra-video.jpg"
                   controls
                   playsInline
