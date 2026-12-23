@@ -22,7 +22,7 @@ const CHANNELS = [
   {
     name: "Despacho a Todo Chile",
     region: "Pedidos directos vía WhatsApp y web",
-    img: "/images/uso-jardin.jpg",
+    img: "/media/photos/uso-doypack-250g-jardin.webp",
   },
 ];
 
@@ -53,6 +53,9 @@ export default function StoresLocations() {
             <div className="h-36 w-full overflow-hidden">
               <img
                 src={item.img}
+                width={600}
+                height={800}
+                decoding="async"
                 alt={item.name}
                 className="w-full h-full object-cover"
                 loading="lazy"

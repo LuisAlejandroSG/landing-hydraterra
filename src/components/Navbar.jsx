@@ -6,9 +6,6 @@ import { usePathname } from "next/navigation";
 import { navigationConfig } from "@/data/landingData";
 import {
   AndesGreenTechLogo,
-  HydraTerraLogo,
-  HydraTerraMark,
-  IconArrowRight,
   IconMenu,
 } from "@/components/BrandIcons";
 
@@ -26,7 +23,6 @@ export default function Navbar() {
   const [fallbackOpen, setFallbackOpen] = useState(false);
 
   const normalizedPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
-  const isHydraTerraRoute = normalizedPath === "/hydraterra";
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 16);
@@ -151,50 +147,42 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`site-header sticky top-0 z-50 transition-colors duration-300 ${isWide ? "is-wide" : ""
-        } ${isScrolled
-          ? "bg-[#E8F3F8]/95 border-b border-[#8AB8C9]/45 shadow-[0_4px_20px_rgba(21,71,38,0.08)]"
-          : "bg-[#E8F3F8] border-b border-[#8AB8C9]/20"
-        }`}
+      className={`site-header sticky top-0 z-50 transition-all duration-200 ${
+        isWide ? "is-wide" : ""
+      } ${
+        isScrolled
+          ? "bg-white/97 backdrop-blur-md border-b border-neutral-200 shadow-[0_4px_18px_rgba(22,59,107,0.08)]"
+          : "bg-white border-b border-neutral-200/90"
+      }`}
     >
+      <div className="h-[3px] w-full brand-gradient-bar" aria-hidden="true" />
       <div
         ref={innerRef}
-        className="header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4"
+        className="header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
       >
-        {/* Brand Logo: HydraTerra® en /hydraterra, Andes GreenTech en el resto del sitio */}
+        {/* Unified Brand Logo: Always Andes GreenTech across all routes */}
         <Link
           href="/"
           className="inline-flex items-center rounded-sm shrink-0 group"
-          aria-label={
-            isHydraTerraRoute
-              ? "HydraTerra® por Andes GreenTech | Ir al inicio"
-              : "Andes GreenTech | Inicio"
-          }
+          aria-label="Andes GreenTech | Inicio"
         >
-          {isHydraTerraRoute ? (
-            <HydraTerraLogo
-              variant="light"
-              className="h-10 sm:h-11 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
-            />
-          ) : (
-            <AndesGreenTechLogo
-              variant="light"
-              className="h-10 sm:h-11 w-auto transition-transform duration-200 group-hover:scale-[1.02]"
-            />
-          )}
+          <AndesGreenTechLogo
+            variant="light"
+            className="h-8 sm:h-9 w-auto transition-transform duration-200 group-hover:scale-[1.01]"
+          />
         </Link>
 
         {/* Single Semantic Navigation Tree */}
         <nav aria-label="Principal" className="site-nav flex items-center">
           <button
             type="button"
-            className="menu-button inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-full border border-[#2C5E4F]/30 bg-white/90 text-[#154726] font-bold text-sm hover:bg-white transition-colors cursor-pointer"
+            className="menu-button inline-flex items-center gap-2 min-h-9 px-3 py-1.5 rounded border border-neutral-300 bg-white text-neutral-900 font-semibold text-xs uppercase tracking-[0.06em] hover:bg-neutral-50 transition-colors cursor-pointer"
             popoverTarget={menuId}
             popoverTargetAction="toggle"
             aria-controls={menuId}
             onClick={handleMenuButtonClick}
           >
-            <IconMenu className="w-5 h-5" />
+            <IconMenu className="w-4 h-4" />
             <span>Menú</span>
           </button>
 
@@ -214,10 +202,11 @@ export default function Navbar() {
                       href={link.href}
                       aria-current={isCurrent ? "page" : undefined}
                       onClick={handleCloseMenu}
-                      className={`group inline-flex items-center gap-2 px-4 py-2 min-h-11 rounded-full text-sm font-extrabold tracking-tight transition-all duration-200 border ${isCurrent
-                        ? "bg-gradient-to-r from-[#154726] via-[#1F6A3B] to-[#0B4F8A] text-white border-white/25 shadow-[0_8px_22px_rgba(21,71,38,0.28)]"
-                        : "bg-gradient-to-r from-[#EAF7E4] via-[#EFF9F8] to-[#E2F2FB] text-[#154726] border-[#58A646]/40 hover:border-[#2E9B4F] hover:shadow-[0_6px_18px_rgba(46,155,79,0.2)] hover:-translate-y-0.5"
-                        }`}
+                      className={`inline-flex items-center justify-center px-3.5 py-1.5 min-h-9 rounded text-[11.5px] uppercase tracking-[0.07em] font-bold transition-colors border ${
+                        isCurrent
+                          ? "border-[#5BAE38] text-[#2F6B18] bg-[#ECF5E8]"
+                          : "border-[#5BAE38] text-[#2F6B18] bg-transparent hover:bg-[#5BAE38] hover:text-white"
+                      }`}
                     >
                       <span>{link.name}®</span>
                     </Link>
@@ -230,7 +219,11 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isCurrent ? "page" : undefined}
                     onClick={handleCloseMenu}
-                    className="site-nav-link inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-sm font-semibold transition-colors text-[#2C5E4F] hover:text-[#154726] hover:bg-white/70"
+                    className={`relative inline-flex items-center px-3 py-2 text-[11.5px] uppercase tracking-[0.07em] transition-colors rounded ${
+                      isCurrent
+                        ? "text-[#181D1A] font-bold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-[2px] after:bg-[#5BAE38]"
+                        : "text-neutral-600 font-semibold hover:text-[#181D1A]"
+                    }`}
                   >
                     <span>{link.name}</span>
                   </Link>
@@ -243,40 +236,14 @@ export default function Navbar() {
                 href="/contacto"
                 aria-current={normalizedPath === "/contacto" ? "page" : undefined}
                 onClick={handleCloseMenu}
-                className="group inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-[#154726] to-[#1E6638] hover:from-[#1B5B31] hover:to-[#2E9B4F] text-white font-bold text-sm pl-5 pr-2.5 py-2 min-h-11 rounded-full transition-all duration-200 shadow-[0_8px_20px_rgba(21,71,38,0.22)] hover:shadow-[0_10px_26px_rgba(46,155,79,0.3)] hover:-translate-y-0.5 border border-white/15"
+                className="inline-flex items-center justify-center btn-brand-gradient text-white font-bold text-[11.5px] uppercase tracking-[0.07em] px-4 py-1.5 min-h-9 rounded shadow-xs"
               >
                 <span>Hablar con el equipo</span>
-                <span className="w-7 h-7 rounded-full bg-white/15 group-hover:bg-white/25 flex items-center justify-center transition-transform duration-200 group-hover:translate-x-0.5">
-                  <IconArrowRight className="w-3.5 h-3.5 text-[#F4D06F]" />
-                </span>
               </Link>
             </li>
           </ul>
         </nav>
       </div>
-
-      {/* Contextual Product Sub-bar on /hydraterra */}
-      {isHydraTerraRoute && (
-        <div className="border-t border-[#8AB8C9]/30 bg-white/85 backdrop-blur-md">
-          <nav
-            aria-label="Secciones de HydraTerra"
-            className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 sm:gap-5 overflow-x-auto no-scrollbar text-xs sm:text-sm font-semibold text-[#2C5E4F]"
-          >
-            <span className="text-[#58A646] uppercase tracking-wider text-[11px] font-extrabold shrink-0">
-              HydraTerra®:
-            </span>
-            {navigationConfig.hydraterraAnchors.map((anchor) => (
-              <a
-                key={anchor.href}
-                href={anchor.href}
-                className="shrink-0 px-3 py-1 rounded-full hover:bg-[#58A646]/12 hover:text-[#154726] transition-colors"
-              >
-                {anchor.name}
-              </a>
-            ))}
-          </nav>
-        </div>
-      )}
     </header>
   );
 }

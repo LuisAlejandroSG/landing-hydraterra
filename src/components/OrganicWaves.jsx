@@ -55,7 +55,7 @@ export function HydraLeafPill({ className = "" }) {
  */
 export function OrganicWaveDivider({
   topColor = "transparent",
-  bottomColor = "#58A646",
+  bottomColor = "#5BAE38",
   accentColor = "#47A7D3",
   flip = false,
   className = "",
@@ -63,21 +63,22 @@ export function OrganicWaveDivider({
   return (
     <div
       aria-hidden="true"
-      className={`w-full overflow-hidden leading-none pointer-events-none select-none ${className}`}
+      className={`relative z-10 w-full overflow-hidden leading-none pointer-events-none select-none -my-[2px] ${className}`}
       style={{ backgroundColor: topColor }}
     >
       <svg
         viewBox="0 0 1440 120"
         preserveAspectRatio="none"
+        shapeRendering="geometricPrecision"
         className={`w-full h-14 sm:h-20 md:h-24 block ${flip ? "-scale-x-100" : ""}`}
       >
         <path
-          d="M0 78C260 12 560 112 900 54C1140 14 1320 26 1440 58V120H0V78Z"
+          d="M0 78C260 12 560 112 900 54C1140 14 1320 26 1440 58V122H0V78Z"
           fill={accentColor}
           fillOpacity="0.45"
         />
         <path
-          d="M0 92C320 22 660 116 1020 44C1220 4 1360 28 1440 62V120H0V92Z"
+          d="M0 92C320 22 660 116 1020 44C1220 4 1360 28 1440 62V122H0V92Z"
           fill={bottomColor}
         />
       </svg>
@@ -96,6 +97,9 @@ export function DistributorsPoster() {
         {/* Background Nursery Photograph */}
         <img
           src="/images/vivero-distribuidores.jpg"
+          width={1376}
+          height={768}
+          decoding="async"
           alt="Vivero y centro de jardinería con plantas saludables"
           className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none select-none"
           loading="lazy"

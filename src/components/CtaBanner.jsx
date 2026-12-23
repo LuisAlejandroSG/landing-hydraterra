@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { IconArrowRight } from "@/components/BrandIcons";
 import { HydraEmoji } from "@/components/HydraEmojis";
+import { companyInfo } from "@/data/landingData";
 
 export default function CtaBanner() {
   return (
@@ -40,6 +41,15 @@ export default function CtaBanner() {
 
           <div className="flex flex-wrap justify-center items-center gap-3.5 pt-2">
             <a
+              href={companyInfo.chatAppUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-[#5BAE38] hover:bg-[#4B972C] text-white font-extrabold text-sm px-7 py-3 min-h-12 rounded-full shadow-md border border-white/25 transition-colors inline-flex items-center gap-2"
+            >
+              <span>Abrir Chat IA</span>
+              <IconArrowRight className="w-4 h-4" />
+            </a>
+            <a
               href="#contacto"
               className="bg-[#DDA83F] hover:bg-[#C89D3C] text-[#154726] font-extrabold text-sm px-7 py-3 min-h-12 rounded-full shadow-md transition-colors inline-flex items-center gap-2"
             >
@@ -47,10 +57,10 @@ export default function CtaBanner() {
               <IconArrowRight className="w-4 h-4" />
             </a>
             <a
-              href="#calculadora"
+              href="/galeria"
               className="bg-[#154726] hover:bg-[#1e5c33] text-white font-bold text-sm px-6 py-3 min-h-12 rounded-full shadow-md transition-colors inline-flex items-center gap-2"
             >
-              <span>Ir a la calculadora</span>
+              <span>Explorar galería visual</span>
             </a>
           </div>
         </div>

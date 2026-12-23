@@ -18,6 +18,8 @@ export const companyInfo = {
   instagramUrl: "https://www.instagram.com/hydraterracl",
   linkedinUrl: "https://www.linkedin.com/company/andesgreentech",
   website: "https://andesgreentech.cl",
+  chatAppUrl:
+    process.env.NEXT_PUBLIC_CHAT_APP_URL || "https://chat.andesgreentech.cl",
   web3formsKey: "c1167fba-2a86-49ec-aaf5-26cf4c59dc71",
 };
 
@@ -26,6 +28,7 @@ export const navigationConfig = {
     { name: "Inicio", href: "/" },
     { name: "Nosotros", href: "/nosotros" },
     { name: "Servicios", href: "/servicios" },
+    { name: "Galería", href: "/galeria" },
     { name: "HydraTerra", href: "/hydraterra", highlight: true },
   ],
   hydraterraAnchors: [
@@ -33,6 +36,7 @@ export const navigationConfig = {
     { name: "¿Cómo se usa?", href: "#como-se-usa" },
     { name: "Aplicaciones", href: "#usos" },
     { name: "Ciencia y Datos", href: "#resultados" },
+    { name: "Galería", href: "#galeria" },
     { name: "Fichas PDF", href: "#documentacion" },
   ],
   footerServices: [
@@ -51,7 +55,7 @@ export const officialProducts = {
     tagline: "La forma inteligente de regar.",
     category: "Bioestimulante No Microbiano",
     presentation: "250 g",
-    presentationDetail: "Doypack Kraft con ventana de control (y formatos agrícolas a pedido)",
+    presentationDetail: "Formato único Doypack Kraft 250 g con ventana de control",
     absorption: "Hasta 300× p/p",
     persistence: "Hasta ~30 días",
     ph: "5,79",
@@ -62,7 +66,8 @@ export const officialProducts = {
     patent: "PCT/CL2023/050098",
     pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
     image: "/images/pack-hydraterra-250g.jpg",
-    fallbackImage: "/images/hydraterra-bag-250g.png",
+    lifestyleImage: "/media/photos/uso-doypack-250g-jardin.webp",
+    fallbackImage: "/media/photos/uso-doypack-250g-jardin.webp",
     composition: [
       {
         component: "Polisacáridos de origen vegetal",
@@ -78,6 +83,44 @@ export const officialProducts = {
         component: "Ácidos orgánicos naturales",
         percentage: "0,8%",
         role: "Compuestos quelantes y reticulantes de ocurrencia natural.",
+      },
+    ],
+  },
+  bioshield: {
+    id: "bioshield",
+    name: "HydraTerra® BioShield",
+    subtitle: "Modulador vegetal del estrés hídrico y salino de larga persistencia",
+    tagline: "Protección avanzada para agricultura y operación intensiva.",
+    category: "Bioestimulante No Microbiano · Línea Profesional",
+    presentation: "250 g",
+    presentationDetail: "Formato 250 g · Mayor persistencia y apto fertirriego",
+    absorption: "Hasta 200× p/p",
+    persistence: "Hasta ~70 días",
+    ph: "5,8",
+    ec: "Modulación salina",
+    bulkDensity: "Polvo / granulado técnico",
+    organicMatter: "66,4%",
+    shelfLife: "24 meses",
+    patent: "PCT/CL2023/050098",
+    pdfUrl: "/docs/Ficha-Tecnica-BioShield.pdf",
+    image: "/images/pack-bioshield-4kg.jpg",
+    lifestyleImage: "/media/photos/empaque-mockup-saco-hydraterra.webp",
+    fallbackImage: "/images/pack-bioshield-4kg.jpg",
+    composition: [
+      {
+        component: "Complejos polifenólicos bioestimulantes",
+        percentage: "65,5%",
+        role: "Refuerzan la matriz vegetal por puentes de hidrógeno, extendiendo la persistencia en suelo y mitigando estrés salino.",
+      },
+      {
+        component: "Polisacáridos de origen vegetal",
+        percentage: "33,1%",
+        role: "Red tridimensional superabsorbente libre de acrilatos y microplásticos.",
+      },
+      {
+        component: "Ácidos orgánicos y polioles",
+        percentage: "1,4%",
+        role: "Reticulación química permanente 100% biodegradable.",
       },
     ],
   },
@@ -155,6 +198,7 @@ export const docContent = {
     badge: "Ficha Técnica Oficial v2.0",
     title: "Ficha Técnica HydraTerra® — 250 g",
     pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+    previewImage: "/media/doc-previews/ficha-tecnica-hydraterra-p1.webp",
     sections: [
       {
         label: "Identificación y Patente",
@@ -178,60 +222,151 @@ export const docContent = {
       },
     ],
   },
-  "ficha-jardin": {
-    badge: "Guía Casa & Jardín",
-    title: "Guía de Dosificación — Maceteros, Huerto y Césped",
-    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+  "ppt-agronomica-hydraterra": {
+    badge: "Presentación Agronómica · 22 Láminas",
+    title: "PPT Agronómica HydraTerra® & Anexo de Ensayos",
+    pdfUrl: "/media/docs/ppt-agronomica-hydraterra.pdf",
+    previewImage: "/media/doc-previews/ppt-agronomica-hydraterra-p1.webp",
     sections: [
       {
-        label: "Maceteros",
-        text: "Incorporar 2 a 10 g por macetero mezclados en el sustrato previo a la plantación o alrededor del sistema radicular.",
+        label: "Plataforma y Mecanismo",
+        text: "Composición 100% origen vegetal (polisacáridos, complejos polifenólicos y ácidos orgánicos), mecanismo de acción Absorbe–Retiene–Libera–Se biodegrada y beneficios radiculares.",
       },
       {
-        label: "Hortalizas de huerto",
-        text: "0,3 a 0,5 g por planta aplicados directamente en el hoyo de plantación durante el trasplante.",
+        label: "Resultados de Ensayos Agronómicos",
+        text: "+30,5% más agua retenida en lechuga, 50% menos frecuencia de riego en albahaca, +13 días antes del punto de marchitez, hasta 6× agua útil en suelo arenoso y >98% sobrevivencia en plantación forestal mecanizada CMPC.",
       },
       {
-        label: "Césped y áreas verdes",
-        text: "30 a 50 g/m² incorporados al suelo antes de la siembra o previo a la instalación de césped en rollo.",
-      },
-      {
-        label: "Inocuidad",
-        text: "No considerado peligroso para la salud humana (DS 57/2019 / NCh 2245), libre de microplásticos y sin períodos de carencia.",
+        label: "Validación Ambiental Independiente",
+        text: "Desintegración 100% en compostaje (ISO 20200, 0 g residual), sin fitotoxicidad (OECD 208) y estabilidad de pH/CE en aguas de 4 cuencas.",
       },
     ],
   },
-  "ficha-viveros": {
-    badge: "Guía Agro, Viveros y Forestal",
-    title: "Dosis para Cultivos, Frutales, Viveros y Forestación",
-    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+  "informe-tecnico-hydraterra-udec": {
+    badge: "Documento Técnico · UDT UdeC",
+    title: "Informe Técnico Científico HydraTerra® & BioShield",
+    pdfUrl: "/media/docs/informe-tecnico-hydraterra-udec.pdf",
+    previewImage: "/media/doc-previews/informe-tecnico-hydraterra-udec-p1.webp",
     sections: [
       {
-        label: "Viveros (bandejas)",
-        text: "5 a 10 g/L de sustrato mezclados homogéneamente previo al llenado de bandejas.",
+        label: "Fundamento Científico",
+        text: "Arquitectura de reticulación dual (química covalente + física por puentes de hidrógeno polifenólicos), mecanismos de absorción osmótica y biodegradación enzimática completa.",
       },
       {
-        label: "Árboles frutales",
-        text: "30 a 150 g/planta aplicados al hoyo de plantación o mediante drench localizado.",
-      },
-      {
-        label: "Forestal y cultivos extensivos",
-        text: "1 a 2 g/planta en establecimiento forestal y 20 a 40 kg/ha en cultivos extensivos.",
+        label: "Certificación Independiente UDT – Universidad de Concepción",
+        text: "Certificación oficial emitida el 23 de diciembre de 2025 confirmando 100% desintegración (ISO 20200) y ausencia de ecotoxicidad (OECD 208).",
       },
     ],
   },
-  flyer: {
-    badge: "Resumen Técnico-Comercial",
-    title: "Propiedad Intelectual e Inocuidad HydraTerra®",
-    pdfUrl: "/docs/Ficha-Tecnica-HydraTerra.pdf",
+  "informe-validacion-forestal-cmpc": {
+    badge: "Validación en Campo · 7,8 ha",
+    title: "Validación Operacional en Plantación Forestal (CMPC)",
+    pdfUrl: "/media/docs/informe-validacion-forestal-cmpc.pdf",
+    previewImage: "/media/doc-previews/informe-validacion-forestal-cmpc-p1.webp",
     sections: [
       {
-        label: "Presentación Oficial",
-        text: "HydraTerra® 250 g (hasta 300× absorción, ~30 días de estabilidad hídrica) y formatos para proyectos agrícolas a pedido.",
+        label: "Diseño de Campo",
+        text: "Ensayo de plantación mecanizada sobre 7,80 ha de suelo Trumao con Pinus radiata (Fundo Sanmarkanda), comparando HydraTerra® y BioShield frente a dos polímeros sintéticos.",
       },
       {
-        label: "Respaldo Científico",
-        text: "Desarrollado en Concepción, Chile por Andes GreenTech SpA bajo Patente Internacional PCT/CL2023/050098.",
+        label: "Conclusión Operacional",
+        text: "Únicos productos sin formación de grumos ni obstrucción de cabezal plantador, con >98% de sobrevivencia y recomendación de Gerencia I+D Forestal CMPC para la campaña 2026/2027.",
+      },
+    ],
+  },
+  "one-page-hydraterra-2026": {
+    badge: "One-Pager Oficial 2026",
+    title: "Resumen Ejecutivo HydraTerra® (1 Página)",
+    pdfUrl: "/media/docs/one-page-hydraterra-2026.pdf",
+    previewImage: "/media/doc-previews/one-page-hydraterra-2026-p1.webp",
+    sections: [
+      {
+        label: "Resumen de Valor",
+        text: "Guía en una sola hoja con composición, beneficios, formas de aplicación (sustrato, pre-hidratado, vía riego) y métricas respaldadas en ensayos.",
+      },
+    ],
+  },
+  "guia-que-es-y-como-se-usa": {
+    badge: "Guía Práctica de Uso",
+    title: "HydraTerra®: Qué es, Formas de Aplicación y Carrier",
+    pdfUrl: "/media/docs/guia-que-es-y-como-se-usa.pdf",
+    previewImage: "/media/doc-previews/guia-que-es-y-como-se-usa-p1.webp",
+    sections: [
+      {
+        label: "Modalidades de Aplicación",
+        text: "Instrucciones detalladas para maceteros, mezcla con sustrato (5–10 g/L), hoyo de plantación, prehidratación al 0,5–1%, fertirriego y uso como matriz carrier.",
+      },
+    ],
+  },
+  "ficha-bioshield": {
+    badge: "Ficha Técnica Oficial · Línea Profesional",
+    title: "Ficha Técnica HydraTerra® BioShield",
+    pdfUrl: "/docs/Ficha-Tecnica-BioShield.pdf",
+    previewImage: "/media/doc-previews/ficha-tecnica-bioshield-p1.webp",
+    sections: [
+      {
+        label: "Modulación de Estrés Hídrico y Salino",
+        text: "Formulación avanzada con 65,5% de complejos polifenólicos bioestimulantes + 33,1% polisacáridos vegetales para extender la persistencia hídrica hasta ~70 días.",
+      },
+      {
+        label: "Compatible con Fertirriego y Drench",
+        text: "Aplicable en agricultura tecnificada (2–10 kg/ha vía riego/drench al 1–2% p/v) y cultivos extensivos o frutales establecidos.",
+      },
+      {
+        label: "Inocuidad y Biodegradación",
+        text: "100% biodegradable sin residuos persistentes ni microplásticos; aporta 66,4% de carbono orgánico funcional al suelo.",
+      },
+    ],
+  },
+  "afiche-one-pager": {
+    badge: "One-Pager Técnico-Comercial",
+    title: "Resumen Ejecutivo HydraTerra® (Afiche Oficial)",
+    pdfUrl: "/images/HYDRATERRA-AFICHE.pdf",
+    previewImage: "/media/doc-previews/one-pager-hydraterra-afiche-p1.webp",
+    sections: [
+      {
+        label: "Resumen en 1 Página",
+        text: "Presenta el ciclo completo de acción (Absorbe, Retiene, Libera, Se biodegrada), composición vegetal, beneficios clave y métodos de aplicación.",
+      },
+      {
+        label: "Desempeño Respaldado",
+        text: "Hasta 300× su peso en agua, +31% agua retenida, 50% menos frecuencia de riego, +8 días de sobrevida con un riego y hasta 99% sobrevivencia forestal (ensayos de campo).",
+      },
+      {
+        label: "Normas Verificadas",
+        text: "ISO 20200 (100% desintegración), OECD 208 (sin ecotoxicidad), sin acrilatos ni microplásticos.",
+      },
+    ],
+  },
+  "etiqueta-oficial": {
+    badge: "Etiqueta Reglamentaria & Metales Pesados",
+    title: "Etiqueta Oficial, Dosis B.2 y Cumplimiento SAC 551/2005",
+    pdfUrl: "/media/docs/etiqueta-hydraterra.pdf",
+    previewImage: "/media/doc-previews/etiqueta-hydraterra-p1.webp",
+    sections: [
+      {
+        label: "Dosis Oficiales (Sección B.2)",
+        text: "Cultivos agrícolas y frutales: 4–10 kg/ha · Trasplante árboles/arbustos: 20–30 g/planta · Forestales: 2–10 g/planta · Viveros: 5–10 g/L sustrato · Maceteros: 5 g/L sustrato.",
+      },
+      {
+        label: "Prehidratación y Compatibilidad",
+        text: "Dispersión al 1% p/v (10 g/L de agua limpia, usar dentro de 24 h). Compatible con fertilizantes y fitosanitarios convencionales; sin período de carencia.",
+      },
+      {
+        label: "Límites de Metales Pesados (Res. SAC 551/2005)",
+        text: "Plomo <0,5 mg/kg · Cadmio <0,1 mg/kg · Arsénico <0,2 mg/kg · Mercurio <0,5 mg/kg · Cromo VI <0,5 mg/kg · Níquel <10 mg/kg.",
+      },
+    ],
+  },
+  "stopper-tiendas": {
+    badge: "Material POP Distribuidores",
+    title: "Afiche Stopper para Viveros y Puntos de Venta",
+    pdfUrl: "/media/docs/stopper-hydraterra.pdf",
+    previewImage: "/media/doc-previews/stopper-hydraterra-p1.webp",
+    sections: [
+      {
+        label: "Listo para Viveros y Garden Centers",
+        text: "Afiche promocional oficial diseñado para exhibición en góndolas y mesones de puntos de venta junto al Doypack HydraTerra® 250 g.",
       },
     ],
   },

@@ -1,138 +1,199 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { IconLeaf, IconShield } from "@/components/BrandIcons";
+import { Check } from "lucide-react";
+import { FloatingCutout } from "@/components/FloatingCutout";
+import { ScrollReveal } from "@/components/ScrollReveal";
 
-const PILLARS = [
-  {
-    id: "vegetal",
-    title: "100% Origen Vegetal",
-    desc: "Polisacáridos naturales de celulosa superabsorbente (99,2%) que retienen agua sin alterar el suelo.",
-    accent: "#2E9B4F",
-    bg: "#EAF7E4",
-    icon: "leaf",
-  },
-  {
-    id: "seguro",
-    title: "Sin microplásticos ni acrilatos",
-    desc: "Completamente biodegradable y seguro para tus plantas, mascotas, el suelo y el medio ambiente.",
-    accent: "#0B4F8A",
-    bg: "#E8F3F8",
-    icon: "shield",
-  },
-  {
-    id: "patente",
-    title: "Biotecnología Chilena Patentada",
-    desc: "Desarrollado en Concepción por Andes GreenTech · Patente Internacional PCT/CL2023/050098.",
-    accent: "#154726",
-    bg: "#EDF5EB",
-    icon: "patent",
-  },
+const PROMO_REEL_HIGHLIGHTS = [
+  "Formato real Doypack Kraft 250 g en acción.",
+  "Ayuda a distanciar la frecuencia de riego habitual.",
+  "Ideal frente a olas de calor o días fuera de casa.",
+];
+
+const CHARACTERISTICS = [
+  "Alta capacidad de absorción.",
+  "Origen vegetal y biodegradable.",
+  "Libre de microplásticos y polímeros sintéticos.",
+  "Aporta carbono al suelo durante su biodegradación.",
 ];
 
 export default function WhatIsIt() {
   return (
     <section
       id="que-es"
-      className="py-12 sm:py-16 px-4 sm:px-6 bg-gradient-to-b from-[#F4FBEF] via-[#EBF6EE] to-[#E2F3DF]"
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden scroll-mt-18"
     >
-      <div className="max-w-5xl mx-auto">
-        {/* Encabezado limpio estilo video */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="text-center max-w-2xl mx-auto mb-10 sm:mb-12"
-        >
-          <span className="inline-block bg-[#154726]/10 text-[#154726] text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
-            Hidrogel Inteligente de Origen Vegetal
-          </span>
-          <h2 className="text-3xl sm:text-5xl font-serif font-normal text-[#154726] tracking-wide mb-3">
-            ¿Qué es <span className="text-[#1E6FD9]">HydraTerra®</span>?
-          </h2>
-          <p className="text-sm sm:text-lg text-[#2C5E4F] leading-relaxed">
-            El aliado natural que guarda el agua justo donde tus plantas la necesitan y la libera de forma gradual.
-          </p>
-        </motion.div>
+      <FloatingCutout
+        src="/media/cutouts/cutout-hojas-esquina.webp"
+        parallax="down"
+        width={280}
+        height={280}
+        className="hidden md:block absolute -top-16 -right-16 w-52 lg:w-64 opacity-90 z-0 rotate-180"
+      />
 
-        {/* Layout 2 columnas en desktop, vertical súper limpio en móvil */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* Izquierda: Envase real Doypack Kraft 250g + Cuchara 2.5D (fiel al fotograma del video) */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5 flex justify-center"
-          >
-            <div className="relative flex items-end justify-center w-full max-w-[360px] pt-4 pb-2">
-              {/* Halo luminoso suave */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.95)_0%,rgba(126,208,245,0.28)_55%,rgba(88,166,70,0)_75%)] pointer-events-none"
-              />
+      <div className="relative z-10 max-w-7xl mx-auto space-y-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          {/* Left Column: Definition + Official Promo Reel (reel-para-que-sirve.mp4) */}
+          <ScrollReveal direction="left" className="lg:col-span-7 space-y-6">
+            <div className="space-y-3">
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
+                ¿Qué es HydraTerra®?
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-700 leading-relaxed">
+                <strong>Biomaterial superabsorbente de origen vegetal</strong>{" "}
+                que absorbe y retiene agua junto a las raíces, liberándola
+                gradualmente para prolongar su disponibilidad y proteger al
+                cultivo frente al estrés hídrico entre riegos.
+              </p>
+            </div>
 
-              {/* Envase Kraft Real */}
-              <div className="relative z-10 -mr-10 sm:-mr-12">
-                <span className="absolute -top-3 -left-3 z-20 bg-[#154726] text-white text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full shadow-md -rotate-6">
-                  250 g · 2 kg
-                </span>
-                <img
-                  src="/images/25d/bag-250g.png"
-                  alt="Envase Doypack Kraft 250 g de HydraTerra hidrogel de origen vegetal"
-                  className="h-64 sm:h-80 w-auto object-contain drop-shadow-[0_20px_28px_rgba(21,71,38,0.22)]"
-                  loading="lazy"
-                />
+            <div className="bg-[#F9FBF8] border border-neutral-200/90 rounded-md p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+              <div className="sm:col-span-5 flex justify-center">
+                <div className="w-full max-w-[235px] aspect-[9/16] rounded-md overflow-hidden bg-neutral-950 border border-neutral-200 shadow-md">
+                  <video
+                    src="/media/videos/reel-para-que-sirve.mp4"
+                    poster="/media/thumbs/reel-para-que-sirve-poster.webp"
+                    width={720}
+                    height={1280}
+                    loading="lazy"
+                    controls
+                    playsInline
+                    preload="none"
+                    className="w-full h-full object-cover block"
+                    aria-label="¿Para qué sirve HydraTerra? — Video promocional oficial"
+                  />
+                </div>
               </div>
 
-              {/* Cuchara de madera 2.5D con gránulos */}
-              <img
-                src="/images/25d/prop-scoop.png"
-                alt="Cuchara de madera con gránulos vegetales dorados de HydraTerra"
-                className="relative z-20 h-32 sm:h-40 w-auto object-contain mb-2 drop-shadow-[0_14px_20px_rgba(70,40,18,0.25)] -rotate-6"
-                loading="lazy"
-              />
+              <div className="sm:col-span-7 space-y-3">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3B7D20]">
+                  Video Promocional · 14 s
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-extrabold text-neutral-950 leading-snug">
+                  ¿Para qué sirve HydraTerra®?
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  Mira en segundos cómo HydraTerra® crea una reserva hídrica
+                  natural en el sustrato para proteger tus plantas de hogar,
+                  vivero y jardín.
+                </p>
+                <ul className="space-y-2 pt-1">
+                  {PROMO_REEL_HIGHLIGHTS.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-xs sm:text-sm text-neutral-800"
+                    >
+                      <Check className="w-4 h-4 text-[#5BAE38] shrink-0 mt-0.5 stroke-[2.5]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </motion.div>
+          </ScrollReveal>
 
-          {/* Derecha: 3 Tarjetas limpias estilo editorial */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            {PILLARS.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.08 }}
-                className="bg-white/95 rounded-3xl p-4 sm:p-5 flex items-center gap-4 border border-white shadow-[0_12px_30px_rgba(21,71,38,0.09)]"
-              >
-                <div
-                  className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: item.bg, color: item.accent }}
-                >
-                  {item.icon === "leaf" && <IconLeaf className="w-6 h-6 sm:w-7 sm:h-7" />}
-                  {item.icon === "shield" && <IconShield className="w-6 h-6 sm:w-7 sm:h-7" />}
-                  {item.icon === "patent" && (
-                    <svg className="w-6 h-6 sm:w-7 sm:h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="9" r="6" />
-                      <path d="M8.5 14.5 7 22l5-2.5L17 22l-1.5-7.5" />
-                      <path d="m9.5 9 1.7 1.7L14.8 7" />
-                    </svg>
-                  )}
+          {/* Right Column: Real Petri Dishes Pair + 2 KPIs + 4 Characteristics (PPT Slide 2) */}
+          <ScrollReveal
+            direction="right"
+            delay={0.08}
+            className="lg:col-span-5 space-y-5"
+          >
+            {/* Side-by-side Dry Granules vs Hydrated Gel in Petri Dishes */}
+            <div className="grid grid-cols-2 gap-3">
+              <figure className="rounded-md overflow-hidden border border-neutral-200 bg-neutral-100">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src="/media/photos/udec-petri-granulos-secos.webp"
+                    alt="Gránulos secos de origen vegetal HydraTerra en placa Petri"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                <div>
-                  <h3 className="font-sans font-extrabold text-base sm:text-lg text-[#154726] leading-snug">
-                    {item.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#2C5E4F] leading-relaxed mt-0.5">
-                    {item.desc}
-                  </p>
+                <figcaption className="px-3 py-1.5 text-[11px] font-semibold text-neutral-600 bg-white text-center">
+                  Gránulo seco vegetal
+                </figcaption>
+              </figure>
+              <figure className="rounded-md overflow-hidden border border-neutral-200 bg-neutral-100">
+                <div className="aspect-[4/3] overflow-hidden">
+                  <img
+                    src="/media/photos/udec-petri-hidrogel-hidratado.webp"
+                    alt="Hidrogel vegetal HydraTerra activado con agua en placa Petri"
+                    width={800}
+                    height={600}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-              </motion.div>
-            ))}
-          </div>
+                <figcaption className="px-3 py-1.5 text-[11px] font-semibold text-[#3B7D20] bg-[#ECF5E8] text-center">
+                  Hidrogel hidratado
+                </figcaption>
+              </figure>
+            </div>
+
+            {/* 2 Highlight KPI Cards from Slide 2 */}
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-[#191E1B] text-white rounded-md p-4 text-center flex flex-col justify-center">
+                <span className="font-display text-2xl sm:text-3xl font-extrabold text-[#7EE054]">
+                  Hasta 300×
+                </span>
+                <span className="text-xs text-white/85 mt-1">
+                  su peso en agua
+                </span>
+              </div>
+              <div className="bg-[#ECF5E8] border border-[#5BAE38]/25 text-neutral-950 rounded-md p-4 text-center flex flex-col justify-center">
+                <span className="font-display text-base sm:text-lg font-extrabold text-[#191E1B]">
+                  Origen vegetal
+                </span>
+                <span className="text-xs text-neutral-700 mt-1">
+                  biodegradable · sin microplásticos
+                </span>
+              </div>
+            </div>
+
+            {/* Characteristics Checklist */}
+            <div className="space-y-2.5 pt-1">
+              <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#3B7D20]">
+                Características
+              </p>
+              <ul className="space-y-2">
+                {CHARACTERISTICS.map((char) => (
+                  <li
+                    key={char}
+                    className="flex items-start gap-2.5 text-sm text-neutral-800"
+                  >
+                    <Check className="w-4 h-4 text-[#5BAE38] shrink-0 mt-0.5 stroke-[2.5]" />
+                    <span>{char}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </ScrollReveal>
         </div>
+
+        {/* Exact PPT Slide 2 Bottom Callout Banner + EU 2028 Regulatory Context */}
+        <ScrollReveal delay={0.1}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="bg-[#ECF5E8] border-l-4 border-[#5BAE38] rounded-md px-6 py-4 text-sm sm:text-base text-neutral-900">
+              <strong className="text-[#191E1B]">
+                HydraTerra no reemplaza el riego:
+              </strong>{" "}
+              complementa el manejo hídrico del cultivo entregando agua
+              gradualmente en la zona radicular.
+            </div>
+            <div className="bg-[#191E1B] border-l-4 border-[#DDA83F] rounded-md px-6 py-4 text-sm sm:text-base text-white/90">
+              <strong className="text-[#8CE563]">
+                Anticipando la normativa UE 2028:
+              </strong>{" "}
+              Europa prohibirá los superabsorbentes petroquímicos en
+              agricultura desde 2028, impulsando alternativas 100% vegetales
+              como HydraTerra®.
+            </div>
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

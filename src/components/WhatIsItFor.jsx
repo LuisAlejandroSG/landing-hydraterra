@@ -57,8 +57,11 @@ export default function WhatIsItFor() {
 
               <div className="rounded-3xl overflow-hidden border-2 border-white/25 aspect-[4/3] shadow-xl">
                 <img
-                  src="/images/poster-hydraterra-video.jpg"
-                  alt="Plántula saludable con perlas cristalinas de hidrogel HydraTerra en suelo fértil"
+                  src="/media/photos/manos-frutilla-gel.webp"
+                  width={1280}
+                  height={1920}
+                  decoding="async"
+                  alt="Manos sosteniendo plántula de frutilla en flor con partículas hidratadas de HydraTerra"
                   className="w-full h-full object-cover"
                   loading="lazy"
                 />

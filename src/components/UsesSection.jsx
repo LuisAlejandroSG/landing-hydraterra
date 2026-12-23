@@ -1,186 +1,175 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { SproutEyebrow } from "@/components/FloatingCutout";
+import {
+  ScrollReveal,
+  ScrollStaggerGrid,
+  ScrollStaggerItem,
+} from "@/components/ScrollReveal";
 
-const USE_WORLDS = [
+const PPT_CROP_CARDS = [
   {
-    id: "agricola",
-    tag: "Mundo Agrícola",
-    image: "/images/25d/use-agriculture.jpg",
-    imageAlt: "Ilustración 2.5D de cultivos agrícolas chilenos con riego optimizado con HydraTerra",
-    accentProp: "/images/25d/prop-scoop.png",
-    accentAlt: "Cuchara dosificadora de madera con gránulos HydraTerra",
-    reverse: false,
-    benefits: [
-      "Reduce la frecuencia de riego hasta un 50% en hortalizas y frutales.",
-      "Evita la lixiviación de fertilizantes, manteniéndolos disponibles junto a la raíz.",
-      "Mejora la uniformidad y calibre de la cosecha en suelos arenosos o francos.",
+    id: "viveros",
+    title: "Viveros y producción de plantines",
+    image: "/media/photos/vivero-invernadero-bandejas-industrial.webp",
+    imageAlt: "Invernadero comercial con bandejas de plantines de vivero",
+    bullets: [
+      {
+        lead: "Mayor homogeneidad de tamaño y desarrollo:",
+        text: "al mantener humedad más estable en el sustrato.",
+      },
+      {
+        lead: "Menores pérdidas durante la producción y el trasplante:",
+        text: "al prolongar la disponibilidad hídrica en las etapas críticas.",
+      },
+      {
+        lead: "Menores condiciones favorables para enfermedades fungosas:",
+        text: "al evitar excesos de humedad asociados a riegos frecuentes, con un manejo adecuado.",
+      },
     ],
-    howTo: [
-      "Aplicación en seco o pre-hidratado directo en el surco o hoyo de plantación.",
-      "En frutales establecidos: incorporar a 15–25 cm en la banda de riego.",
-      "Dosificación referencial: 20–40 kg/ha en extensivos o 30–150 g en frutales.",
+  },
+  {
+    id: "hortalizas",
+    title: "Producción de hortalizas",
+    image: "/media/photos/ensayo-bandejas-tomate-almacigo.webp",
+    imageAlt: "Bandejas de almácigos de hortalizas evaluadas con HydraTerra",
+    bullets: [
+      {
+        lead: "Mejor establecimiento postrasplante:",
+        text: "al favorecer la disponibilidad de agua durante la adaptación de las plantas.",
+      },
+      {
+        lead: "Menor riesgo de aborto floral y fallas de cuaja:",
+        text: "al mantener una mejor condición hídrica durante las etapas críticas.",
+      },
+      {
+        lead: "Mayor estabilidad en el desarrollo y calidad del producto:",
+        text: "al moderar las fluctuaciones de humedad durante el crecimiento.",
+      },
     ],
+  },
+  {
+    id: "fruticola",
+    title: "Producción frutícola",
+    image: "/media/photos/campo-aplicacion-hoyo-plantacion.webp",
+    imageAlt: "Aplicación de HydraTerra en hoyo de plantación frutal",
+    bullets: [
+      {
+        lead: "Mayor prendimiento y supervivencia de plantas nuevas:",
+        text: "al prolongar la disponibilidad de agua durante el establecimiento.",
+      },
+      {
+        lead: "Desarrollo más rápido y homogéneo del huerto:",
+        text: "al favorecer condiciones de humedad estables para el crecimiento de raíces y copa.",
+      },
+      {
+        lead: "Mejor calibre y calidad comercial de la fruta:",
+        text: "al mejorar la disponibilidad hídrica durante el crecimiento del fruto.",
+      },
+    ],
+  },
+];
+
+const EXTRA_SECTORS = [
+  {
+    id: "forestal",
+    tag: "Sector Forestal · Validado en 7,8 ha CMPC",
+    title: "Plantación forestal mecanizada y secano",
+    image: "/media/photos/campo-plantador-mecanizado-forestal.webp",
+    desc: "Flujo homogéneo sin grumos ni obstrucciones en cabezales plantadores mecanizados, con >98% de sobrevivencia en Pino radiata (suelo Trumao) y 0% microplásticos.",
   },
   {
     id: "jardin",
-    tag: "Casa & Jardín",
-    image: "/images/25d/use-home-pots.jpg",
-    imageAlt: "Ilustración 2.5D de macetas y plantas de hogar vibrantes con HydraTerra",
-    accentProp: "/images/25d/prop-watering-can.png",
-    accentAlt: "Regadera verde 2.5D para activar HydraTerra",
-    reverse: true,
-    benefits: [
-      "Mantiene tus macetas, jardineras y césped hidratados durante viajes o vacaciones.",
-      "Evita el marchitamiento por golpes de calor y potencia la floración ornamental.",
-      "100% inocuo para niños, mascotas, lombrices y microorganismos benéficos.",
-    ],
-    howTo: [
-      "Mezclar de 2 a 10 g por macetero en el sustrato antes de plantar.",
-      "En macetas existentes: hacer 3–4 orificios hacia la raíz, aplicar y regar.",
-      "Para prados y césped: incorporar 30–50 g/m² antes de sembrar o instalar palmetas.",
-    ],
-  },
-  {
-    id: "forestal",
-    tag: "Mundo Forestal & Viveros",
-    image: "/images/25d/use-forestry.jpg",
-    imageAlt: "Ilustración 2.5D de reforestación y plantines nativos en ladera",
-    accentProp: "/images/25d/bag-250g.png",
-    accentAlt: "Envase Doypack Kraft 250g HydraTerra",
-    reverse: false,
-    benefits: [
-      "Hasta 99% de sobrevivencia en ensayos de campo de establecimiento forestal.",
-      "Protege raíces desnudas o en bandeja (speedling) frente al estrés en secano.",
-      "Ideal para restauración ecológica de bosque nativo sin dejar microplásticos.",
-    ],
-    howTo: [
-      "Inmersión de raíces (slurry) o gel hidratado directo en la casilla de plantación.",
-      "En viveros: mezclar 5–10 g por litro de sustrato previo al llenado de bandejas.",
-      "En forestal: 1 a 2 g por plantín en el momento del establecimiento.",
-    ],
+    tag: "Casa & Jardín · Formato 250 g",
+    title: "Maceteros, jardines, huertos y césped",
+    image: "/media/photos/uso-cenital-macetas.webp",
+    desc: "Seguro hídrico 100% vegetal e inocuo para niños, mascotas y huertos comestibles: protege tus plantas frente a olas de calor o días sin riego habitual.",
   },
 ];
 
 export default function UsesSection() {
   return (
-    <section id="usos" className="bg-[#58A646] text-white py-14 sm:py-20 px-4 sm:px-6 overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="mb-12 sm:mb-14 max-w-2xl"
-        >
-          <span className="inline-block bg-[#154726]/35 text-[#EAF7E4] text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
-            Versatilidad Comprobada
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-normal leading-snug">
-            Descubre su uso para el Mundo Agrícola, Casa &amp; Jardín y Forestal
+    <section
+      id="usos"
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F9FBF8] text-neutral-950 border-t border-neutral-200/70 scroll-mt-18"
+    >
+      <div className="max-w-7xl mx-auto space-y-10">
+        <ScrollReveal className="space-y-2 max-w-2xl">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
+            HydraTerra®: Más valor para cada cultivo
           </h2>
-        </motion.div>
+        </ScrollReveal>
 
-        <div className="space-y-14 sm:space-y-16">
-          {USE_WORLDS.map((world) => (
-            <motion.div
-              key={world.id}
-              initial={{ opacity: 0, y: 26 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.55 }}
-              className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
-            >
-              {/* Columna Ilustración 2.5D con Prop Flotante */}
-              <div
-                className={`md:col-span-5 relative ${
-                  world.reverse ? "order-1 md:order-2" : ""
-                }`}
-              >
-                <div className="rounded-3xl overflow-hidden aspect-square bg-[#154726]/20 border-4 border-white/30 shadow-[0_20px_45px_rgba(21,71,38,0.28)] group">
+        {/* Exact 3 Agronomic Pillars from PPT Slide 5 */}
+        <ScrollStaggerGrid className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {PPT_CROP_CARDS.map((card) => (
+            <ScrollStaggerItem key={card.id}>
+              <article className="group h-full bg-white rounded-md border border-neutral-200 overflow-hidden flex flex-col shadow-sm hover:border-[#5BAE38]/60 hover:shadow-md transition-all">
+                <div className="aspect-[16/10] bg-neutral-100 overflow-hidden">
                   <img
-                    src={world.image}
-                    alt={world.imageAlt}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    src={card.image}
+                    width={600}
+                    height={800}
+                    decoding="async"
+                    alt={card.imageAlt}
                     loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <motion.img
-                  src={world.accentProp}
-                  alt={world.accentAlt}
-                  animate={{ y: [0, -7, 0] }}
-                  transition={{ duration: 3.4, repeat: Infinity, ease: "easeInOut" }}
-                  className="hidden sm:block absolute -bottom-5 -right-4 h-24 w-auto object-contain drop-shadow-[0_14px_20px_rgba(21,71,38,0.38)] pointer-events-none"
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Columna Listas con Vida y Micro-interacción */}
-              <div
-                className={`md:col-span-7 space-y-5 text-xs sm:text-sm ${
-                  world.reverse ? "order-2 md:order-1" : ""
-                }`}
-              >
-                <span className="inline-flex items-center gap-2 bg-white text-[#154726] font-extrabold text-xs sm:text-sm uppercase tracking-wider px-4 py-1.5 rounded-full shadow-sm">
-                  <span className="w-2 h-2 rounded-full bg-[#58A646]" aria-hidden="true" />
-                  <span>{world.tag}</span>
-                </span>
-
-                <div>
-                  <h3 className="font-extrabold text-sm sm:text-base mb-2.5 text-white">
-                    Beneficios clave
+                <div className="p-6 space-y-4 flex-1">
+                  <h3 className="font-display text-xl font-extrabold text-[#191E1B] leading-snug">
+                    {card.title}
                   </h3>
-                  <ul className="space-y-2.5">
-                    {world.benefits.map((b, i) => (
-                      <motion.li
-                        key={b}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.35, delay: i * 0.07 }}
-                        className="flex items-start gap-3 bg-white/12 hover:bg-white/20 transition-colors rounded-2xl px-3.5 py-2.5 border border-white/15 leading-relaxed"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-0.5 w-5 h-5 rounded-full bg-[#E6F5DF] text-[#154726] font-extrabold text-xs flex items-center justify-center shrink-0"
-                        >
-                          ✓
+                  <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-700 leading-relaxed">
+                    {card.bullets.map((b) => (
+                      <li key={b.lead} className="flex items-start gap-2">
+                        <span className="text-[#5BAE38] font-extrabold mt-0.5">
+                          •
                         </span>
-                        <span>{b}</span>
-                      </motion.li>
+                        <span>
+                          <strong className="text-neutral-950">{b.lead}</strong>{" "}
+                          {b.text}
+                        </span>
+                      </li>
                     ))}
                   </ul>
                 </div>
-
-                <div>
-                  <h3 className="font-extrabold text-sm sm:text-base mb-2.5 text-white">
-                    Cómo se aplica
-                  </h3>
-                  <ul className="space-y-2.5">
-                    {world.howTo.map((h, i) => (
-                      <motion.li
-                        key={h}
-                        initial={{ opacity: 0, x: -10 }}
-                        whileInView={{ opacity: 1, x: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.35, delay: i * 0.07 }}
-                        className="flex items-start gap-3 bg-[#154726]/28 hover:bg-[#154726]/40 transition-colors rounded-2xl px-3.5 py-2.5 border border-white/10 leading-relaxed"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-0.5 w-5 h-5 rounded-full bg-[#DDA83F] text-[#154726] font-extrabold text-xs flex items-center justify-center shrink-0"
-                        >
-                          {i + 1}
-                        </span>
-                        <span>{h}</span>
-                      </motion.li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </motion.div>
+              </article>
+            </ScrollStaggerItem>
           ))}
-        </div>
+        </ScrollStaggerGrid>
+
+        {/* Complementary Forestry & Home/Garden Strip */}
+        <ScrollStaggerGrid className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {EXTRA_SECTORS.map((sec) => (
+            <ScrollStaggerItem key={sec.id}>
+              <article className="h-full bg-white rounded-md border border-neutral-200 overflow-hidden grid grid-cols-1 sm:grid-cols-12 shadow-sm">
+                <div className="sm:col-span-5 aspect-[16/10] sm:aspect-auto bg-neutral-100 overflow-hidden">
+                  <img
+                    src={sec.image}
+                    width={600}
+                    height={800}
+                    decoding="async"
+                    alt={sec.title}
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-center space-y-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
+                    {sec.tag}
+                  </span>
+                  <h3 className="font-display text-lg font-extrabold text-neutral-950">
+                    {sec.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    {sec.desc}
+                  </p>
+                </div>
+              </article>
+            </ScrollStaggerItem>
+          ))}
+        </ScrollStaggerGrid>
       </div>
     </section>
   );

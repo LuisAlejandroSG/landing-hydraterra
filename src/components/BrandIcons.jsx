@@ -4,15 +4,16 @@ export function AndesGreenTechLogo({ variant = "light", className = "h-10 w-auto
     <img
       src="/images/logo-andesgt.png"
       alt="Andes GreenTech"
-      width={2048}
-      height={746}
+      width={560}
+      height={204}
+      decoding="async"
       className={`${className} object-contain`}
     />
   );
 
   if (isDark) {
     return (
-      <span className="inline-flex items-center bg-white/95 rounded-2xl px-4 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
+      <span className="inline-flex items-center bg-white/95 rounded-md px-4 py-2 shadow-[0_8px_24px_rgba(0,0,0,0.22)]">
         {img}
       </span>
     );
@@ -38,7 +39,7 @@ export function HydraTerraLogo({
 
   if (isDark) {
     return (
-      <span className="inline-flex items-center bg-[#E8F3F8] rounded-full px-5 py-2 shadow-[0_8px_24px_rgba(21,71,38,0.18)]">
+      <span className="inline-flex items-center bg-white/95 rounded-md px-4 py-2 shadow-[0_8px_24px_rgba(21,71,38,0.18)]">
         {img}
       </span>
     );

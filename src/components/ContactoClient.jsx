@@ -3,6 +3,11 @@
 import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { companyInfo } from "@/data/landingData";
+import { captureLeadInCrm, submitToWeb3Forms } from "@/lib/web3forms";
+import RequestCallbackButton from "@/components/RequestCallbackButton";
+import { OrganicWaveDivider } from "@/components/OrganicWaves";
+import { FloatingCutout, SproutEyebrow } from "@/components/FloatingCutout";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import {
   IconArrowRight,
   IconInstagram,
@@ -10,11 +15,11 @@ import {
   IconMapPin,
   IconPhone,
 } from "@/components/BrandIcons";
-import { HydraEmoji } from "@/components/HydraEmojis";
 
 const INTEREST_OPTIONS = [
   "HydraTerra® (250 g)",
-  "HydraTerra® (Agrícola / Mayorista)",
+  "HydraTerra® BioShield (250 g · Agrícola / Fertirriego)",
+  "Distribución / Puntos de Venta",
   "Biosoluciones / Biopolímeros",
   "I+D aplicada",
   "Transferencia Tecnológica",
@@ -44,21 +49,22 @@ function ContactFormInner() {
     setErrorMsg("");
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: companyInfo.web3formsKey,
-          subject: `Nuevo contacto web (${formData.interest || "General"}) — Andes GreenTech`,
-          from_name: "Formulario Web — Andes GreenTech",
-          ...formData,
-        }),
+      const botcheck = Boolean(e.currentTarget.elements?.namedItem("botcheck")?.checked);
+      const result = await submitToWeb3Forms({
+        subject: `Nuevo contacto web (${formData.interest || "General"}) — Andes GreenTech`,
+        from_name: "Formulario Web — Andes GreenTech",
+        ...formData,
+        botcheck,
       });
-      const result = await response.json();
-      if (response.ok && result.success) {
+      if (result.ok) {
+        if (!botcheck) {
+          captureLeadInCrm({
+            name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            notes: `[Contacto /contacto · ${formData.interest || "General"}] ${formData.company ? `Empresa: ${formData.company}. ` : ""}${formData.message}`,
+          }).catch(() => {});
+        }
         router.push("/gracias");
       } else {
         setErrorMsg(
@@ -76,6 +82,13 @@ function ContactFormInner() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
+      <input
+        type="checkbox"
+        name="botcheck"
+        tabIndex={-1}
+        aria-hidden="true"
+        className="hidden"
+      />
       <div>
         <label
           htmlFor="corp-name"
@@ -93,7 +106,7 @@ function ContactFormInner() {
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           placeholder="Juan Pérez"
-          className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-2xl text-sm font-medium focus:border-[#58A646] focus:bg-white"
+          className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
         />
       </div>
 
@@ -114,7 +127,7 @@ function ContactFormInner() {
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="nombre@empresa.cl"
-            className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-2xl text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
           />
         </div>
 
@@ -133,7 +146,7 @@ function ContactFormInner() {
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+56 9 1234 5678"
-            className="w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-2xl text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
           />
         </div>
       </div>
@@ -156,7 +169,7 @@ function ContactFormInner() {
               setFormData({ ...formData, company: e.target.value })
             }
             placeholder="Agrícola / Institución"
-            className="w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-2xl text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
           />
         </div>
 
@@ -175,7 +188,7 @@ function ContactFormInner() {
             onChange={(e) =>
               setFormData({ ...formData, interest: e.target.value })
             }
-            className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-2xl text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
           >
             <option value="">Selecciona una opción</option>
             {INTEREST_OPTIONS.map((opt) => (
@@ -203,7 +216,7 @@ function ContactFormInner() {
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Cuéntanos sobre tu cultivo, hectáreas, proyecto industrial o consulta técnica..."
-          className="contact-field-control w-full bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-2xl text-sm font-medium resize-y focus:border-[#58A646] focus:bg-white"
+          className="contact-field-control w-full bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium resize-y focus:border-[#58A646] focus:bg-white"
         />
       </div>
 
@@ -217,17 +230,19 @@ function ContactFormInner() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 bg-[#DDA83F] hover:bg-[#C89D3C] text-[#154726] font-extrabold text-sm px-7 py-3.5 min-h-12 rounded-full shadow-md transition-colors cursor-pointer disabled:opacity-70"
+          className="inline-flex items-center gap-2 btn-brand-gradient text-white font-bold text-sm px-7 py-3.5 min-h-12 rounded shadow-md cursor-pointer disabled:opacity-70"
         >
           <span>{isSubmitting ? "Enviando..." : "Enviar mensaje"}</span>
           <IconArrowRight className="w-4 h-4" />
         </button>
 
+        <RequestCallbackButton source="Página Contacto" variant="light" className="min-h-12" />
+
         <a
           href={`${companyInfo.whatsappUrl}?text=${encodeURIComponent("Hola Andes GreenTech, quiero hacer una consulta técnica.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#58A646] hover:bg-[#478c37] text-white font-bold text-sm px-6 py-3.5 min-h-12 rounded-full shadow-md transition-colors"
+          className="inline-flex items-center gap-2 bg-[#236B36] hover:bg-[#165B8C] text-white font-bold text-sm px-6 py-3.5 min-h-12 rounded shadow-md transition-colors"
         >
           <span>Escribir por WhatsApp</span>
         </a>
@@ -238,132 +253,148 @@ function ContactFormInner() {
 
 export default function ContactoClient() {
   return (
-    <main className="relative overflow-x-hidden">
-      <div
-        aria-hidden="true"
-        className="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#58A646]/15 pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute top-64 -left-24 w-80 h-80 rounded-full bg-[#47A7D3]/15 pointer-events-none"
-      />
-
-      {/* Hero */}
-      <section className="relative z-10 py-14 sm:py-16 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
-        <div className="max-w-3xl">
-          <span className="inline-block bg-[#58A646] text-white text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
-            Contacto · Atención Técnica y Comercial
-          </span>
-          <h1
-            id="contenido-principal"
-            tabIndex={-1}
-            className="font-display text-4xl sm:text-5xl text-[#154726] leading-[1.08] mb-4 focus:outline-none"
-          >
-            Conversemos sobre{" "}
-            <span className="text-[#58A646]">biosoluciones</span> para tu proyecto.
-          </h1>
-          <p className="text-base text-[#2C5E4F] leading-relaxed">
-            Nuestro equipo técnico en Concepción te asesora en <strong>dosis, distribución y pilotos</strong> en menos de 24 horas hábiles.
-          </p>
-        </div>
+    <main className="bg-white text-neutral-950">
+      {/* Hero — Green Wave Band */}
+      <section className="relative py-14 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white overflow-hidden">
+        <ScrollReveal className="relative z-10 max-w-7xl mx-auto">
+          <div className="max-w-3xl space-y-3">
+            <h1
+              id="contenido-principal"
+              tabIndex={-1}
+              className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-[1.06] focus:outline-none"
+            >
+              Conversemos sobre tu proyecto.
+            </h1>
+            <p className="text-base text-white/92 leading-relaxed">
+              Nuestro equipo técnico te asesora en dosis, distribución y pilotos en menos de 24 horas hábiles.
+            </p>
+          </div>
+        </ScrollReveal>
       </section>
+      <OrganicWaveDivider topColor="#5BAE38" bottomColor="#FFFFFF" accentColor="#47A7D3" flip />
 
-      {/* Form + Info Cards */}
-      <section className="relative z-10 pb-20 px-4 sm:px-8 lg:px-12 max-w-7xl mx-auto">
+      {/* Form + Info Card + Cutouts */}
+      <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <FloatingCutout
+          src="/media/cutouts/cutout-cuchara-granulos.webp"
+          parallax="down"
+          width={240}
+          height={190}
+          className="hidden lg:block absolute -top-8 right-6 w-52 z-10"
+        />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-9 shadow-[0_18px_45px_rgba(21,71,38,0.1)] border-2 border-white">
-            <div className="flex items-center gap-3 mb-5">
-              <HydraEmoji name="gotasBrote" size="sm" ring="mist" />
-              <div>
-                <h2 className="font-sans text-xl font-extrabold text-[#154726]">
-                  Envíanos un mensaje
-                </h2>
-                <p className="text-xs text-[#2C5E4F]">
-                  Respuesta directa en menos de 24 horas hábiles.
-                </p>
-              </div>
+          <div className="lg:col-span-7 bg-white rounded-md p-6 sm:p-8 border border-neutral-200">
+            <div className="mb-6">
+              <h2 className="font-display text-xl font-bold text-neutral-950">
+                Envíanos un mensaje
+              </h2>
+              <p className="text-xs sm:text-sm text-neutral-500 mt-1">
+                Respuesta directa en menos de 24 horas hábiles.
+              </p>
             </div>
             <Suspense fallback={<div className="h-64" />}>
               <ContactFormInner />
             </Suspense>
           </div>
 
-          <aside className="lg:col-span-5 space-y-4">
-            <div className="bg-white rounded-3xl p-5 shadow-md border-2 border-white hover:border-[#58A646] transition-all flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#47A7D3]/15 text-[#0B4F8A] flex items-center justify-center shrink-0">
-                <IconMail className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-sans text-sm font-extrabold text-[#154726]">Email</h3>
-                <a
-                  href={`mailto:${companyInfo.email}`}
-                  className="text-sm font-bold text-[#58A646] hover:underline"
-                >
-                  {companyInfo.email}
-                </a>
-                <p className="text-xs text-[#2C5E4F] mt-0.5">
-                  Atención técnica y cotizaciones B2B/B2C
-                </p>
-              </div>
-            </div>
+          <aside className="lg:col-span-5 space-y-6">
+            <div className="rounded-md bg-[#191E1B] text-white p-7 sm:p-8 space-y-6 shadow-md">
+              <div className="border-b border-white/15 pb-5">
 
-            <div className="bg-white rounded-3xl p-5 shadow-md border-2 border-white hover:border-[#58A646] transition-all flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#58A646]/15 text-[#154726] flex items-center justify-center shrink-0">
-                <IconPhone className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-sans text-sm font-extrabold text-[#154726]">
-                  Teléfono &amp; WhatsApp
-                </h3>
-                <a
-                  href={companyInfo.phoneHref}
-                  className="text-sm font-bold text-[#58A646] hover:underline"
-                >
-                  {companyInfo.phoneDisplay}
-                </a>
-                <p className="text-xs text-[#2C5E4F] mt-0.5">
-                  Lunes a Viernes · 9:00 a 18:00 hrs
+                <h2 className="font-serif text-2xl sm:text-3xl text-white mt-1.5">
+                  Atención técnica y comercial
+                </h2>
+                <p className="text-xs sm:text-sm text-white/80 mt-2 leading-relaxed">
+                  Lunes a Viernes · 9:00 a 18:00 hrs. Respondemos cotizaciones, distribución y consultas agronómicas.
                 </p>
               </div>
-            </div>
 
-            <div className="bg-white rounded-3xl p-5 shadow-md border-2 border-white hover:border-[#58A646] transition-all flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#DDA83F]/20 text-[#154726] flex items-center justify-center shrink-0">
-                <IconInstagram className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-sans text-sm font-extrabold text-[#154726]">
-                  Instagram Oficial
-                </h3>
-                <a
-                  href={companyInfo.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-bold text-[#58A646] hover:underline"
-                >
-                  {companyInfo.instagram}
-                </a>
-                <p className="text-xs text-[#2C5E4F] mt-0.5">
-                  Ensayos, novedades y consejos de aplicación
-                </p>
-              </div>
-            </div>
+              <ul className="space-y-5 text-sm">
+                <li className="flex items-start gap-3.5">
+                  <span className="w-10 h-10 rounded bg-white/12 text-[#3FA9D6] flex items-center justify-center shrink-0">
+                    <IconMail className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
+                      Email
+                    </span>
+                    <a
+                      href={`mailto:${companyInfo.email}`}
+                      className="font-bold text-white hover:text-[#DDA83F] transition-colors"
+                    >
+                      {companyInfo.email}
+                    </a>
+                  </div>
+                </li>
 
-            <div className="bg-white rounded-3xl p-5 shadow-md border-2 border-white hover:border-[#58A646] transition-all flex items-start gap-4">
-              <div className="w-12 h-12 rounded-full bg-[#154726]/10 text-[#154726] flex items-center justify-center shrink-0">
-                <IconMapPin className="w-5 h-5" />
-              </div>
-              <div>
-                <h3 className="font-sans text-sm font-extrabold text-[#154726]">
-                  Ubicación
-                </h3>
-                <p className="text-sm font-bold text-[#154726]">
-                  {companyInfo.address}
-                </p>
-                <p className="text-xs text-[#2C5E4F] mt-0.5">
-                  {companyInfo.region}
-                </p>
-              </div>
+                <li className="flex items-start gap-3.5">
+                  <span className="w-10 h-10 rounded bg-white/12 text-[#A6E28F] flex items-center justify-center shrink-0">
+                    <IconPhone className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
+                      Teléfono &amp; WhatsApp
+                    </span>
+                    <a
+                      href={companyInfo.phoneHref}
+                      className="font-bold text-white hover:text-[#DDA83F] transition-colors"
+                    >
+                      {companyInfo.phoneDisplay}
+                    </a>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3.5">
+                  <span className="w-10 h-10 rounded bg-white/12 text-[#DDA83F] flex items-center justify-center shrink-0">
+                    <IconInstagram className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
+                      Instagram Oficial
+                    </span>
+                    <a
+                      href={companyInfo.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-white hover:text-[#DDA83F] transition-colors"
+                    >
+                      {companyInfo.instagram}
+                    </a>
+                  </div>
+                </li>
+
+                <li className="flex items-start gap-3.5">
+                  <span className="w-10 h-10 rounded bg-white/12 text-[#DDA83F] flex items-center justify-center shrink-0">
+                    <IconMapPin className="w-4 h-4" />
+                  </span>
+                  <div>
+                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
+                      Ubicación
+                    </span>
+                    <p className="font-bold text-white">{companyInfo.address}</p>
+                    <p className="text-xs text-white/70">{companyInfo.region}</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div className="hidden lg:flex flex-col items-center pt-2">
+              <img
+                src="/media/cutouts/cutout-mujer-doypack.webp"
+                alt="Especialista sosteniendo el envase real de HydraTerra 250 g"
+                width={300}
+                height={340}
+                loading="lazy"
+                className="relative z-10 w-60 h-auto object-contain drop-shadow-[0_16px_24px_rgba(0,0,0,0.14)]"
+              />
+              <img
+                src="/media/cutouts/grass-strip.webp"
+                alt=""
+                aria-hidden="true"
+                width={340}
+                height={80}
+                loading="lazy"
+                className="relative z-20 w-72 h-10 object-cover object-top -mt-5 pointer-events-none select-none"
+              />
             </div>
           </aside>
         </div>

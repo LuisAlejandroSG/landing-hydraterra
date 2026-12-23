@@ -197,6 +197,9 @@ export default function HydraRoiCalculator() {
               <div className="w-16 h-20 rounded-2xl overflow-hidden bg-[#E8F3F8] shrink-0 border-2 border-white/30">
                 <img
                   src={product.image}
+                  width={600}
+                  height={800}
+                  decoding="async"
                   alt={product.name}
                   className="w-full h-full object-cover"
                   loading="lazy"
@@ -258,6 +261,25 @@ export default function HydraRoiCalculator() {
               <span>Enviar cálculo por WhatsApp</span>
               <IconArrowRight className="w-4 h-4" />
             </a>
+            <button
+              type="button"
+              onClick={() => {
+                if (typeof window !== "undefined") {
+                  const summary = `${activeCategory.label}: ${quantity} ${activeCategory.unit} (dosis estimada ${formatWeight(calculation.minGrams)} – ${formatWeight(calculation.maxGrams)}, formato sugerido: ${calculation.recommendedFormat})`;
+                  window.dispatchEvent(
+                    new CustomEvent("andes-chat:open", {
+                      detail: {
+                        calculatorContext: summary,
+                        prefill: `Calculé ${formatWeight(calculation.minGrams)}–${formatWeight(calculation.maxGrams)} de HydraTerra® para ${quantity} ${activeCategory.unit} (${activeCategory.label}). ¿Cómo recomiendan aplicarlo y cotizarlo?`,
+                      },
+                    })
+                  );
+                }
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 bg-[#58A646] hover:bg-[#4B972C] text-white font-bold text-xs sm:text-sm px-5 py-2.5 min-h-11 rounded-full transition-colors cursor-pointer"
+            >
+              <span>Consultar esta dosis en el Asistente IA</span>
+            </button>
             <Link
               href="/contacto"
               className="w-full inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-xs sm:text-sm px-5 py-2.5 min-h-11 rounded-full transition-colors"

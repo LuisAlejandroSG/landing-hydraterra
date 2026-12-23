@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { companyInfo } from "@/data/landingData";
+import { captureLeadInCrm, submitToWeb3Forms } from "@/lib/web3forms";
+import RequestCallbackButton from "@/components/RequestCallbackButton";
+import { FloatingCutout, SproutEyebrow } from "@/components/FloatingCutout";
 
 export default function Contact() {
   const formRef = useRef(null);
@@ -162,31 +165,31 @@ export default function Contact() {
     setIsSubmitting(true);
     setSubmitError("");
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify({
-          access_key: companyInfo.web3formsKey,
-          subject: "Nueva consulta HydraTerra — Web Andes GreenTech",
-          from_name: "Landing HydraTerra — Andes GreenTech",
-          name: formData.name,
-          email: formData.email,
-          interest: "HydraTerra",
-          message: formData.message,
-        }),
+      const botcheck = Boolean(form?.elements?.namedItem("botcheck")?.checked);
+      const res = await submitToWeb3Forms({
+        subject: "Nueva consulta HydraTerra — Web Andes GreenTech",
+        from_name: "Landing HydraTerra — Andes GreenTech",
+        name: formData.name,
+        email: formData.email,
+        interest: "HydraTerra",
+        message: formData.message,
+        botcheck,
       });
-      const json = await res.json();
-      if (res.ok && json.success) {
+      if (res.ok) {
+        if (!botcheck) {
+          captureLeadInCrm({
+            name: formData.name,
+            email: formData.email,
+            notes: `[Formulario /hydraterra] ${formData.message}`,
+          }).catch(() => {});
+        }
         setIsSubmitted(true);
         setFormData({ name: "", email: "", message: "" });
         form?.reset();
         setTimeout(() => setIsSubmitted(false), 6000);
       } else {
         setSubmitError(
-          json.message || "No pudimos enviar tu mensaje. Intenta nuevamente o escríbenos por WhatsApp."
+          res.message || "No pudimos enviar tu mensaje. Intenta nuevamente o escríbenos por WhatsApp."
         );
       }
     } catch {
@@ -199,31 +202,58 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="pt-8 pb-14 px-4 sm:px-6 max-w-4xl mx-auto">
-      <div className="border-t border-[#2C5E4F]/20 pt-10 pb-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Large Gold Serif Heading & Subtext */}
+    <section
+      id="contacto"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#F9FBF8] overflow-hidden"
+    >
+      <FloatingCutout
+        src="/media/cutouts/cutout-cuchara-granulos.webp"
+        parallax="down"
+        width={260}
+        height={210}
+        className="hidden md:block absolute top-4 right-6 w-48 lg:w-56 z-10"
+      />
+      <div className="relative z-10 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+          {/* Left Column: Sprout Eyebrow, Heading & Potted Plant Cutout */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="md:col-span-5 space-y-3"
+            className="md:col-span-5 space-y-4"
           >
-            <div className="inline-flex items-center gap-2 bg-[#58A646]/15 px-3 py-1 rounded-sm text-[#154726] text-xs font-bold">
-              <span>Atención Técnica y Comercial</span>
-            </div>
 
             <h2
               id="contacto-heading"
-              className="text-4xl sm:text-5xl font-serif font-normal text-[#154726] tracking-wide"
+              className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950"
             >
               Contáctanos
             </h2>
 
-            <p className="text-sm text-[#2C5E4F] font-medium leading-relaxed">
+            <p className="text-sm text-neutral-600 leading-relaxed">
               Déjanos tus datos y un especialista de nuestro equipo técnico te contactará a la brevedad para resolver tus dudas o coordinar tu pedido.
             </p>
+
+            <div className="pt-2 flex flex-col items-center md:items-start">
+              <img
+                src="/media/cutouts/cutout-mujer-doypack.webp"
+                alt="Especialista sosteniendo el envase real de HydraTerra 250 g"
+                width={380}
+                height={420}
+                loading="lazy"
+                className="relative z-10 w-60 sm:w-72 h-auto object-contain drop-shadow-[0_16px_26px_rgba(0,0,0,0.14)]"
+              />
+              <img
+                src="/media/cutouts/grass-strip.webp"
+                alt=""
+                aria-hidden="true"
+                width={420}
+                height={90}
+                loading="lazy"
+                className="relative z-20 w-72 sm:w-80 h-10 object-cover object-top -mt-5 pointer-events-none select-none"
+              />
+            </div>
           </motion.div>
 
           {/* Right Column: Accessible Contact Form */}
@@ -232,7 +262,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="md:col-span-7"
+            className="md:col-span-7 bg-white p-6 sm:p-8 rounded-md border border-neutral-200/80 shadow-sm"
           >
             <form
               ref={formRef}
@@ -240,10 +270,17 @@ export default function Contact() {
               aria-labelledby="contacto-heading"
               className="space-y-4"
             >
+              <input
+                type="checkbox"
+                name="botcheck"
+                tabIndex={-1}
+                aria-hidden="true"
+                className="hidden"
+              />
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs sm:text-sm font-bold text-[#154726] mb-1"
+                  className="block text-xs sm:text-sm font-bold text-[#3F8230] mb-1"
                 >
                   Nombre y Apellido <span aria-hidden="true">*</span>
                 </label>
@@ -260,7 +297,7 @@ export default function Contact() {
                     setFormData({ ...formData, name: e.target.value })
                   }
                   placeholder="Ej. María González"
-                  className="contact-field-control w-full min-h-12 bg-[#154726] text-white placeholder-white/75 text-base font-medium px-4 py-3 rounded-sm border-2 border-transparent transition-colors"
+                  className="contact-field-control w-full min-h-12 bg-neutral-50 border border-neutral-300 text-neutral-950 placeholder-neutral-400 text-sm font-medium px-4 py-3 rounded focus:bg-white focus:border-[#58A646] transition-colors"
                 />
                 <p
                   id="contact-name-error"
@@ -276,7 +313,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs sm:text-sm font-bold text-[#154726] mb-1"
+                  className="block text-xs sm:text-sm font-bold text-[#3F8230] mb-1"
                 >
                   Correo electrónico <span aria-hidden="true">*</span>
                 </label>
@@ -296,7 +333,7 @@ export default function Contact() {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="ejemplo@correo.cl"
-                  className="contact-field-control w-full min-h-12 bg-[#154726] text-white placeholder-white/75 text-base font-medium px-4 py-3 rounded-sm border-2 border-transparent transition-colors"
+                  className="contact-field-control w-full min-h-12 bg-neutral-50 border border-neutral-300 text-neutral-950 placeholder-neutral-400 text-sm font-medium px-4 py-3 rounded focus:bg-white focus:border-[#58A646] transition-colors"
                 />
                 <p
                   id="contact-email-error"
@@ -314,7 +351,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs sm:text-sm font-bold text-[#154726] mb-1"
+                  className="block text-xs sm:text-sm font-bold text-[#3F8230] mb-1"
                 >
                   Mensaje / Tipo de cultivo o consulta <span aria-hidden="true">*</span>
                 </label>
@@ -330,7 +367,7 @@ export default function Contact() {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Cuéntanos sobre tu cultivo, hectáreas o consulta"
-                  className="contact-field-control w-full min-h-24 bg-[#154726] text-white placeholder-white/75 text-base font-medium px-4 py-3 rounded-sm border-2 border-transparent transition-colors resize-y"
+                  className="contact-field-control w-full min-h-24 bg-neutral-50 border border-neutral-300 text-neutral-950 placeholder-neutral-400 text-sm font-medium px-4 py-3 rounded focus:bg-white focus:border-[#58A646] transition-colors resize-y"
                 />
                 <p
                   id="contact-message-error"
@@ -347,16 +384,18 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="bg-[#D4A843] hover:bg-[#C89D3C] text-[#154726] font-extrabold text-sm px-8 py-3 min-h-12 rounded-sm transition-colors cursor-pointer disabled:opacity-75 inline-flex items-center gap-2"
+                  className="btn-brand-gradient text-white font-bold text-sm px-7 py-3 min-h-11 rounded cursor-pointer disabled:opacity-75 inline-flex items-center gap-2 shadow-sm"
                 >
                   <span>{isSubmitting ? "Enviando..." : "Enviar consulta"}</span>
                 </button>
+
+                <RequestCallbackButton source="Landing HydraTerra" variant="light" />
 
                 <a
                   href={`${companyInfo.whatsappUrl}?text=${encodeURIComponent("Hola Andes GreenTech, quiero consultar por HydraTerra®.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#58A646] hover:bg-[#478c37] text-white font-bold text-sm px-5 py-3 min-h-12 rounded-sm transition-colors inline-flex items-center gap-2"
+                  className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold text-sm px-5 py-3 min-h-11 rounded transition-colors inline-flex items-center gap-2"
                 >
                   <span>WhatsApp Técnico</span>
                 </a>
@@ -368,7 +407,7 @@ export default function Contact() {
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 10 }}
-                        className="text-xs sm:text-sm font-bold text-[#154726] inline-flex items-center gap-1.5"
+                        className="text-xs sm:text-sm font-bold text-[#3F8230] inline-flex items-center gap-1.5"
                       >
                         <span>¡Mensaje enviado con éxito! Te responderemos en menos de 24 horas hábiles.</span>
                       </motion.span>

@@ -2,31 +2,26 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { PRESS_MILESTONES } from "@/data/pressData";
 import { IconArrowRight } from "@/components/BrandIcons";
 
 const FEATURED_ITEMS = PRESS_MILESTONES.filter((m) => m.featured);
 
 export default function PressCarousel() {
+  const prefersReducedMotion = useReducedMotion();
   const [index, setIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setIsPlaying(false);
-      }
-    }
-  }, []);
+  const effectivePlaying = isPlaying && !prefersReducedMotion;
 
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!effectivePlaying) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % FEATURED_ITEMS.length);
     }, 5500);
     return () => clearInterval(timer);
-  }, [isPlaying]);
+  }, [effectivePlaying]);
 
   const item = FEATURED_ITEMS[index];
 
@@ -99,6 +94,9 @@ export default function PressCarousel() {
             <div className="lg:col-span-5 relative h-56 sm:h-64 lg:h-auto min-h-[240px] bg-[#E6F5DF] overflow-hidden">
               <img
                 src={item.image}
+                width={800}
+                height={600}
+                decoding="async"
                 alt={item.title}
                 loading="lazy"
                 onError={(e) => {

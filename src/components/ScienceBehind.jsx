@@ -1,8 +1,54 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { useReducedMotion } from "framer-motion";
 import CountUp from "react-countup";
 import { useInView } from "react-intersection-observer";
+import {
+  BotanicalWatermark,
+  FloatingCutout,
+  SproutEyebrow,
+} from "@/components/FloatingCutout";
+import {
+  ScrollReveal,
+  ScrollStaggerGrid,
+  ScrollStaggerItem,
+} from "@/components/ScrollReveal";
+
+const HERO_STATS = [
+  {
+    label: "Capacidad de absorción",
+    prefix: "Hasta ",
+    value: 300,
+    suffix: "×",
+    desc: "Su peso en agua (p/p) en la zona radicular.",
+  },
+  {
+    label: "Biodegradación ISO 20200",
+    prefix: "",
+    value: 100,
+    suffix: "%",
+    desc: "Aporta 66,4% de carbono orgánico al degradarse.",
+  },
+  {
+    label: "Origen vegetal",
+    staticValue: "99,2%",
+    desc: "Éteres de celulosa natural + 0,8% ácidos orgánicos.",
+  },
+  {
+    label: "Perfil físico-químico",
+    staticValue: "pH 5,79",
+    desc: "CE 3,52 mS/cm · No tóxico (OECD 208).",
+  },
+];
+
+const HEAVY_METALS = [
+  { el: "Plomo (Pb)", limit: "< 0,5 mg/kg" },
+  { el: "Cadmio (Cd)", limit: "< 0,1 mg/kg" },
+  { el: "Arsénico (As)", limit: "< 0,2 mg/kg" },
+  { el: "Mercurio (Hg)", limit: "< 0,5 mg/kg" },
+  { el: "Cromo (VI)", limit: "< 0,5 mg/kg" },
+  { el: "Níquel (Ni)", limit: "< 10 mg/kg" },
+];
 
 export default function ScienceBehind() {
   const prefersReducedMotion = useReducedMotion();
@@ -11,106 +57,100 @@ export default function ScienceBehind() {
     threshold: 0.15,
   });
 
-  const cards = [
-    {
-      label: "Capacidad de absorción",
-      prefix: "Hasta ",
-      value: 300,
-      suffix: "×",
-      text: "HydraTerra® absorbe hasta 300× su peso en agua (p/p) formando un reservorio activo en la zona radicular.",
-    },
-    {
-      label: "Composición vegetal",
-      staticValue: "99,2%",
-      text: "Éteres de celulosa superabsorbentes de origen vegetal y 0,8% ácidos orgánicos naturales.",
-    },
-    {
-      label: "Estabilidad hídrica",
-      staticValue: "Hasta ~30 días",
-      text: "Mantiene agua útil disponible en la rizosfera durante el período crítico de establecimiento y entre riegos.",
-    },
-    {
-      label: "Biodegradación total",
-      prefix: "",
-      value: 100,
-      suffix: "%",
-      text: "Aporta 66,4% de carbono orgánico funcional al degradarse. Libre de acrilatos, petróleo y microplásticos.",
-    },
-    {
-      label: "Perfil físico-químico",
-      staticValue: "pH 5,79",
-      text: "pH neutro (1% p/v), conductividad eléctrica 3,52 mS/cm y densidad aparente 311,3 g/L. Seguro para cultivos sensibles.",
-    },
-    {
-      label: "Seguridad y Patente",
-      staticValue: "No tóxico",
-      text: "No peligroso (DS 57/2019 / NCh 2245), metales pesados bajo norma y Patente Internacional PCT/CL2023/050098.",
-    },
-  ];
-
   return (
     <section
       id="resultados"
-      className="py-12 sm:py-16 px-4 sm:px-6 max-w-5xl mx-auto text-center"
       ref={ref}
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#191E1B] text-white"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 18 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5 }}
-        className="border-t border-[#2C5E4F]/20 pt-8 mb-10"
-      >
-        <p className="text-xs font-bold uppercase tracking-widest text-[#58A646] mb-2">
-          Especificaciones Verificadas · Fichas v2.0 Mayo 2026
-        </p>
-        <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#2C5E4F] leading-tight">
-          La ciencia detrás del material
-        </h2>
-      </motion.div>
+      {/* Top-Right Overlapping Trowel + Soil + Strawberry Sprout Cutout (Nature Vista 00:37) */}
+      <FloatingCutout
+        src="/media/cutouts/cutout-pala-sustrato-brote.webp"
+        parallax="up"
+        width={320}
+        height={240}
+        className="hidden lg:block absolute -top-16 right-8 w-64 z-20"
+      />
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-        {cards.map((card, idx) => (
-          <motion.div
-            key={card.label}
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
-            className="bg-white rounded-3xl p-6 shadow-md border-2 border-white hover:border-[#58A646] transition-all flex flex-col justify-between text-center"
-          >
-            <div className="flex items-center justify-center gap-1.5 mb-2">
-              <span className="block text-xs uppercase tracking-wider text-[#2C5E4F]/85 font-bold">
-                {card.label}
-              </span>
-            </div>
+      <BotanicalWatermark className="absolute left-6 bottom-6 w-80 h-80" />
 
-            <div className="text-2xl sm:text-3xl font-serif font-bold text-[#154726] border-b border-[#8AB8C9]/50 pb-2.5 mb-2.5">
-              {card.staticValue ? (
-                card.staticValue
-              ) : (
-                <>
-                  {card.prefix}
-                  {inView && !prefersReducedMotion ? (
-                    <CountUp
-                      start={0}
-                      end={card.value}
-                      duration={1.8}
-                      delay={0.08 + idx * 0.05}
-                    />
+      <div className="relative z-10 max-w-7xl mx-auto space-y-10">
+        <ScrollReveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 max-w-4xl">
+          <div className="space-y-2">
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+              La ciencia detrás del material
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-white/75 max-w-sm">
+            Patente Internacional PCT/CL2023/050098 · Clasificación No Peligroso
+            (DS 57/2019).
+          </p>
+        </ScrollReveal>
+
+        <ScrollStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {HERO_STATS.map((stat, idx) => (
+            <ScrollStaggerItem key={stat.label}>
+              <div className="h-full bg-[#222925] rounded-md border border-white/10 p-6 space-y-2">
+                <span className="text-xs font-semibold uppercase tracking-wider text-white/65">
+                  {stat.label}
+                </span>
+                <div className="font-display text-3xl sm:text-4xl font-extrabold text-[#7EE054]">
+                  {stat.staticValue ? (
+                    stat.staticValue
                   ) : (
-                    card.value
+                    <>
+                      {stat.prefix}
+                      {inView && !prefersReducedMotion ? (
+                        <CountUp
+                          start={0}
+                          end={stat.value}
+                          duration={1.4}
+                          delay={0.06 + idx * 0.05}
+                        />
+                      ) : (
+                        stat.value
+                      )}
+                      {stat.suffix}
+                    </>
                   )}
-                  {card.suffix}
-                </>
-              )}
-            </div>
+                </div>
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  {stat.desc}
+                </p>
+              </div>
+            </ScrollStaggerItem>
+          ))}
+        </ScrollStaggerGrid>
 
-            <p className="text-xs sm:text-sm text-[#2C5E4F]/95 leading-relaxed">
-              {card.text}
-            </p>
-          </motion.div>
-        ))}
+        {/* Heavy Metals Compliance Strip */}
+        <ScrollReveal
+          delay={0.1}
+          className="bg-[#222925] rounded-md border border-white/10 p-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <span className="text-xs font-bold uppercase tracking-wider text-white">
+              Contaminantes y Metales Pesados · Resolución SAC 551/2005
+            </span>
+            <span className="text-xs text-[#7EE054] font-semibold">
+              ✓ Cumple límites máximos vigentes
+            </span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            {HEAVY_METALS.map((m) => (
+              <div
+                key={m.el}
+                className="bg-[#191E1B] rounded px-3.5 py-2.5 border border-white/10"
+              >
+                <div className="text-[11px] text-white/60 font-medium">
+                  {m.el}
+                </div>
+                <div className="text-sm font-bold text-white mt-0.5">
+                  {m.limit}
+                </div>
+              </div>
+            ))}
+          </div>
+        </ScrollReveal>
       </div>
     </section>
   );

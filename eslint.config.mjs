@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     "andesgreentech_landingpage_actual/**",
     "video-studio/**",
+    "bot-platform/**",
   ]),
 ]);
 

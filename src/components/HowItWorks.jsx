@@ -1,175 +1,165 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { IconDroplet, IconLeaf, IconShield } from "@/components/BrandIcons";
+import { SproutEyebrow } from "@/components/FloatingCutout";
+import { ScrollReveal } from "@/components/ScrollReveal";
+import { AVONNI_DOCUMENTARY_VIDEO } from "@/data/visualMediaCatalog";
 
-const CONCEPT_NODES = [
+const MECHANISM_STEPS = [
   {
     n: "1",
-    phase: "Captura",
-    metric: "Hasta 300×",
-    metricLabel: "su peso en agua",
-    title: "Absorción instantánea",
-    desc: "Al regar o llover, sus partículas vegetales se hidratan formando perlas de hidrogel en el suelo.",
-    accent: "#1E6FD9",
-    softBg: "#E8F3F8",
-    icon: "droplet",
+    title: "ABSORBE",
+    color: "bg-[#2C7FB8]",
+    desc: "Captura el agua de riego y se expande formando un hidrogel.",
   },
   {
     n: "2",
-    phase: "Almacena",
-    metric: "+31%",
-    metricLabel: "agua retenida",
-    title: "Batería hídrica en la raíz",
-    desc: "Mantiene la humedad en la rizósfera reduciendo pérdidas por evaporación y drenaje profundo.",
-    accent: "#3FA9D6",
-    softBg: "#E6F6FC",
-    icon: "shield",
+    title: "RETIENE",
+    color: "bg-[#3B7D20]",
+    desc: "Almacena el agua en una matriz tridimensional que mantiene su estructura sin disolverse.",
   },
   {
     n: "3",
-    phase: "Libera",
-    metric: "~30 días",
-    metricLabel: "-50% frecuencia de riego",
-    title: "Entrega gradual a demanda",
-    desc: "Cede el agua poco a poco directamente a los pelos absorbentes a medida que el sustrato se seca.",
-    accent: "#2E9B4F",
-    softBg: "#EAF7E4",
-    icon: "plant",
+    title: "LIBERA",
+    color: "bg-[#191E1B]",
+    desc: "Entrega progresivamente el agua retenida a medida que disminuye la humedad en la zona radicular.",
   },
   {
     n: "4",
-    phase: "Se biodegrada",
-    metric: "66,4% M.O.",
-    metricLabel: "0% microplásticos",
-    title: "Ciclo circular sin residuos",
-    desc: "Completa su vida útil integrándose como materia orgánica vegetal que mejora la estructura del suelo.",
-    accent: "#154726",
-    softBg: "#E3F1E5",
-    icon: "leaf",
+    title: "SE BIODEGRADA",
+    color: "bg-[#B86A22]",
+    desc: "Completa su ciclo de vida y se integra al suelo como materia orgánica.",
+  },
+];
+
+const TRIAL_HIGHLIGHTS = [
+  {
+    metric: "+30,5%",
+    title: "MÁS AGUA RETENIDA",
+    desc: "Mayor retención de humedad en sustrato",
+    source: "Lechuga · ensayo en almácigos",
+  },
+  {
+    metric: "50%",
+    title: "MENOS FRECUENCIA DE RIEGO",
+    desc: "Desarrollo vegetativo comparable",
+    source: "Albahaca · 4 vs. 8 eventos de riego",
+  },
+  {
+    metric: "+13 días",
+    title: "ANTES DEL PUNTO DE MARCHITEZ",
+    desc: "Tiempo adicional para alcanzar el PMP",
+    source: "Albahaca · ensayo de persistencia",
   },
 ];
 
 export default function HowItWorks() {
   return (
-    <section id="como-funciona" className="py-12 sm:py-16 px-4 sm:px-6 max-w-6xl mx-auto">
-      {/* Encabezado */}
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.45 }}
-        className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
-      >
-        <span className="inline-block bg-[#58A646]/15 text-[#154726] text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
-          Ciclo Biológico en el Suelo
-        </span>
-        <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#154726] tracking-wide mb-3">
-          ¿Cómo funciona HydraTerra®?
-        </h2>
-        <p className="text-sm sm:text-base text-[#2C5E4F] leading-relaxed">
-          Un ciclo natural de <strong className="text-[#154726]">4 etapas</strong> que transforma el suelo alrededor de la raíz en una reserva inteligente de agua.
-        </p>
-      </motion.div>
+    <section
+      id="como-funciona"
+      className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white scroll-mt-18 overflow-hidden"
+    >
+      <div className="relative z-10 max-w-7xl mx-auto space-y-10">
+        <ScrollReveal className="max-w-3xl space-y-2.5">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            ¿Qué hace HydraTerra®?
+          </h2>
+          <p className="text-sm sm:text-base text-white/92 leading-relaxed">
+            HydraTerra captura el agua de riego, la retiene en forma de hidrogel
+            junto a las raíces y la libera gradualmente, manteniendo una humedad
+            más estable en la zona radicular para proteger al cultivo frente al
+            estrés hídrico y potenciar su desarrollo.
+          </p>
+        </ScrollReveal>
 
-      {/* Mapa Conceptual Limpio (4 nodos conectados horizontalmente en desktop, vertical en móvil) */}
-      <div className="relative">
-        {/* Línea conectora sutil detrás de las tarjetas en desktop */}
-        <div
-          aria-hidden="true"
-          className="hidden lg:block absolute top-14 left-16 right-16 h-1 bg-gradient-to-r from-[#1E6FD9] via-[#2E9B4F] to-[#154726] opacity-25 rounded-full pointer-events-none"
-        />
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-          {CONCEPT_NODES.map((node, idx) => (
-            <motion.article
-              key={node.n}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="relative bg-white rounded-3xl p-5 sm:p-6 border border-[#154726]/10 shadow-[0_14px_34px_rgba(21,71,38,0.08)] flex flex-col justify-between"
-            >
+        {/* Video Oficial Premio Avonni — Dr. Bruno Urbano Cantillana (arriba de Mecanismo de Acción) */}
+        <ScrollReveal delay={0.04} className="space-y-3">
+          <div className="bg-[#191E1B] rounded-md overflow-hidden border border-white/20 shadow-2xl">
+            <div className="px-5 py-3.5 border-b border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                {/* Cabecera del nodo: número + fase + flecha conectora */}
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className="w-10 h-10 rounded-full text-white font-extrabold text-base flex items-center justify-center shadow-sm shrink-0"
-                      style={{ backgroundColor: node.accent }}
-                    >
-                      {node.n}
-                    </span>
-                    <span
-                      className="text-xs font-extrabold uppercase tracking-wider"
-                      style={{ color: node.accent }}
-                    >
-                      {node.phase}
-                    </span>
-                  </div>
-
-                  <div
-                    className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0"
-                    style={{ backgroundColor: node.softBg, color: node.accent }}
-                  >
-                    {node.icon === "droplet" && <IconDroplet className="w-5 h-5" />}
-                    {node.icon === "shield" && <IconShield className="w-5 h-5" />}
-                    {node.icon === "leaf" && <IconLeaf className="w-5 h-5" />}
-                    {node.icon === "plant" && (
-                      <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="M12 22V10" />
-                        <path d="M12 10C12 5.5 15.5 3 20 3c0 4.5-2.5 7-8 7Z" />
-                        <path d="M12 13C12 8.5 8.5 6 4 6c0 4.5 2.5 7 8 7Z" />
-                      </svg>
-                    )}
-                  </div>
-                </div>
-
-                {/* Dato destacado */}
-                <div
-                  className="rounded-2xl px-3.5 py-2.5 mb-4"
-                  style={{ backgroundColor: node.softBg }}
-                >
-                  <div
-                    className="text-2xl font-extrabold leading-tight"
-                    style={{ color: node.accent }}
-                  >
-                    {node.metric}
-                  </div>
-                  <div className="text-[11px] font-bold text-[#2C5E4F] mt-0.5">
-                    {node.metricLabel}
-                  </div>
-                </div>
-
-                <h3 className="font-sans font-extrabold text-base text-[#154726] mb-1.5">
-                  {node.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#2C5E4F] leading-relaxed">
-                  {node.desc}
+                <p className="font-display text-sm sm:text-base font-bold text-white">
+                  {AVONNI_DOCUMENTARY_VIDEO.speaker} explica cómo funciona HydraTerra® y su impacto real
                 </p>
               </div>
+            </div>
+            <video
+              src={AVONNI_DOCUMENTARY_VIDEO.src}
+              poster={AVONNI_DOCUMENTARY_VIDEO.poster}
+              width={AVONNI_DOCUMENTARY_VIDEO.width}
+              height={AVONNI_DOCUMENTARY_VIDEO.height}
+              loading="lazy"
+              controls
+              playsInline
+              preload="none"
+              className="w-full max-h-[520px] object-contain bg-black block"
+              aria-label={AVONNI_DOCUMENTARY_VIDEO.title}
+            />
+          </div>
+        </ScrollReveal>
 
-              {/* Indicador visual de flujo hacia el siguiente paso en móvil */}
-              {idx < CONCEPT_NODES.length - 1 && (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+          {/* Left: 4-Stage Mechanism of Action (PPT Slide 3) */}
+          <ScrollReveal direction="left" className="lg:col-span-6 space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/90">
+              Mecanismo de Acción
+            </p>
+            <div className="space-y-3">
+              {MECHANISM_STEPS.map((st) => (
                 <div
-                  aria-hidden="true"
-                  className="sm:hidden flex justify-center mt-4 -mb-1 text-[#58A646] font-extrabold text-lg"
+                  key={st.n}
+                  className="bg-white text-neutral-950 rounded-md p-4 sm:p-5 shadow-md flex items-start gap-4"
                 >
-                  ↓
+                  <span
+                    className={`w-8 h-8 rounded ${st.color} text-white font-display font-extrabold text-sm flex items-center justify-center shrink-0 mt-0.5`}
+                  >
+                    {st.n}
+                  </span>
+                  <div>
+                    <h3 className="font-display text-sm sm:text-base font-extrabold tracking-wide text-neutral-950">
+                      {st.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-0.5">
+                      {st.desc}
+                    </p>
+                  </div>
                 </div>
-              )}
-            </motion.article>
-          ))}
-        </div>
-      </div>
+              ))}
+            </div>
+          </ScrollReveal>
 
-      {/* Franja resumen de respaldo científico */}
-      <div className="mt-7 rounded-3xl bg-[#154726] text-white px-5 py-4 sm:px-7 sm:py-5 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-center shadow-md">
-        <span>✓ No reemplaza el riego: hace que cada litro rinda más</span>
-        <span className="hidden sm:inline opacity-40">•</span>
-        <span>✓ ISO 20200 100% desintegración</span>
-        <span className="hidden sm:inline opacity-40">•</span>
-        <span>✓ OECD 208 sin ecotoxicidad</span>
+          {/* Right: 3 Validated Agronomic Trial KPIs (PPT Slide 3) */}
+          <ScrollReveal
+            direction="right"
+            delay={0.08}
+            className="lg:col-span-6 space-y-4"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/90">
+              Resultados Ensayos Agronómicos
+            </p>
+            <div className="space-y-4">
+              {TRIAL_HIGHLIGHTS.map((item) => (
+                <div
+                  key={item.title}
+                  className="bg-white text-neutral-950 rounded-md p-5 sm:p-6 shadow-md grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-center"
+                >
+                  <div className="sm:col-span-4 font-display text-3xl sm:text-4xl font-extrabold text-[#3B7D20] leading-none">
+                    {item.metric}
+                  </div>
+                  <div className="sm:col-span-8 space-y-0.5">
+                    <h3 className="font-display text-xs sm:text-sm font-extrabold uppercase tracking-wide text-neutral-950">
+                      {item.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-700">
+                      {item.desc}
+                    </p>
+                    <p className="text-xs italic text-neutral-500">
+                      {item.source}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </ScrollReveal>
+        </div>
       </div>
     </section>
   );

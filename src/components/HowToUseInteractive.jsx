@@ -1,62 +1,73 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { SproutEyebrow } from "@/components/FloatingCutout";
+import {
+  ScrollReveal,
+  ScrollStaggerGrid,
+  ScrollStaggerItem,
+} from "@/components/ScrollReveal";
 
-const APPLY_STEPS = [
+const PPT_DOSAGE_ROWS = [
   {
-    n: 1,
-    title: "Prepara el suelo",
-    desc: "Asegúrate de que la tierra esté suelta y limpia alrededor de la zona de plantación o macetero.",
-    prop: "/images/25d/prop-trowel.png",
-    propAlt: "Palita de jardín 2.5D preparando el suelo",
+    use: "Cultivos agrícolas",
+    dose: "4 – 10 kg/ha",
+    moment: "Siembra, trasplante o establecimiento",
   },
   {
-    n: 2,
-    title: "Aplica el producto",
-    desc: "Mezcla HydraTerra® en el sustrato o aplícalo pre-hidratado (1 cucharadita en 1 taza de agua).",
-    prop: "/images/25d/prop-scoop.png",
-    propAlt: "Cuchara de madera 2.5D dosificando gránulos HydraTerra",
+    use: "Frutales establecidos",
+    dose: "4 – 10 kg/ha",
+    moment: "Inicio del período de mayor demanda hídrica",
   },
   {
-    n: 3,
-    title: "Riega para activar",
-    desc: "Un primer riego abundante activa las partículas vegetales formando la reserva hídrica al instante.",
-    prop: "/images/25d/prop-watering-can.png",
-    propAlt: "Regadera verde 2.5D activando HydraTerra con agua",
+    use: "Trasplante árboles y arbustos",
+    dose: "20 – 30 g/planta",
+    moment: "En hoyo de plantación",
   },
   {
-    n: 4,
-    title: "Disfruta resultados",
-    desc: "Tus plantas tendrán humedad disponible por hasta 30 días, mayor vitalidad y menos estrés hídrico.",
-    prop: "/images/25d/bag-250g.png",
-    propAlt: "Envase Doypack Kraft 250g HydraTerra",
+    use: "Forestal",
+    dose: "1 – 10 g/planta",
+    moment: "Plantación",
+  },
+  {
+    use: "Viveros y sustratos",
+    dose: "5 – 10 g/L",
+    moment: "Preparación del sustrato",
+  },
+  {
+    use: "Maceteros y hogar",
+    dose: "5 g/L (1 cdta)",
+    moment: "Mezclado en tierra o alrededor de la raíz",
   },
 ];
 
-const QUICK_DOSES = [
+const APPLY_STEPS = [
   {
-    label: "Maceteros y hogar",
-    dose: "2 – 10 g / macetero",
-    detail: "Mezclado en sustrato o en 3–4 orificios junto a la raíz",
-    img: "/images/25d/use-home-pots.jpg",
+    n: "01",
+    title: "Dosifica la cantidad",
+    desc: "Según la tabla oficial (5–10 g/L de sustrato o 1 cucharadita por macetero).",
+    photo: "/media/photos/uso-dosis-cucharadita.webp",
+    photoAlt: "Cucharadita dosificadora con gránulos reales de HydraTerra",
   },
   {
-    label: "Viveros y huerto",
-    dose: "5 – 10 g / L sustrato",
-    detail: "Bandejas de almácigos · 0,3–0,5 g por hortaliza",
-    img: "/images/25d/use-nursery.jpg",
+    n: "02",
+    title: "Incorpora en raíz",
+    desc: "Espolvorea directamente en la zona radicular o en el hoyo de plantación.",
+    photo: "/media/photos/uso-cuchara-espolvoreo.webp",
+    photoAlt: "Espolvoreando gránulos vegetales de HydraTerra sobre tierra",
   },
   {
-    label: "Agricultura y frutales",
-    dose: "20 – 40 kg / ha",
-    detail: "Al surco en siembra · 30–150 g por árbol frutal",
-    img: "/images/25d/use-agriculture.jpg",
+    n: "03",
+    title: "Mezcla homogéneamente",
+    desc: "Integra suavemente con el sustrato para formar una reserva pareja.",
+    photo: "/media/photos/uso-mezcla-sustrato.webp",
+    photoAlt: "Mezclando HydraTerra en el sustrato",
   },
   {
-    label: "Forestal y secano",
-    dose: "1 – 2 g / plantín",
-    detail: "Directo en casilla o vía gel hidratado (slurry)",
-    img: "/images/25d/use-forestry.jpg",
+    n: "04",
+    title: "Riega y activa",
+    desc: "Un primer riego abundante hidrata la matriz y activa el escudo hídrico.",
+    photo: "/media/photos/marketing-para-que-sirve.webp",
+    photoAlt: "Riego activador de HydraTerra",
   },
 ];
 
@@ -64,100 +75,128 @@ export default function HowToUseInteractive() {
   return (
     <section
       id="como-se-usa"
-      className="py-12 sm:py-16 px-4 sm:px-6 bg-gradient-to-b from-[#E8F3F8] via-[#EEF7F1] to-[#E8F3F8]"
+      className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white overflow-hidden scroll-mt-18"
     >
-      <div className="max-w-6xl mx-auto">
-        {/* Encabezado limpio estilo fotograma 3 del video */}
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="text-center max-w-3xl mx-auto mb-10 sm:mb-12"
-        >
-          <span className="inline-block bg-[#1E6FD9]/12 text-[#0B4F8A] text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
-            Guía Práctica de Aplicación
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-serif font-normal text-[#154726] tracking-wide mb-3">
-            ¿Cómo aplicar <span className="text-[#2E9B4F]">HydraTerra®</span>?
+      <div className="relative z-10 max-w-7xl mx-auto space-y-12">
+        <ScrollReveal className="space-y-2 max-w-2xl">
+          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
+            HydraTerra®: Dosis y aplicación
           </h2>
-          <p className="text-sm sm:text-base text-[#2C5E4F] leading-relaxed">
-            Solo 4 pasos simples para potenciar cada riego en tus macetas, jardín o campo.
-          </p>
-        </motion.div>
+        </ScrollReveal>
 
-        {/* 4 Pasos Visuales 2.5D — estáticos, claros y legibles a primera vista */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 mb-10">
-          {APPLY_STEPS.map((st, idx) => (
-            <motion.div
-              key={st.n}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: idx * 0.08 }}
-              className="bg-white rounded-3xl p-5 border border-white shadow-[0_14px_34px_rgba(21,71,38,0.09)] flex flex-col items-center text-center"
-            >
-              {/* Escena 2.5D limpia con el prop */}
-              <div className="relative w-full h-36 rounded-2xl bg-gradient-to-b from-[#F4FBEF] to-[#E2F3E4] flex items-center justify-center mb-4 overflow-hidden">
-                <span className="absolute top-2.5 left-2.5 w-8 h-8 rounded-full bg-[#2E9B4F] text-white font-extrabold text-sm flex items-center justify-center shadow">
-                  {st.n}
-                </span>
-                <img
-                  src={st.prop}
-                  alt={st.propAlt}
-                  className="h-28 w-auto object-contain drop-shadow-[0_10px_16px_rgba(21,71,38,0.2)]"
-                  loading="lazy"
-                />
+        {/* PPT Slide 7 Exact Layout: Table + Notes (Left) & Seedling Cutout + 4–10 kg/ha Card (Right) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+          <ScrollReveal direction="left" className="lg:col-span-8 space-y-4">
+            <div className="bg-white text-neutral-950 rounded-md shadow-lg overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr className="bg-[#191E1B] text-white">
+                      <th className="py-3.5 px-4 sm:px-5 font-display font-bold">
+                        Uso
+                      </th>
+                      <th className="py-3.5 px-4 sm:px-5 font-display font-bold">
+                        Dosis
+                      </th>
+                      <th className="py-3.5 px-4 sm:px-5 font-display font-bold">
+                        Momento
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-neutral-200">
+                    {PPT_DOSAGE_ROWS.map((row, i) => (
+                      <tr
+                        key={row.use}
+                        className={i % 2 === 1 ? "bg-[#F4F9F2]" : "bg-white"}
+                      >
+                        <td className="py-3.5 px-4 sm:px-5 font-bold text-neutral-950">
+                          {row.use}
+                        </td>
+                        <td className="py-3.5 px-4 sm:px-5 font-extrabold text-[#3B7D20] whitespace-nowrap">
+                          {row.dose}
+                        </td>
+                        <td className="py-3.5 px-4 sm:px-5 text-neutral-700">
+                          {row.moment}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
+            </div>
 
-              <h3 className="font-sans font-extrabold text-base sm:text-lg text-[#154726] mb-1.5">
-                {st.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-[#2C5E4F] leading-relaxed">
-                {st.desc}
-              </p>
-            </motion.div>
-          ))}
+            <ul className="space-y-1.5 text-xs sm:text-sm text-white/95 pt-1">
+              <li>
+                • <strong>Aplicación:</strong> directa en la zona radicular,
+                mezclado en el sustrato, o prehidratado al 1% p/v (10 g/L) y
+                usado dentro de 24 h.
+              </li>
+              <li>
+                • <strong>Compatible</strong> con fertilizantes y fitosanitarios
+                · sin período de carencia.
+              </li>
+            </ul>
+          </ScrollReveal>
+
+          <ScrollReveal
+            direction="right"
+            delay={0.08}
+            className="lg:col-span-4 flex flex-col justify-between gap-5"
+          >
+            {/* Transparent Nano Banana Cutout of Hands Holding Seedling Plug (PPT Slide 7) */}
+            <div className="bg-white rounded-md p-4 shadow-lg flex items-center justify-center flex-1">
+              <img
+                src="/media/cutouts/cutout-manos-cepellon.webp"
+                alt="Manos sosteniendo cepellón de vivero con sustrato e HydraTerra"
+                width={420}
+                height={300}
+                loading="lazy"
+                className="w-full max-w-[300px] h-auto object-contain"
+              />
+            </div>
+
+            <div className="bg-[#191E1B] text-white rounded-md p-6 text-center shadow-lg border border-white/10">
+              <span className="block font-display text-3xl sm:text-4xl font-extrabold text-[#7EE054]">
+                4–10 kg/ha
+              </span>
+              <span className="block text-xs sm:text-sm text-white/85 mt-1.5">
+                Dosis de referencia en cultivos agrícolas y frutales
+              </span>
+            </div>
+          </ScrollReveal>
         </div>
 
-        {/* Tabla visual rápida de dosis por tipo de uso (a simple vista) */}
-        <div className="bg-white/90 rounded-3xl p-5 sm:p-7 border border-white shadow-[0_14px_34px_rgba(21,71,38,0.08)]">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
-            <h3 className="font-serif text-xl sm:text-2xl text-[#154726]">
-              Dosis referenciales para tu día a día
-            </h3>
-            <span className="text-xs font-bold text-[#58A646] uppercase tracking-wider">
-              Pre-hidratado: 1 g en 300 mL de agua
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {QUICK_DOSES.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-2xl bg-[#F4FBEF] border border-[#58A646]/20 p-3.5 flex items-center gap-3.5"
-              >
-                <img
-                  src={item.img}
-                  alt={item.label}
-                  className="w-14 h-14 rounded-xl object-cover shrink-0 shadow-sm"
-                  loading="lazy"
-                />
-                <div className="min-w-0">
-                  <div className="text-xs font-extrabold text-[#154726] leading-tight">
-                    {item.label}
-                  </div>
-                  <div className="text-sm font-extrabold text-[#1E6FD9] mt-0.5">
-                    {item.dose}
-                  </div>
-                  <div className="text-[11px] text-[#2C5E4F] leading-snug mt-0.5">
-                    {item.detail}
-                  </div>
+        {/* 4 Visual Step-by-Step Cards */}
+        <ScrollStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {APPLY_STEPS.map((st) => (
+            <ScrollStaggerItem key={st.n}>
+              <article className="group h-full bg-white text-neutral-950 rounded-md shadow-md overflow-hidden flex flex-col hover:-translate-y-1 transition-all duration-300">
+                <div className="aspect-[4/3] bg-neutral-100 overflow-hidden">
+                  <img
+                    src={st.photo}
+                    width={600}
+                    height={800}
+                    decoding="async"
+                    alt={st.photoAlt}
+                    loading="lazy"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
+                <div className="p-5 space-y-1.5 flex-1">
+                  <span className="text-xs font-bold text-[#3B7D20]">
+                    Paso {st.n}
+                  </span>
+                  <h3 className="font-display text-base font-bold text-neutral-950">
+                    {st.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    {st.desc}
+                  </p>
+                </div>
+              </article>
+            </ScrollStaggerItem>
+          ))}
+        </ScrollStaggerGrid>
       </div>
     </section>
   );

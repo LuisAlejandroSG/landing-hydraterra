@@ -181,6 +181,8 @@ export default function Gallery({ onOpenModal }) {
               >
                 <img
                   src={item.img}
+                  width={600}
+                  height={800}
                   alt={item.title}
                   className="w-full h-full object-cover opacity-65 group-hover:opacity-85 transition-opacity duration-500"
                   loading="lazy"

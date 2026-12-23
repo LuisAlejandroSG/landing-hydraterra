@@ -28,7 +28,7 @@ export const PRESS_MILESTONES = [
     highlight: true,
     title: "HydraTerra® gana el Reconocimiento Transferencia Tecnológica ANID–RedGT en los Premios Avonni 2026",
     summary:
-      "Galardonada en los Premios Avonni (ForoInnovación, El Mercurio, TVN y Ministerio de Ciencia). Destaca su absorción de 300× su peso en agua, el desarrollo liderado por el Dr. Bruno Urbano (UdeC), el licenciamiento a Andes GreenTech y su llegada a retail, viveros y CMPC.",
+      "Galardonada en los Premios Avonni (ForoInnovación, El Mercurio, TVN y Ministerio de Ciencia). Destaca su absorción de 300× su peso en agua, el desarrollo liderado por el Dr. Bruno Urbano Cantillana (UdeC), el licenciamiento a Andes GreenTech y su llegada a retail, viveros y CMPC.",
     url: "https://www.diarioconcepcion.cl/economia/2026/11/06/udec-destaca-premios-avonni-2026-hydraterra-cicla.html",
     videoUrl: "https://www.youtube.com/watch?v=hAKWz2Q3fL8",
     image:
@@ -49,6 +49,21 @@ export const PRESS_MILESTONES = [
     url: "https://ecosistemastartup.com/andes-greentech-startup-chilena-del-hidrogel-agricola/",
     image: "/images/pack-hydraterra-250g.jpg",
     fallbackImage: "/images/pack-hydraterra-250g.jpg",
+  },
+  {
+    id: "oktoberinvestfest-latam-2026",
+    date: "6 de octubre de 2026",
+    year: "2026",
+    source: "OktoberINVESTfest Latam · Rosario, Argentina",
+    category: "Internacionalización",
+    filterGroup: "premios",
+    featured: false,
+    title: "Andes GreenTech representa al deeptech chileno en OktoberINVESTfest Latam 2026",
+    summary:
+      "Participación en la 4ª edición del encuentro internacional Germany–Latin America Deeptech en la Bolsa de Comercio de Rosario (Argentina), conectando soluciones biotecnológicas chilenas con socios e inversionistas regionales.",
+    url: "/nosotros#video-avonni",
+    image: "/media/photos/avonni-oktoberinvestfest-2026.webp",
+    fallbackImage: "/media/photos/avonni-oktoberinvestfest-2026.webp",
   },
   {
     id: "startup-chile-ignite-2026",

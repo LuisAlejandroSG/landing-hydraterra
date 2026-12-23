@@ -1,19 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { OrganicWaveDivider } from "@/components/OrganicWaves";
 import Hero from "@/components/Hero";
-import ProductShowcase from "@/components/ProductShowcase";
 import WhatIsIt from "@/components/WhatIsIt";
-import PromoVideoSection from "@/components/PromoVideoSection";
 import HowItWorks from "@/components/HowItWorks";
-import HowToUseInteractive from "@/components/HowToUseInteractive";
+import CropBenefitsSection from "@/components/CropBenefitsSection";
 import UsesSection from "@/components/UsesSection";
-import WhatIsItFor from "@/components/WhatIsItFor";
-import ScienceBehind from "@/components/ScienceBehind";
+import ProductShowcase from "@/components/ProductShowcase";
+import HowToUseInteractive from "@/components/HowToUseInteractive";
+import AgronomicTrialsExplorer from "@/components/AgronomicTrialsExplorer";
+import PromoVideoSection from "@/components/PromoVideoSection";
 import TechDocs from "@/components/TechDocs";
-import Gallery from "@/components/Gallery";
-import StoresLocations from "@/components/StoresLocations";
-import CtaBanner from "@/components/CtaBanner";
+import SuperGallery from "@/components/SuperGallery";
+import FaqAccordion from "@/components/FaqAccordion";
 import Contact from "@/components/Contact";
 import Modal from "@/components/Modal";
 import { docContent, videoContent } from "@/data/landingData";
@@ -55,20 +55,75 @@ export default function HydraTerraClient() {
 
   return (
     <>
-      <main>
+      <main className="bg-white text-[#141815]">
+        {/* 1. Slide 1: Hero Full-Bleed Autoplay */}
         <Hero />
-        <ProductShowcase />
+
+        {/* 2. Slide 2 (Blanco): ¿Qué es HydraTerra®? + Composición + Placas Petri */}
         <WhatIsIt />
-        <PromoVideoSection />
+
+        {/* 3. Slide 3 (Banda Verde #5BAE38 con Olas): ¿Qué hace HydraTerra®? + 3 Resultados Clave */}
+        <OrganicWaveDivider
+          topColor="#FFFFFF"
+          bottomColor="#5BAE38"
+          accentColor="#DDA83F"
+        />
         <HowItWorks />
-        <HowToUseInteractive />
+        <OrganicWaveDivider
+          topColor="#5BAE38"
+          bottomColor="#FFFFFF"
+          accentColor="#47A7D3"
+          flip
+        />
+
+        {/* 4. Slide 4 (Blanco): Beneficios para el Cultivo + Diagrama de Rizosfera */}
+        <CropBenefitsSection />
+
+        {/* 5. Slide 5 (Superficie Suave): Más Valor para cada Cultivo */}
         <UsesSection />
-        <WhatIsItFor />
-        <ScienceBehind />
+
+        {/* 6. Slide 6 (Banda Carbón #191E1B): Dos Formulaciones, Una Plataforma (Formato 250 g) */}
+        <ProductShowcase />
+
+        {/* 7. Slide 7 (Banda Verde #5BAE38 con Olas): Dosis y Aplicación + Recorte Cepellón */}
+        <OrganicWaveDivider
+          topColor="#191E1B"
+          bottomColor="#5BAE38"
+          accentColor="#DDA83F"
+        />
+        <HowToUseInteractive />
+        <OrganicWaveDivider
+          topColor="#5BAE38"
+          bottomColor="#FFFFFF"
+          accentColor="#47A7D3"
+          flip
+        />
+
+        {/* 8. Slides 8 y 10–21 (Blanco): La Diferencia se Ve en la Planta + 5 Ensayos Interactivos */}
+        <AgronomicTrialsExplorer />
+
+        {/* 9. Banda Verde #5BAE38 con Olas: Video Oficial EtM + Reels Reales + Preguntas Frecuentes */}
+        <OrganicWaveDivider
+          topColor="#FFFFFF"
+          bottomColor="#5BAE38"
+          accentColor="#DDA83F"
+        />
+        <PromoVideoSection />
+        <FaqAccordion />
+        <OrganicWaveDivider
+          topColor="#5BAE38"
+          bottomColor="#ECF5E8"
+          accentColor="#47A7D3"
+          flip
+        />
+
+        {/* 10. Verde Menta (#ECF5E8): Galería Visual con Zoom */}
+        <SuperGallery variant="section" />
+
+        {/* 11. Blanco: Biblioteca Técnica Descargable (PPT, Informes UdeC/CMPC, Fichas v2.0) */}
         <TechDocs onOpenModal={handleOpenModal} />
-        <Gallery onOpenModal={handleOpenModal} />
-        <StoresLocations />
-        <CtaBanner />
+
+        {/* 12. Contacto Directo con Recorte Real de Mujer con Doypack */}
         <Contact />
       </main>
 
