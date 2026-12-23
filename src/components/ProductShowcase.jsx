@@ -67,7 +67,7 @@ export default function ProductShowcase() {
           {FORMULATIONS.map((item) => (
             <ScrollReveal key={item.id}>
               <article className="h-full bg-white text-neutral-950 rounded-md overflow-hidden shadow-xl grid grid-cols-1 sm:grid-cols-12">
-                <div className="sm:col-span-5 bg-[#F2F6F1] p-5 flex items-center justify-center">
+                <div className="sm:col-span-5 bg-[#EEF4EC] p-6 flex items-center justify-center">
                   <img
                     src={item.image}
                     width={800}
@@ -75,7 +75,7 @@ export default function ProductShowcase() {
                     decoding="async"
                     alt={`${item.name} — ${item.format}`}
                     loading="lazy"
-                    className="w-full max-w-[200px] sm:max-w-full h-auto object-contain rounded"
+                    className="w-full max-w-[230px] sm:max-w-full h-auto object-contain rounded drop-shadow-md"
                   />
                 </div>
 
@@ -116,16 +116,22 @@ export default function ProductShowcase() {
 
                   <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-neutral-200">
                     <a
+                      href="#contacto"
+                      className="inline-flex items-center gap-1.5 btn-brand-gradient text-white font-bold text-xs px-4 py-2.5 rounded shadow-xs"
+                    >
+                      <span>Cotizar</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </a>
+                    <a
                       href={item.pdfUrl}
                       download
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 bg-[#5BAE38] hover:bg-[#4B972C] text-white font-bold text-xs px-4 py-2.5 rounded transition-colors"
+                      className="inline-flex items-center gap-1.5 border border-neutral-300 hover:border-[#5BAE38] text-neutral-800 hover:text-[#2F6B18] font-bold text-xs px-4 py-2.5 rounded transition-colors"
                     >
-                      <FileDown className="w-3.5 h-3.5" />
+                      <FileDown className="w-3.5 h-3.5 text-[#5BAE38]" />
                       <span>Ficha PDF</span>
                     </a>
-
                   </div>
                 </div>
               </article>

@@ -56,15 +56,18 @@ export default function HydraTerraClient() {
   return (
     <>
       <main className="bg-white text-[#141815]">
-        {/* 1. Slide 1: Hero Full-Bleed Autoplay */}
+        {/* 1. Hero de Producto: Envases reales HydraTerra® + BioShield® en primer plano */}
         <Hero />
 
-        {/* 2. Slide 2 (Blanco): ¿Qué es HydraTerra®? + Composición + Placas Petri */}
+        {/* 2. Primera Sección (Blanco): El producto por dentro (Doypack 250 g + Gránulo seco -> Hidrogel) */}
         <WhatIsIt />
 
-        {/* 3. Slide 3 (Banda Verde #5BAE38 con Olas): ¿Qué hace HydraTerra®? + 3 Resultados Clave */}
+        {/* 3. Segunda Sección (Banda Carbón #191E1B): Dos Formulaciones, Una Plataforma (HydraTerra® 300× vs BioShield® 200×) */}
+        <ProductShowcase />
+
+        {/* 4. Banda Verde #5BAE38 con Olas: ¿Qué hace HydraTerra®? + Mecanismo + 3 Resultados Clave */}
         <OrganicWaveDivider
-          topColor="#FFFFFF"
+          topColor="#191E1B"
           bottomColor="#5BAE38"
           accentColor="#DDA83F"
         />
@@ -76,18 +79,15 @@ export default function HydraTerraClient() {
           flip
         />
 
-        {/* 4. Slide 4 (Blanco): Beneficios para el Cultivo + Diagrama de Rizosfera */}
+        {/* 5. Beneficios para el Cultivo + Diagrama de Rizosfera */}
         <CropBenefitsSection />
 
-        {/* 5. Slide 5 (Superficie Suave): Más Valor para cada Cultivo */}
+        {/* 6. Más Valor para cada Cultivo (Superficie Suave #F9FBF8) */}
         <UsesSection />
 
-        {/* 6. Slide 6 (Banda Carbón #191E1B): Dos Formulaciones, Una Plataforma (Formato 250 g) */}
-        <ProductShowcase />
-
-        {/* 7. Slide 7 (Banda Verde #5BAE38 con Olas): Dosis y Aplicación + Recorte Cepellón */}
+        {/* 7. Banda Verde #5BAE38 con Olas: Dosis y Aplicación + Recorte Cepellón */}
         <OrganicWaveDivider
-          topColor="#191E1B"
+          topColor="#F9FBF8"
           bottomColor="#5BAE38"
           accentColor="#DDA83F"
         />

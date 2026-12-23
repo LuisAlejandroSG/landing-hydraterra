@@ -4,7 +4,7 @@ import { trackEvent } from "@/lib/analytics";
 export const BOT_API_URL = (
   process.env.NEXT_PUBLIC_BOT_API_URL ||
   (process.env.NODE_ENV === "production"
-    ? "https://api.andesgreentech.cl"
+    ? "https://andes-bot-platform.onrender.com"
     : "http://localhost:4000")
 ).replace(/\/$/, "");
 

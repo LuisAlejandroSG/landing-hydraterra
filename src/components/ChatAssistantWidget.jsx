@@ -317,12 +317,12 @@ export default function ChatAssistantWidget() {
   )}`;
 
   return (
-    <div className="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-14 right-5 z-40 flex flex-col items-end gap-2.5">
       {/* Panel de chat no-modal usando <dialog> nativo (modern-web-guidance `dialog` Rule 2) */}
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="andes-chat-dialog fixed bottom-20 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[395px] max-h-[min(78vh,620px)] rounded-md bg-white border border-neutral-300 shadow-[0_20px_50px_rgba(14,22,16,0.26)] overflow-hidden"
+        className="andes-chat-dialog fixed bottom-28 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[395px] max-h-[min(76vh,600px)] rounded-md bg-white border border-neutral-300 shadow-[0_20px_50px_rgba(14,22,16,0.26)] overflow-hidden"
       >
         {/* Header del asistente */}
         <header className="bg-gradient-to-r from-[#3D8E3C] via-[#247D54] to-[#165B8C] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">

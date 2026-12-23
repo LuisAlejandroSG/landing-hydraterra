@@ -3,42 +3,31 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { SproutEyebrow } from "@/components/FloatingCutout";
+import { officialProducts } from "@/data/landingData";
 
-const SLIDE_DURATION_MS = 4800;
+const SLIDE_DURATION_MS = 5400;
 
 const HYDRATERRA_HERO_SLIDES = [
   {
-    id: "plantula",
-    eyebrow: "HydraTerra® · Formato 250 g · Patente PCT",
-    headline: "MEJOR DESARROLLO, MAYOR PRODUCTIVIDAD",
-    desc: "Biomaterial superabsorbente 100% de origen vegetal que absorbe hasta 300 veces su peso en agua y actúa como un seguro frente al estrés hídrico.",
+    id: "producto-principal",
+    headline: "HYDRATERRA®: AGUA ACTIVA JUNTO A LA RAÍZ",
+    desc: "Hidrogel en gránulos secos 100% de origen vegetal que absorbe hasta 300 veces su peso en agua, reduce hasta un 50% la frecuencia de riego y se biodegrada sin microplásticos.",
+    src: "/media/photos/uso-doypack-250g-jardin.webp",
+    alt: "Aplicación de HydraTerra 250 g en jardín y macetas",
+  },
+  {
+    id: "ahorro-riego",
+    headline: "50% MENOS RIEGO, +13 DÍAS SIN MARCHITEZ",
+    desc: "Validado en ensayos agronómicos: +30,5% más agua retenida en sustrato y hasta 6× más agua útil en suelo arenoso.",
     src: "/media/photos/udec-manos-frutilla-flor-horizontal.webp",
     alt: "Manos sosteniendo plántula de frutilla en flor con sustrato e hidrogel HydraTerra",
   },
   {
-    id: "doypack",
-    eyebrow: "HydraTerra® 250 g & BioShield® 250 g",
-    headline: "50% MENOS FRECUENCIA DE RIEGO",
-    desc: "Validado en ensayos agronómicos: +30,5% más agua retenida en sustrato y +13 días adicionales antes del punto de marchitez permanente.",
-    src: "/media/photos/uso-doypack-250g-jardin.webp",
-    alt: "Envase real HydraTerra 250 g Doypack Kraft en jardín natural",
-  },
-  {
     id: "forestal-cmpc",
-    eyebrow: "Validación Forestal en 7,8 ha · CMPC",
-    headline: "CERO OBSTRUCCIONES EN CAMPO",
-    desc: "Flujo estable en plantación forestal mecanizada con >98% de sobrevivencia en Pino radiata y 100% desintegración bajo norma ISO 20200.",
+    headline: "CERO MICROPLÁSTICOS, FLUJO ESTABLE EN CAMPO",
+    desc: "Sin obstrucciones en plantación mecanizada, >98% de sobrevivencia en Pino radiata y 100% desintegración bajo norma ISO 20200.",
     src: "/media/photos/campo-plantador-mecanizado-forestal.webp",
     alt: "Plantación forestal mecanizada en ensayo de 7,8 hectáreas con HydraTerra",
-  },
-  {
-    id: "viveros",
-    eyebrow: "Viveros, Hortalizas, Frutales y Jardín",
-    headline: "HASTA 6× MÁS AGUA ÚTIL EN SUELO ARENOSO",
-    desc: "Potencia el arraigo radicular, mejora la movilidad de nutrientes y se biodegrada aportando materia orgánica sin microplásticos.",
-    src: "/media/photos/vivero-riego-tecnificado-plantines.webp",
-    alt: "Invernadero comercial con riego tecnificado y producción de plantines",
   },
 ];
 
@@ -83,21 +72,22 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      aria-label="Destacados HydraTerra"
+      aria-label="HydraTerra — Retenedor de agua biodegradable"
       aria-roledescription="carousel"
       onPointerDown={handlePointerDown}
       onPointerUp={handlePointerUp}
-      className="relative h-[530px] sm:h-[580px] lg:h-[620px] flex items-center overflow-hidden bg-[#111813] select-none"
+      className="relative py-12 sm:py-16 min-h-[540px] sm:min-h-[590px] lg:min-h-[630px] flex items-center overflow-hidden bg-[#0D1B12] select-none"
     >
+      {/* Photographic Background (subtle texture so the green studio tone predominates) */}
       <AnimatePresence mode="sync" initial={false}>
         <motion.div
           key={slide.id}
-          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.06 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.05 }}
+          animate={{ opacity: 0.24, scale: 1 }}
           exit={prefersReducedMotion ? undefined : { opacity: 0 }}
           transition={{
             opacity: { duration: 0.9, ease: "easeInOut" },
-            scale: { duration: 5.2, ease: "easeOut" },
+            scale: { duration: 5.4, ease: "easeOut" },
           }}
           className="absolute inset-0"
         >
@@ -106,25 +96,29 @@ export default function Hero() {
             alt={slide.alt}
             width={1600}
             height={900}
-            fetchPriority={activeIndex === 0 ? "high" : "low"}
-            loading={activeIndex === 0 ? undefined : "lazy"}
-            decoding={activeIndex === 0 ? "sync" : "async"}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover object-center pointer-events-none"
           />
         </motion.div>
       </AnimatePresence>
 
+      {/* Deep Forest Green Overlay + Lush Green Studio Backlight Behind the 250g Kraft Pouch */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-[1] bg-gradient-to-r from-black/78 via-black/46 to-black/12 pointer-events-none"
+        className="absolute inset-0 z-[1] bg-gradient-to-r from-[#0A140D]/95 via-[#102617]/90 to-[#1B4223]/88 pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute right-[-4%] top-1/2 -translate-y-1/2 w-[540px] h-[540px] rounded-full bg-[#52A736]/30 blur-[110px] z-[1] pointer-events-none"
       />
 
-      {/* Right-Edge Vertical Pagination Dots */}
-      <div className="hidden sm:flex flex-col items-center gap-3 absolute right-5 lg:right-8 top-1/2 -translate-y-1/2 z-20">
+      {/* Right-Edge Vertical Carousel Controls (matching Inicio HeroCarousel) */}
+      <div className="hidden sm:flex flex-col items-center gap-3 absolute right-5 lg:right-7 top-1/2 -translate-y-1/2 z-20">
         <button
           type="button"
           onClick={goPrev}
-          aria-label="Imagen anterior"
+          aria-label="Escena anterior"
           className="w-8 h-8 rounded border border-white/35 bg-black/25 hover:bg-[#5BAE38] hover:border-[#5BAE38] text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <ChevronLeft className="w-4 h-4" />
@@ -153,7 +147,7 @@ export default function Hero() {
         <button
           type="button"
           onClick={goNext}
-          aria-label="Imagen siguiente"
+          aria-label="Escena siguiente"
           className="w-8 h-8 rounded border border-white/35 bg-black/25 hover:bg-[#5BAE38] hover:border-[#5BAE38] text-white flex items-center justify-center transition-colors cursor-pointer"
         >
           <ChevronRight className="w-4 h-4" />
@@ -173,47 +167,64 @@ export default function Hero() {
         </button>
       </div>
 
-      {/* Left-Aligned Hero Content */}
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={slide.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="space-y-4"
-            >
-
-              <h1
-                id="contenido-principal"
-                tabIndex={-1}
-                className="font-display text-4xl sm:text-5xl lg:text-[56px] font-extrabold uppercase text-white leading-[1.04] tracking-[-0.02em] focus:outline-none"
+      {/* Main Content: Editorial Copy Left + Clean 250g Doypack Cutout Right */}
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 sm:pr-16 lg:pr-20">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* Left: Pure Headline, Copy & CTAs (no badges, no mini-cards) */}
+          <div className="lg:col-span-7">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={slide.id}
+                initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={prefersReducedMotion ? undefined : { opacity: 0, y: -12 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-4"
               >
-                {slide.headline}
-              </h1>
-
-              <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
-                {slide.desc}
-              </p>
-
-              <div className="flex flex-wrap items-center gap-3.5 pt-3">
-                <a
-                  href="#como-se-usa"
-                  className="inline-flex items-center justify-center btn-brand-gradient text-white font-bold text-sm px-7 py-3.5 rounded shadow-lg"
+                <h1
+                  id="contenido-principal"
+                  tabIndex={-1}
+                  className="font-display text-3xl sm:text-5xl lg:text-[54px] font-extrabold uppercase text-white leading-[1.04] tracking-[-0.02em] focus:outline-none"
                 >
-                  Ver cómo se aplica
-                </a>
-                <a
-                  href="#documentacion"
-                  className="inline-flex items-center justify-center bg-transparent hover:bg-white hover:text-neutral-950 border-[1.5px] border-white text-white font-bold text-sm px-7 py-3.5 rounded transition-colors"
-                >
-                  Fichas técnicas PDF
-                </a>
-              </div>
-            </motion.div>
-          </AnimatePresence>
+                  {slide.headline}
+                </h1>
+
+                <p className="text-sm sm:text-base text-white/90 leading-relaxed max-w-xl">
+                  {slide.desc}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-3.5 pt-3">
+                  <a
+                    href="#contacto"
+                    className="inline-flex items-center justify-center btn-brand-gradient text-white font-bold text-sm px-7 py-3.5 rounded shadow-lg"
+                  >
+                    Cotizar HydraTerra®
+                  </a>
+                  <a
+                    href={officialProducts.hydraterra.pdfUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center bg-transparent hover:bg-white hover:text-neutral-950 border-[1.5px] border-white text-white font-bold text-sm px-7 py-3.5 rounded transition-colors"
+                  >
+                    Ficha técnica PDF
+                  </a>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* Right: Standalone 250g Doypack + Granules Cutout (no card box, no tabs) */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <img
+              src="/media/cutouts/cutout-doypack-kit.webp"
+              alt="Envase HydraTerra 250 g Doypack Kraft junto a cuchara con gránulos secos y tierra con hidrogel vegetal"
+              width={680}
+              height={600}
+              fetchPriority="high"
+              decoding="sync"
+              className="w-full max-w-[300px] sm:max-w-[360px] lg:max-w-[420px] h-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.62)]"
+            />
+          </div>
         </div>
       </div>
 
