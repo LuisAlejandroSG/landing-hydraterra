@@ -28,7 +28,11 @@ const CHANNELS = [
 
 export default function StoresLocations() {
   return (
-    <section className="py-10 px-4 sm:px-6 max-w-6xl mx-auto">
+    <section
+      id="distribuidores"
+      className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#ECF5E8] scroll-mt-18"
+    >
+      <div className="max-w-7xl mx-auto">
       <motion.div
         initial={{ opacity: 0, y: 15 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -73,6 +77,7 @@ export default function StoresLocations() {
 
       {/* Afiche Oficial Distribuidores (Ref 4) */}
       <DistributorsPoster />
+      </div>
     </section>
   );
 }

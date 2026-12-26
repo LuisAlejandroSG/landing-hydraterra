@@ -10,7 +10,7 @@ import {
 export const metadata = buildPageMetadata({
   title: "HydraTerra® — Retenedor de Agua Biodegradable",
   description:
-    "HydraTerra® (250 g, hasta 300× absorción, estabilidad hídrica hasta ~30 días). 100% biodegradable de origen vegetal, sin microplásticos. Patente PCT/CL2023/050098.",
+    "HydraTerra® (250 g, hasta 300× absorción, hasta ~30 días entre riegos) y BioShield (hasta ~70 días de persistencia). Origen vegetal, sin microplásticos. Solicitud PCT/CL2023/050098.",
   path: "/hydraterra",
   ogTitle: "HydraTerra® | Retenedor de Humedad Vegetal — Andes GreenTech",
   ogDescription:
@@ -40,7 +40,7 @@ const hydraterraJsonLd = {
       "@id": `${companyInfo.website}/hydraterra#product-hydraterra`,
       name: officialProducts.hydraterra.name,
       description:
-        "Retenedor de agua superabsorbente 100% biodegradable de origen vegetal (99,2% polisacáridos vegetales). Absorbe hasta 300× su peso en agua, formato Doypack Kraft 250 g, libre de acrilatos y microplásticos. Patente PCT/CL2023/050098.",
+        "Retenedor de agua superabsorbente de origen vegetal (99,2% polisacáridos vegetales). Absorbe hasta 300× su peso en agua, formato Doypack Kraft 250 g, libre de acrilatos y microplásticos. Solicitud PCT/CL2023/050098.",
       sku: "HYDRATERRA-250G",
       category: officialProducts.hydraterra.category,
       image: [
@@ -57,9 +57,10 @@ const hydraterraJsonLd = {
       additionalProperty: [
         { "@type": "PropertyValue", name: "Capacidad de absorción", value: "Hasta 300× p/p" },
         { "@type": "PropertyValue", name: "Persistencia hídrica", value: "Hasta ~30 días" },
-        { "@type": "PropertyValue", name: "Biodegradabilidad", value: "100% desintegración ISO 20200" },
-        { "@type": "PropertyValue", name: "Ecotoxicidad", value: "Sin fitotoxicidad OECD 208" },
-        { "@type": "PropertyValue", name: "Patente", value: officialProducts.hydraterra.patent },
+        { "@type": "PropertyValue", name: "Desintegración en compostaje", value: "Ensayado según ISO 20200 (100% en compostaje)" },
+        { "@type": "PropertyValue", name: "Fitotoxicidad en plantas", value: "Ensayado según OECD 208 (sin fitotoxicidad)" },
+        { "@type": "PropertyValue", name: "pH (1% p/v)", value: "5,79 (ligeramente ácido)" },
+        { "@type": "PropertyValue", name: "Solicitud de patente", value: officialProducts.hydraterra.patent },
       ],
     },
     {
@@ -101,10 +102,10 @@ const hydraterraJsonLd = {
         },
         {
           "@type": "Question",
-          name: "¿Es 100% biodegradable y seguro para mascotas o huertos comestibles?",
+          name: "¿Qué respaldo ambiental y de seguridad tiene el producto?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Sí. Está libre de acrilatos y microplásticos derivados del petróleo. Validado bajo ISO 20200 (100% desintegración) y OECD 208 (sin ecotoxicidad), cumple límites de metales pesados (Res. SAC 551/2005) y no tiene período de carencia.",
+            text: "Está libre de acrilatos y microplásticos derivados del petróleo. Fue ensayado en la UDT–UdeC según ISO 20200 (100% de desintegración en compostaje de laboratorio) y OECD 208 (sin fitotoxicidad en plantas), cumple límites de metales pesados (Res. SAC 551/2005), está clasificado como no peligroso (DS 57/2019 / NCh 2245) y tiene pH 5,79 (ligeramente ácido).",
           },
         },
         {

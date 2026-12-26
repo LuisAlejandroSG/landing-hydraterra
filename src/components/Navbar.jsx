@@ -195,6 +195,20 @@ export default function Navbar() {
           >
             {navigationConfig.mainLinks.map((link) => {
               const isCurrent = normalizedPath === link.href;
+              if (link.cta) {
+                return (
+                  <li key={link.href} className="site-nav-cta-item">
+                    <Link
+                      href={link.href}
+                      aria-current={isCurrent ? "page" : undefined}
+                      onClick={handleCloseMenu}
+                      className="inline-flex items-center justify-center btn-brand-gradient text-white font-bold text-[11.5px] uppercase tracking-[0.07em] px-4 py-1.5 min-h-9 rounded shadow-xs"
+                    >
+                      <span>{link.name}</span>
+                    </Link>
+                  </li>
+                );
+              }
               if (link.highlight) {
                 return (
                   <li key={link.href}>
@@ -230,17 +244,6 @@ export default function Navbar() {
                 </li>
               );
             })}
-
-            <li className="site-nav-cta-item">
-              <Link
-                href="/contacto"
-                aria-current={normalizedPath === "/contacto" ? "page" : undefined}
-                onClick={handleCloseMenu}
-                className="inline-flex items-center justify-center btn-brand-gradient text-white font-bold text-[11.5px] uppercase tracking-[0.07em] px-4 py-1.5 min-h-9 rounded shadow-xs"
-              >
-                <span>Hablar con el equipo</span>
-              </Link>
-            </li>
           </ul>
         </nav>
       </div>

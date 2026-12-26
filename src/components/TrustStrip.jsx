@@ -2,8 +2,8 @@
 
 const CREDENTIALS = [
   { label: "Premio Avonni 2026", sub: "Transferencia Tecnológica ANID" },
-  { label: "Patente PCT", sub: "PCT/CL2023/050098" },
-  { label: "ISO 20200 · OECD 208", sub: "100% Biodegradable · Sin ecotoxicidad" },
+  { label: "Solicitud PCT", sub: "PCT/CL2023/050098" },
+  { label: "ISO 20200 · OECD 208", sub: "Desintegración en compostaje · Sin fitotoxicidad" },
   { label: "OTL UdeC · Start-Up Chile", sub: "I+D nacida en Concepción" },
   { label: "Res. SAC 551/2005", sub: "Metales pesados bajo norma" },
 ];

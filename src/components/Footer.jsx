@@ -125,10 +125,10 @@ export default function Footer() {
                 </Link>
               ))}
               <Link
-                href="/hydraterra#productos"
+                href="/hydraterra#que-es"
                 className="hover:text-[#6FD046] transition-colors"
               >
-                BioShield Agrícola
+                HydraTerra vs. BioShield
               </Link>
               <Link
                 href="/hydraterra#documentacion"
@@ -143,10 +143,10 @@ export default function Footer() {
                 Preguntas Frecuentes
               </Link>
               <Link
-                href="/contacto"
+                href="/hydraterra#distribuidores"
                 className="hover:text-[#6FD046] transition-colors"
               >
-                Contacto
+                Distribuidores
               </Link>
             </div>
           </div>

@@ -12,15 +12,15 @@ const FAQ_ITEMS = [
   },
   {
     q: "¿Cuál es la diferencia entre HydraTerra® 250 g y HydraTerra® BioShield?",
-    a: "HydraTerra® (formato único Doypack Kraft de 250 g) está formulado con 99,2% polisacáridos vegetales, absorbe hasta 300× su peso y mantiene humedad útil hasta ~30 días. BioShield incorpora 65,5% complejos polifenólicos bioestimulantes, extiende la persistencia hasta ~70 días, modula el estrés salino y es apto para fertirriego.",
+    a: "HydraTerra® (Doypack Kraft de 250 g) tiene 99,2% polisacáridos vegetales, absorbe hasta 300× su peso y mantiene humedad disponible hasta ~30 días entre riegos (referencia). BioShield incorpora 65,5% complejos polifenólicos, absorbe hasta 200×, extiende la persistencia en sustrato hasta ~70 días, apoya frente a estrés salino y es apto para drench y fertirriego. En ambos casos la duración real depende del suelo, clima y riego.",
   },
   {
-    q: "¿Es 100% biodegradable y seguro para mascotas o huertos comestibles?",
-    a: "Sí. Está libre de acrilatos y microplásticos derivados del petróleo. Validado bajo ISO 20200 (100% desintegración) y OECD 208 (sin ecotoxicidad), cumple límites de metales pesados (Res. SAC 551/2005) y no tiene período de carencia.",
+    q: "¿Qué respaldo ambiental y de seguridad tiene el producto?",
+    a: "Está libre de acrilatos y microplásticos derivados del petróleo. Fue ensayado en la UDT–UdeC según ISO 20200 (100% de desintegración en compostaje de laboratorio a 58 °C, ensayo que mide desintegración en compostaje y no por sí solo biodegradación en suelo) y según OECD 208 (sin fitotoxicidad sobre germinación y crecimiento de plantas). Cumple límites de metales pesados (Res. SAC 551/2005), está clasificado como no peligroso (DS 57/2019 / NCh 2245) y no tiene período de carencia. Su pH al 1% es 5,79 (ligeramente ácido).",
   },
   {
     q: "¿Cómo se aplica en macetas ya plantadas versus en trasplante o vivero?",
-    a: "En trasplante mezcla 5 g por litro de sustrato (o 1 cucharadita de 2–5 g por macetero) en la zona radicular y riega abundantemente. En macetas ya establecidas haz 3–4 pequeños orificios hacia las raíces, aplica el producto, cubre con tierra y riega.",
+    a: "En trasplante mezcla 5 g por litro de sustrato (o 2–10 g por macetero) en la zona radicular y riega abundantemente. En macetas ya establecidas haz 3–4 pequeños orificios hacia las raíces, aplica el producto, cubre con tierra y riega.",
   },
   {
     q: "¿Se puede aplicar pre-hidratado o en sistemas de riego tecnificado?",

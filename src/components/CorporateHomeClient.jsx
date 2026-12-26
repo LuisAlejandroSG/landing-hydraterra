@@ -10,40 +10,84 @@ import {
   Tractor,
   Factory,
   Droplets,
-  Leaf,
-  Clock,
-  Award,
+  Flame,
+  AlertTriangle,
   Check,
   ArrowRight,
   FileDown,
-  Target,
-  Compass,
+  Award,
+  Play,
 } from "lucide-react";
-import { companyInfo, officialProducts } from "@/data/landingData";
+import {
+  claimsCopy,
+  companyInfo,
+  durationDisclaimer,
+  durationFacts,
+} from "@/data/landingData";
+import { AVONNI_DOCUMENTARY_VIDEO } from "@/data/visualMediaCatalog";
 import {
   captureLeadInCrm,
   submitToWeb3Forms as sendWeb3Form,
 } from "@/lib/web3forms";
 import RequestCallbackButton from "@/components/RequestCallbackButton";
-import {
-  AVONNI_DOCUMENTARY_VIDEO,
-  CORPORATE_ETM_VIDEO,
-} from "@/data/visualMediaCatalog";
 import { PRESS_MILESTONES } from "@/data/pressData";
 import { OrganicWaveDivider } from "@/components/OrganicWaves";
 import HeroCarousel from "@/components/HeroCarousel";
+import ProductComparison from "@/components/ProductComparison";
 import SuperGallery from "@/components/SuperGallery";
+import PromoVideoSection from "@/components/PromoVideoSection";
 import ScientistBadge from "@/components/ScientistBadge";
-import {
-  BotanicalWatermark,
-  FloatingCutout,
-  SproutEyebrow,
-} from "@/components/FloatingCutout";
+import { FloatingCutout } from "@/components/FloatingCutout";
 import {
   ScrollReveal,
   ScrollStaggerGrid,
   ScrollStaggerItem,
 } from "@/components/ScrollReveal";
+
+const PROBLEM_CARDS = [
+  {
+    icon: Droplets,
+    title: "El agua se pierde antes de que la raíz la aproveche",
+    desc: "En suelos arenosos, sustratos livianos o macetas, gran parte del riego percola rápido o se evapora en horas, dejando la zona radicular seca.",
+  },
+  {
+    icon: Flame,
+    title: "Regar más seguido cuesta tiempo, energía y dinero",
+    desc: "Las olas de calor y la menor disponibilidad hídrica obligan a multiplicar turnos de riego, elevar el gasto operativo y perder margen en viveros y campo.",
+  },
+  {
+    icon: AlertTriangle,
+    title: "El estrés hídrico mata plantines y frena el crecimiento",
+    desc: "Trasplantes recién establecidos, almácigos en despacho y plantas sin riego por unos días pierden vigor o mueren, mientras los geles sintéticos dejan microplásticos.",
+  },
+];
+
+const HOW_IT_WORKS_STEPS = [
+  {
+    n: "01",
+    title: "Absorbe",
+    color: "bg-[#2C7FB8]",
+    desc: "Al regar o llover, el gránulo seco de polisacáridos vegetales captura agua (hasta 300× su peso en HydraTerra® y hasta 200× en BioShield).",
+  },
+  {
+    n: "02",
+    title: "Retiene",
+    color: "bg-[#3B7D20]",
+    desc: "Forma un hidrogel estable junto a las raíces que reduce la pérdida de agua por drenaje rápido y evaporación.",
+  },
+  {
+    n: "03",
+    title: "Libera",
+    color: "bg-[#191E1B]",
+    desc: "Entrega el agua poco a poco a medida que el sustrato se seca: hasta ~30 días entre riegos con HydraTerra® y hasta ~70 días de persistencia en sustrato con BioShield.",
+  },
+  {
+    n: "04",
+    title: "Se degrada",
+    color: "bg-[#B86A22]",
+    desc: "Al cumplir su ciclo, la matriz vegetal se desintegra sin dejar microplásticos y aporta materia orgánica al suelo.",
+  },
+];
 
 const APPLICATIONS = [
   {
@@ -53,15 +97,15 @@ const APPLICATIONS = [
     img: "/media/photos/uso-cenital-macetas.webp",
     badgeLabel: "5 g/L de sustrato",
     headline: "Hidratación estable para macetas, jardines y césped",
-    desc: "HydraTerra® 250 g almacena el agua de riego directamente en la zona de raíces y la entrega poco a poco a medida que el sustrato se seca, evitando estrés por golpes de calor o días fuera de casa.",
+    desc: "HydraTerra® 250 g almacena el agua de riego junto a las raíces y la entrega gradualmente a medida que el sustrato se seca, ayudando a espaciar riegos y proteger plantas ante olas de calor.",
     bullets: [
       "Espacia la frecuencia de riego habitual",
-      "100% inocuo para niños, mascotas y huertos",
-      "Aplicación rápida en trasplante o maceta",
-      "Biodegradable sin dejar microplásticos",
+      "Origen 100% vegetal, sin acrilatos ni microplásticos",
+      "Aplicación directa en trasplante o maceta (2–10 g)",
+      "Clasificado como no peligroso (DS 57/2019 · NCh 2245)",
     ],
-    href: "/hydraterra#como-se-usa",
-    ctaLabel: "Ver guía de uso",
+    href: "/hydraterra#usos-y-dosis",
+    ctaLabel: "Ver usos y dosis",
   },
   {
     id: "viveros",
@@ -70,15 +114,15 @@ const APPLICATIONS = [
     img: "/media/photos/vivero-riego-tecnificado-plantines.webp",
     badgeLabel: "5–10 g/L en bandejas",
     headline: "Uniformidad hídrica en propagación, despacho y trasplante",
-    desc: "Protege cepellones, almácigos y bolsas de vivero frente a deshidratación rápida en invernadero y transporte, aumentando el vigor radicular al llegar a terreno definitivo.",
+    desc: "Protege cepellones, almácigos y bolsas de vivero frente a deshidratación rápida en invernadero y transporte, mejorando la retención de humedad en bandejas.",
     bullets: [
       "Mayor homogeneidad de tamaño y desarrollo",
       "Menores pérdidas en producción y trasplante",
-      "Hasta +31,9% más agua retenida en bandejas",
-      "Aporta 66,4% de materia orgánica al suelo",
+      "Hasta +31,9% más agua retenida en bandejas de lechuga",
+      "Aporta materia orgánica vegetal (66,4% en formulación)",
     ],
-    href: "/hydraterra#usos",
-    ctaLabel: "Explorar uso en viveros",
+    href: "/hydraterra#usos-y-dosis",
+    ctaLabel: "Ver dosis para viveros",
   },
   {
     id: "agricultura",
@@ -87,31 +131,31 @@ const APPLICATIONS = [
     img: "/media/photos/campo-aplicacion-hoyo-plantacion.webp",
     badgeLabel: "4–10 kg/ha · 20–30 g/planta",
     headline: "Eficiencia hídrica radicular y soporte en fertirriego",
-    desc: "Optimiza el bulbo húmedo en hortalizas, berries y frutales. Nuestra línea profesional BioShield® incorpora complejos polifenólicos que extienden la persistencia bajo estrés hídrico y salino.",
+    desc: "Optimiza el bulbo húmedo en hortalizas, berries y frutales. Nuestra línea profesional BioShield incorpora complejos polifenólicos que extienden la persistencia en sustrato hasta ~70 días.",
     bullets: [
       "Hasta 6× más agua útil en suelos arenosos",
-      "50% menos frecuencia de riego en ensayos",
-      "Compatible con fertilizantes y sin carencia",
+      "50% menos frecuencia de riego en ensayo de albahaca",
+      "BioShield apto para drench y fertirriego",
       "Respaldo técnico directo desde Concepción",
     ],
     href: "/hydraterra#productos",
-    ctaLabel: "Ver línea agrícola",
+    ctaLabel: "Comparar línea agrícola",
   },
   {
     id: "forestal",
     title: "Forestal y Secano",
     icon: Trees,
     img: "/media/photos/campo-plantador-mecanizado-forestal.webp",
-    badgeLabel: "1–10 g/planta · CMPC 7,8 ha",
+    badgeLabel: "1–10 g/planta · CMPC 7,80 ha",
     headline: "Validado en plantación mecanizada sin obstrucciones",
-    desc: "Evaluado en 7,8 ha de Pino radiata en suelo Trumao: únicos hidrogeles con flujo homogéneo sin grumos en cabezal mecanizado, >98% sobrevivencia y 100% biodegradables.",
+    desc: "Evaluado en 7,80 ha de Pinus radiata en suelo Trumao: flujo estable sin grumos en cabezal plantador mecanizado y sobre 98% de sobrevivencia.",
     bullets: [
       ">98% sobrevivencia en ensayo forestal CMPC",
-      "Flujo estable sin obstrucciones en maquinaria",
-      "Desintegración 100% validada (ISO 20200)",
+      "Sin obstrucciones ni tiempos muertos en maquinaria",
+      "100% desintegración en compostaje (ensayado según ISO 20200)",
       "Sin acrilatos ni derivados petroquímicos",
     ],
-    href: "/hydraterra#resultados",
+    href: "/hydraterra#evidencia",
     ctaLabel: "Ver validación forestal",
   },
   {
@@ -121,38 +165,43 @@ const APPLICATIONS = [
     img: "/images/escala-mineria.jpg",
     badgeLabel: "Formulaciones B2B",
     headline: "Biopolímeros funcionales a medida para procesos críticos",
-    desc: "Desarrollamos y escalamos matrices vegetales absorbentes para control de humedad, manejo de lodos en acuicultura, minería y transferencia tecnológica industrial.",
+    desc: "Desarrollamos y escalamos matrices vegetales absorbentes para control de humedad, manejo de lodos y transferencia tecnológica industrial.",
     bullets: [
       "I+D aplicada y formulación a medida",
       "Caracterización fisicoquímica en laboratorio",
-      "Alternativa circular a polímeros sintéticos",
-      "Patente Internacional PCT/CL2023/050098",
+      "Alternativa vegetal a polímeros sintéticos",
+      claimsCopy.patent,
     ],
     href: "/servicios",
     ctaLabel: "Explorar servicios B2B",
   },
 ];
 
-const WHY_CHOOSE_PILLARS = [
+// 3 piezas curadas para la portada (ensayo con/sin, campo y laboratorio)
+const CURATED_TRIO = [
   {
-    icon: Droplets,
-    title: "Retención hasta 300×",
-    desc: "Captura hasta 300 veces su peso en agua limpia formando una reserva activa junto a las raíces.",
+    tag: "Ensayo controlado",
+    title: "Albahaca sin vs. con HydraTerra®",
+    caption:
+      "Bajo restricción hídrica: +13 días antes del punto de marchitez permanente y 50% menos eventos de riego.",
+    src: "/media/photos/ensayo-albahaca-con-vs-sin.webp",
+    alt: "Comparativa de albahaca sin HydraTerra frente a albahaca con HydraTerra",
   },
   {
-    icon: Leaf,
-    title: "100% Origen Vegetal",
-    desc: "Biodegradable bajo norma ISO 20200 y libre de microplásticos o poliacrilatos derivados del petróleo.",
+    tag: "Campo · CMPC 7,80 ha",
+    title: "Plantación forestal mecanizada",
+    caption:
+      "Evaluado en Pinus radiata en suelo Trumao: flujo homogéneo sin obstrucciones y >98% de sobrevivencia.",
+    src: "/media/photos/campo-plantador-mecanizado-forestal.webp",
+    alt: "Maquinaria de plantación forestal mecanizada en ensayo de 7,80 hectáreas con HydraTerra",
   },
   {
-    icon: Clock,
-    title: "Estabilidad 30–70 Días",
-    desc: "Entrega gradual con HydraTerra® 250 g (~30 días) o persistencia extendida con BioShield (~70 días).",
-  },
-  {
-    icon: Award,
-    title: "Ciencia Premiada",
-    desc: "Tecnología chilena con Patente Internacional PCT y ganadora del Premio Nacional Avonni.",
+    tag: "Laboratorio UdeC",
+    title: "Gránulo seco vs. hidrogel hidratado",
+    caption:
+      "Caracterización fisicoquímica en laboratorio: absorción hasta 300× p/p y pH 5,79 (ligeramente ácido).",
+    src: "/media/photos/lab-comparativa-seco-vs-gel.webp",
+    alt: "Comparativa en laboratorio entre gránulos secos e hidrogel vegetal hidratado HydraTerra",
   },
 ];
 
@@ -164,44 +213,40 @@ const PRESS_IMAGES = [
 
 const PRESS_BADGES = [
   { top: "2026", bottom: "Avonni" },
-  { top: "PCT", bottom: "Global" },
-  { top: "I+D", bottom: "Biobío" },
+  { top: "2026", bottom: "Prensa" },
+  { top: "2026", bottom: "Startup" },
 ];
 
 export default function CorporateHomeClient() {
   const [activeAppId, setActiveAppId] = useState(APPLICATIONS[0].id);
-  const [activeVideoKey, setActiveVideoKey] = useState("avonni");
   const activeApp =
     APPLICATIONS.find((a) => a.id === activeAppId) || APPLICATIONS[0];
-  const activeVideo =
-    activeVideoKey === "avonni"
-      ? AVONNI_DOCUMENTARY_VIDEO
-      : CORPORATE_ETM_VIDEO;
-  const featuredPress = PRESS_MILESTONES.filter((m) => m.featured).slice(0, 3);
 
-  // Quick Quote Dark Section State (00:21–00:23)
-  const [quoteForm, setQuoteForm] = useState({
-    name: "",
-    email: "",
-    interest: "HydraTerra® 250 g (Hogar / Viveros)",
-    message: "",
-    botcheck: "",
-  });
-  const [quoteStatus, setQuoteStatus] = useState("idle");
+  // Priorizar Premio Avonni primero en la portada
+  const avonniItem = PRESS_MILESTONES.find((m) => m.id === "premio-avonni-2026");
+  const otherPress = PRESS_MILESTONES.filter(
+    (m) => m.featured && m.id !== "premio-avonni-2026"
+  ).slice(0, 2);
+  const featuredPress = avonniItem ? [avonniItem, ...otherPress] : otherPress;
 
-  // Bottom Contact Form State (00:44–00:46)
   const [contactForm, setContactForm] = useState({
     name: "",
     email: "",
     phone: "",
+    interest: "HydraTerra® 250 g (Hogar / Viveros)",
     message: "",
     botcheck: "",
   });
   const [contactStatus, setContactStatus] = useState("idle");
 
-  const submitToWeb3Forms = async (payload, setStatus, resetFn) => {
-    setStatus("sending");
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setContactStatus("sending");
     try {
+      const payload = {
+        subject: `Cotización / Consulta (${contactForm.interest}) — Inicio`,
+        ...contactForm,
+      };
       const result = await sendWeb3Form(payload);
       if (result.ok) {
         if (!result.spamFiltered) {
@@ -219,138 +264,138 @@ export default function CorporateHomeClient() {
             channel: "web",
           }).catch(() => {});
         }
-        setStatus("ok");
-        resetFn();
+        setContactStatus("ok");
+        setContactForm({
+          name: "",
+          email: "",
+          phone: "",
+          interest: "HydraTerra® 250 g (Hogar / Viveros)",
+          message: "",
+          botcheck: "",
+        });
       } else {
-        setStatus("error");
+        setContactStatus("error");
       }
     } catch {
-      setStatus("error");
+      setContactStatus("error");
     }
   };
 
   return (
     <main className="bg-white text-[#141815]">
-      {/* 1. FULL-BLEED AUTOPLAY HERO SLIDER (Nature Vista 00:00–00:16) */}
+      {/* 1. HERO: qué es y para quién */}
       <HeroCarousel />
 
-      {/* 2. ABOUT US — SCIENTIST CUTOUT ON GRASS STRIP + CORNER LEAVES (00:17–00:18) */}
-      <section className="relative pt-16 sm:pt-24 pb-0 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
-        {/* Top-Right Decorative Botanical Leaves Cutout */}
+      {/* 2. EL PROBLEMA + VIDEO DEL DR. BRUNO URBANO EXPLICANDO */}
+      <section
+        id="el-problema"
+        className="relative py-18 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#F9FBF8] border-b border-neutral-200/80 overflow-hidden scroll-mt-18"
+      >
         <FloatingCutout
           src="/media/cutouts/cutout-hojas-esquina.webp"
           parallax="down"
-          width={320}
-          height={320}
-          className="hidden md:block absolute -top-16 -right-16 w-56 lg:w-72 opacity-90 z-0 rotate-180"
+          width={300}
+          height={300}
+          className="hidden md:block absolute -top-16 -right-16 w-56 lg:w-68 opacity-85 z-0 rotate-180"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
-          {/* Left: Real Scientist Transparent Cutout Anchored Over Grass Turf Strip */}
-          <ScrollReveal
-            direction="left"
-            className="lg:col-span-5 relative flex flex-col items-center justify-end pt-4 order-2 lg:order-1"
-          >
-            <div className="relative w-full max-w-[390px] mx-auto flex justify-center">
-              <img
-                src="/media/cutouts/cutout-cientifico.webp"
-                alt="Dr. Bruno Urbano Cantillana — Fundador y Director Científico de Andes GreenTech"
-                width={520}
-                height={700}
-                loading="lazy"
-                decoding="async"
-                className="relative z-10 w-[78%] sm:w-[82%] h-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.14)]"
-              />
-              <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 w-max max-w-[92%]">
-                <ScientistBadge role="Fundador & Director Científico · UdeC" />
-              </div>
-            </div>
-            {/* Grass turf strip overlapping the bottom of the cutout (Nature Vista 00:18) */}
-            <div className="relative z-20 w-[115%] -mx-[7.5%] -mt-10 sm:-mt-14 pointer-events-none select-none">
-              <img
-                src="/media/cutouts/grass-strip.webp"
-                alt=""
-                aria-hidden="true"
-                width={900}
-                height={220}
-                loading="lazy"
-                className="w-full h-16 sm:h-22 object-cover object-top"
-              />
-
-            </div>
+        <div className="relative z-10 max-w-7xl mx-auto space-y-12">
+          <ScrollReveal className="max-w-3xl space-y-2.5">
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3B7D20]">
+              El problema
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950 leading-tight">
+              Regar no basta si el agua se escapa antes de llegar a la raíz
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+              Entre drenaje rápido, evaporación y olas de calor, gran parte del
+              agua aplicada nunca es aprovechada por la planta. Y los hidrogeles
+              petroquímicos tradicionales resuelven una parte dejando residuos
+              plásticos en el suelo.
+            </p>
           </ScrollReveal>
 
-          {/* Right: Editorial Story + Side-by-Side Mission & Vision Blocks */}
-          <ScrollReveal
-            direction="right"
-            delay={0.08}
-            className="lg:col-span-7 pb-14 lg:pb-20 space-y-5 order-1 lg:order-2"
-          >
+          <ScrollStaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PROBLEM_CARDS.map((card) => {
+              const Icon = card.icon;
+              return (
+                <ScrollStaggerItem key={card.title}>
+                  <article className="h-full bg-white rounded-md border border-neutral-200 p-6 sm:p-7 space-y-3 shadow-2xs">
+                    <div className="w-11 h-11 rounded bg-[#ECF5E8] text-[#2F6B18] flex items-center justify-center">
+                      <Icon className="w-5 h-5" aria-hidden="true" />
+                    </div>
+                    <h3 className="font-display text-lg font-bold text-neutral-950 leading-snug">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                      {card.desc}
+                    </p>
+                  </article>
+                </ScrollStaggerItem>
+              );
+            })}
+          </ScrollStaggerGrid>
 
-            <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-neutral-950 leading-[1.1]">
-              Biotecnología vegetal creada en Chile para cuidar cada gota
-            </h2>
-
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-              En <strong>Andes GreenTech</strong> diseñamos y fabricamos
-              biopolímeros superabsorbentes 100% de origen vegetal desde
-              Concepción, protegidos bajo Patente Internacional{" "}
-              <strong>{companyInfo.patent}</strong>.
-            </p>
-            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
-              Nuestras formulaciones reemplazan los hidrogeles sintéticos
-              derivados del petróleo por matrices biodegradables certificadas
-              (ISO 20200 y OECD 208) que retienen agua útil en la raíz y nutren
-              el suelo al degradarse.
-            </p>
-
-            {/* 2 Feature Blocks: Nuestra Misión & Nuestra Visión (00:18) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-3 border-t border-neutral-200/80">
-              <div className="flex items-start gap-3.5">
-                <div>
-                  <h3 className="font-display text-base font-bold text-neutral-950">
-                    Nuestra Misión
+          {/* Video del Dr. Bruno Urbano explicando el problema y la solución vegetal */}
+          <ScrollReveal delay={0.05}>
+            <div className="bg-[#191E1B] text-white rounded-md overflow-hidden shadow-xl border border-white/10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-center">
+                <div className="lg:col-span-7 bg-black">
+                  <video
+                    src={AVONNI_DOCUMENTARY_VIDEO.src}
+                    poster={AVONNI_DOCUMENTARY_VIDEO.poster}
+                    width={AVONNI_DOCUMENTARY_VIDEO.width}
+                    height={AVONNI_DOCUMENTARY_VIDEO.height}
+                    loading="lazy"
+                    controls
+                    playsInline
+                    preload="none"
+                    className="w-full aspect-video object-contain bg-black block"
+                    aria-label={AVONNI_DOCUMENTARY_VIDEO.title}
+                  />
+                </div>
+                <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
+                  <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-[#8CE563]">
+                    {AVONNI_DOCUMENTARY_VIDEO.eyebrow}
+                  </span>
+                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-white leading-snug">
+                    {AVONNI_DOCUMENTARY_VIDEO.speaker} explica el desafío hídrico y cómo nace HydraTerra®
                   </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-0.5">
-                    Sustituir polímeros petroquímicos por biosoluciones reales y
-                    accesibles.
+                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    {AVONNI_DOCUMENTARY_VIDEO.subtitle}
                   </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                    {AVONNI_DOCUMENTARY_VIDEO.highlights.slice(0, 2).map((hl) => (
+                      <div
+                        key={hl.label}
+                        className="bg-white/[0.06] border border-white/12 rounded p-3 space-y-1"
+                      >
+                        <span className="block text-[11px] font-bold uppercase tracking-wider text-[#8CE563]">
+                          {hl.label}
+                        </span>
+                        <p className="text-[11px] text-white/80 leading-relaxed">
+                          {hl.text}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
-
-              <div className="flex items-start gap-3.5">
-                <div>
-                  <h3 className="font-display text-base font-bold text-neutral-950">
-                    Nuestra Visión
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mt-0.5">
-                    Liderar los biomateriales hídricos sostenibles desde Chile
-                    hacia Latinoamérica.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-2">
-              <Link
-                href="/nosotros"
-                className="inline-flex items-center gap-2 btn-brand-gradient text-white font-bold text-sm px-6 py-3 rounded shadow-sm"
-              >
-                <span>Conocer nuestra historia</span>
-                <ArrowRight className="w-4 h-4" />
-              </Link>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* 3. WHY CHOOSE US — GREEN PHOTOGRAPHIC BANNER + ORGANIC WAVE (00:19–00:20) */}
+      {/* 3. CÓMO FUNCIONA, EN 4 PASOS (con fondo fotográfico y transformación seco -> gel) */}
       <OrganicWaveDivider
-        topColor="#FFFFFF"
+        topColor="#F9FBF8"
         bottomColor="#5BAE38"
         accentColor="#DDA83F"
       />
-      <section className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white overflow-hidden">
+      <section
+        id="como-funciona"
+        className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white overflow-hidden scroll-mt-18"
+      >
         <img
           src="/media/photos/manos-frutilla-gel.webp"
           width={1280}
@@ -366,41 +411,96 @@ export default function CorporateHomeClient() {
           className="absolute inset-0 bg-gradient-to-b from-[#5BAE38] via-transparent to-[#5BAE38] pointer-events-none"
         />
 
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end pb-8 mb-10 border-b border-white/25">
-            <div className="lg:col-span-6 space-y-1.5">
-
+        <div className="relative z-10 max-w-7xl mx-auto space-y-10">
+          <ScrollReveal className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div className="lg:col-span-7 space-y-2">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/85">
+                Cómo funciona
+              </p>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                ¡Hacemos que cada riego rinda al máximo!
+                Cuatro pasos para retener agua junto a la raíz
               </h2>
             </div>
-            <p className="lg:col-span-6 text-sm sm:text-base text-white/92 leading-relaxed">
-              Combinamos química verde de polisacáridos vegetales con validación
-              agronómica en terreno para entregar seguridad hídrica sin residuos
-              plásticos.
+            <p className="lg:col-span-5 text-sm sm:text-base text-white/92 leading-relaxed">
+              No reemplaza el riego: captura el agua que aplicas o cae por
+              lluvia, la mantiene disponible en la rizosfera y la libera
+              gradualmente.
             </p>
           </ScrollReveal>
 
-          <ScrollStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {WHY_CHOOSE_PILLARS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <ScrollStaggerItem key={item.title}>
-                  <div className="space-y-3">
-                    <div className="w-14 h-14 rounded border border-white/35 bg-white/12 flex items-center justify-center text-white">
-                      <Icon className="w-7 h-7 stroke-[1.75]" />
-                    </div>
-                    <h3 className="font-display text-xl font-bold text-white pt-1">
-                      {item.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-                      {item.desc}
-                    </p>
-                  </div>
-                </ScrollStaggerItem>
-              );
-            })}
+          <ScrollStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {HOW_IT_WORKS_STEPS.map((st) => (
+              <ScrollStaggerItem key={st.n}>
+                <article className="h-full bg-white text-neutral-950 rounded-md p-6 shadow-md space-y-3">
+                  <span
+                    className={`inline-flex items-center justify-center w-9 h-9 rounded ${st.color} text-white font-display font-extrabold text-sm`}
+                  >
+                    {st.n}
+                  </span>
+                  <h3 className="font-display text-lg font-extrabold text-neutral-950">
+                    {st.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    {st.desc}
+                  </p>
+                </article>
+              </ScrollStaggerItem>
+            ))}
           </ScrollStaggerGrid>
+
+          {/* Transformación visual real en placas Petri + explicación de duración */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <div className="lg:col-span-6 grid grid-cols-2 gap-3.5">
+              <figure className="rounded-md overflow-hidden bg-white shadow-md flex flex-col">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src="/media/photos/udec-petri-granulos-secos.webp"
+                    alt="Gránulos secos de HydraTerra en placa Petri"
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption className="px-3 py-2 text-xs font-bold text-neutral-900 text-center">
+                  1. Gránulo seco (envase 250 g)
+                </figcaption>
+              </figure>
+              <figure className="rounded-md overflow-hidden bg-white shadow-md flex flex-col">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src="/media/photos/udec-petri-hidrogel-hidratado.webp"
+                    alt="Hidrogel vegetal HydraTerra hidratado hasta 300 veces su peso"
+                    width={800}
+                    height={500}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <figcaption className="px-3 py-2 text-xs font-bold text-[#2F6B18] bg-[#ECF5E8] text-center">
+                  2. Hidrogel activado (hasta 300×)
+                </figcaption>
+              </figure>
+            </div>
+
+            <div className="lg:col-span-6 flex flex-col justify-between gap-3">
+              {durationFacts.map((item) => (
+                <div
+                  key={item.id}
+                  className="flex-1 bg-[#191E1B]/80 border border-white/20 rounded-md px-5 py-3.5 text-xs sm:text-sm text-white/95 flex flex-col justify-center"
+                >
+                  <strong className="text-[#8CE563]">
+                    {item.product} ({item.value}):
+                  </strong>{" "}
+                  <span>
+                    {item.what}. {item.condition}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
       <OrganicWaveDivider
@@ -409,213 +509,30 @@ export default function CorporateHomeClient() {
         accentColor="#3FA9D6"
       />
 
-      {/* 4. DARK CHARCOAL QUOTE & 2 OFFICIAL PRODUCTS SHOWCASE (00:21–00:23) */}
-      <section
-        id="cotizar"
-        className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#191E1B] text-white overflow-hidden scroll-mt-18"
-      >
-        {/* Faint Giant Watering-Can / Sprout Line-Art Watermark (00:21) */}
-        <BotanicalWatermark className="absolute left-4 sm:left-12 top-6 w-72 h-72 sm:w-96 sm:h-96" />
+      {/* 4. HYDRATERRA VS. BIOSHIELD, COMPARADOS */}
+      <ProductComparison id="productos" quoteHref="#cotizar" />
 
-        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left: Dark Minimalist Quote Form */}
-          <ScrollReveal direction="left" className="lg:col-span-6 space-y-6">
-            <div className="space-y-2">
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-                Solicita una Cotización
-              </h2>
-            </div>
-
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                submitToWeb3Forms(
-                  {
-                    subject: `Cotización rápida (${quoteForm.interest}) — Inicio`,
-                    ...quoteForm,
-                  },
-                  setQuoteStatus,
-                  () =>
-                    setQuoteForm({
-                      name: "",
-                      email: "",
-                      interest: "HydraTerra® 250 g (Hogar / Viveros)",
-                      message: "",
-                      botcheck: "",
-                    })
-                );
-              }}
-              className="space-y-3.5"
-            >
-              <input
-                type="checkbox"
-                name="botcheck"
-                checked={Boolean(quoteForm.botcheck)}
-                onChange={(e) =>
-                  setQuoteForm({
-                    ...quoteForm,
-                    botcheck: e.target.checked ? "1" : "",
-                  })
-                }
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                className="hidden"
-              />
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <input
-                  type="text"
-                  required
-                  aria-label="Nombre completo"
-                  placeholder="Nombre completo"
-                  value={quoteForm.name}
-                  onChange={(e) =>
-                    setQuoteForm({ ...quoteForm, name: e.target.value })
-                  }
-                  className="w-full min-h-12 bg-[#232A26] border border-white/10 focus:border-[#5BAE38] text-white placeholder-white/45 text-sm px-4 py-3 rounded transition-colors"
-                />
-                <input
-                  type="email"
-                  required
-                  aria-label="Correo electrónico"
-                  placeholder="Correo electrónico"
-                  value={quoteForm.email}
-                  onChange={(e) =>
-                    setQuoteForm({ ...quoteForm, email: e.target.value })
-                  }
-                  className="w-full min-h-12 bg-[#232A26] border border-white/10 focus:border-[#5BAE38] text-white placeholder-white/45 text-sm px-4 py-3 rounded transition-colors"
-                />
-              </div>
-
-              <select
-                aria-label="Producto o servicio de interés"
-                value={quoteForm.interest}
-                onChange={(e) =>
-                  setQuoteForm({ ...quoteForm, interest: e.target.value })
-                }
-                className="w-full min-h-12 bg-[#232A26] border border-white/10 focus:border-[#5BAE38] text-white text-sm px-4 py-3 rounded transition-colors"
-              >
-                <option value="HydraTerra® 250 g (Hogar / Viveros)">
-                  HydraTerra® 250 g (Hogar, Jardín y Viveros)
-                </option>
-                <option value="HydraTerra® BioShield (Agrícola / Fertirriego)">
-                  HydraTerra® BioShield (Línea Profesional Agrícola)
-                </option>
-                <option value="Distribución Comercial">
-                  Distribución / Punto de Venta
-                </option>
-                <option value="Servicios B2B e I+D">
-                  Consultoría e I+D Industrial
-                </option>
-              </select>
-
-              <textarea
-                rows={3}
-                required
-                aria-label="Detalles de tu cultivo o consulta"
-                placeholder="Cuéntanos cultivo, volumen estimado o consulta técnica..."
-                value={quoteForm.message}
-                onChange={(e) =>
-                  setQuoteForm({ ...quoteForm, message: e.target.value })
-                }
-                className="w-full bg-[#232A26] border border-white/10 focus:border-[#5BAE38] text-white placeholder-white/45 text-sm px-4 py-3 rounded transition-colors resize-y"
-              />
-
-              <div className="pt-1 flex flex-wrap items-center gap-3">
-                <button
-                  type="submit"
-                  disabled={quoteStatus === "sending"}
-                  className="btn-brand-gradient text-white font-bold text-xs uppercase tracking-[0.1em] px-8 py-3.5 min-h-12 rounded cursor-pointer disabled:opacity-70 shadow-md"
-                >
-                  {quoteStatus === "sending"
-                    ? "Enviando..."
-                    : "Solicitar Cotización"}
-                </button>
-                <RequestCallbackButton
-                  source="Cotización Rápida (Inicio)"
-                  variant="dark"
-                  className="min-h-12"
-                />
-                {quoteStatus === "ok" && (
-                  <span className="text-xs font-semibold text-[#8CE563]">
-                    ¡Solicitud recibida! Te contactaremos en breve.
-                  </span>
-                )}
-                {quoteStatus === "error" && (
-                  <span className="text-xs font-semibold text-amber-300">
-                    No se pudo enviar; escríbenos al botón de WhatsApp.
-                  </span>
-                )}
-              </div>
-            </form>
-          </ScrollReveal>
-
-          {/* Right: 2 Official Products Cutout Composition + Direct PDF Downloads */}
-          <ScrollReveal
-            direction="right"
-            delay={0.1}
-            className="lg:col-span-6 space-y-5"
-          >
-            <div className="space-y-2">
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Cero Microplásticos
-              </h3>
-              <p className="text-sm text-white/75 leading-relaxed">
-                <strong>HydraTerra® (250 g - 300×)</strong> de ciclo corto y
-                efecto inmediato, junto a{" "}
-                <strong>HydraTerra® BioShield® (250 g - 200×)</strong> con
-                refuerzo polifenólico de mayor persistencia y soporte frente al
-                estrés hídrico y salino.
-              </p>
-            </div>
-
-            {/* Transparent Cutout of Both Real Pouches + Hydrated Gel Beaker on Grass */}
-            <div className="relative flex justify-center py-2">
-              <img
-                src="/media/cutouts/cutout-bioshield-kit.webp"
-                alt="Envases reales HydraTerra BioShield 4 kg e HydraTerra 250 g junto a gel hidratado"
-                width={680}
-                height={500}
-                loading="lazy"
-                decoding="async"
-                className="w-full max-w-[460px] h-auto object-contain drop-shadow-[0_22px_36px_rgba(0,0,0,0.45)]"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="pt-2">
-                <Link
-                  href="/hydraterra"
-                  className="inline-flex items-center gap-2 bg-[#5BAE38] hover:bg-[#4B972C] text-white font-bold text-sm px-6 py-3 rounded transition-colors shadow-sm"
-                >
-                  <span>Conocer HydraTerra®</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* 5. SERVICES / APPLICATIONS — 5 PHOTO TABS + OVERLAPPING DOYPACK CUTOUT (00:24–00:28) */}
+      {/* 5. SOLUCIONES POR TIPO DE CLIENTE */}
       <section
         id="aplicaciones"
-        className="relative pt-20 pb-24 sm:pt-24 sm:pb-28 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-18"
+        className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-18"
       >
         <div className="max-w-7xl mx-auto">
           <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="space-y-1.5">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3B7D20]">
+                Soluciones por tipo de cliente
+              </p>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
-                Soluciones para cada escala productiva
+                Del macetero a la plantación forestal
               </h2>
             </div>
             <p className="text-sm text-neutral-600 max-w-md">
-              Selecciona tu entorno para explorar dosis recomendadas, beneficios
-              radiculares y modo de incorporación.
+              Selecciona tu entorno para ver dosis de referencia, beneficios
+              principales y formulación recomendada.
             </p>
           </ScrollReveal>
 
-          {/* 5 Horizontal Rectangular Tab Cards (Active Tab Shows Photo Background like 00:25) */}
           <ScrollReveal delay={0.05}>
             <div
               role="tablist"
@@ -632,10 +549,11 @@ export default function CorporateHomeClient() {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setActiveAppId(app.id)}
-                    className={`group relative min-h-[118px] sm:min-h-[132px] rounded-md overflow-hidden p-4 text-left flex flex-col justify-between transition-all cursor-pointer border ${isActive
-                      ? "border-[#5BAE38] text-white shadow-lg"
-                      : "bg-[#F8FAF7] border-neutral-200/90 text-neutral-900 hover:border-[#5BAE38]"
-                      }`}
+                    className={`group relative min-h-[118px] sm:min-h-[132px] rounded-md overflow-hidden p-4 text-left flex flex-col justify-between transition-all cursor-pointer border ${
+                      isActive
+                        ? "border-[#5BAE38] text-white shadow-lg"
+                        : "bg-[#F8FAF7] border-neutral-200/90 text-neutral-900 hover:border-[#5BAE38]"
+                    }`}
                   >
                     {isActive && (
                       <>
@@ -656,10 +574,11 @@ export default function CorporateHomeClient() {
                     )}
 
                     <div
-                      className={`relative z-10 w-9 h-9 rounded flex items-center justify-center transition-colors ${isActive
-                        ? "bg-[#5BAE38] text-white"
-                        : "bg-[#ECF5E8] text-[#3B7D20] group-hover:bg-[#5BAE38] group-hover:text-white"
-                        }`}
+                      className={`relative z-10 w-9 h-9 rounded flex items-center justify-center transition-colors ${
+                        isActive
+                          ? "bg-[#5BAE38] text-white"
+                          : "bg-[#ECF5E8] text-[#3B7D20] group-hover:bg-[#5BAE38] group-hover:text-white"
+                      }`}
                     >
                       <Icon className="w-5 h-5" />
                     </div>
@@ -673,7 +592,6 @@ export default function CorporateHomeClient() {
             </div>
           </ScrollReveal>
 
-          {/* Active Tab 2-Column Detail View (00:26–00:27) */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeApp.id}
@@ -683,7 +601,6 @@ export default function CorporateHomeClient() {
               transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
               className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center"
             >
-              {/* Left Image with Overlapping Green Rectangular Label Box */}
               <div className="lg:col-span-5 relative sm:pr-6">
                 <div className="rounded-md overflow-hidden aspect-[4/3.4] bg-neutral-100 shadow-md">
                   <img
@@ -695,7 +612,7 @@ export default function CorporateHomeClient() {
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="mt-3 sm:mt-0 sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:right-0 bg-[#5BAE38] text-white px-5 py-3.5 rounded shadow-lg max-w-[210px]">
+                <div className="mt-3 sm:mt-0 sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:right-0 bg-[#5BAE38] text-white px-5 py-3.5 rounded shadow-lg max-w-[215px]">
                   <span className="block font-display text-sm sm:text-base font-bold leading-tight">
                     {activeApp.title}
                   </span>
@@ -705,7 +622,6 @@ export default function CorporateHomeClient() {
                 </div>
               </div>
 
-              {/* Right Text, 2-Column Bullets, Green Button & Big Green Phone Callout */}
               <div className="lg:col-span-7 space-y-5">
                 <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950 leading-tight">
                   {activeApp.headline}
@@ -754,123 +670,235 @@ export default function CorporateHomeClient() {
           </AnimatePresence>
         </div>
 
-        {/* Bottom-Left 3D Cutout Overlapping into Mint Gallery (Nature Vista 00:27–00:28) */}
+        {/* Recorte flotante Doypack */}
         <FloatingCutout
           src="/media/cutouts/cutout-doypack-kit.webp"
           parallax="up"
-          width={340}
-          height={280}
-          className="hidden xl:block absolute -bottom-16 left-6 w-64 z-20"
+          width={320}
+          height={260}
+          className="hidden xl:block absolute -bottom-16 left-6 w-60 z-20"
         />
       </section>
 
-      {/* 6. GALLERY SECTION ON BOTANICAL MINT (#ECF5E8) WITH PORTRAIT OVERLAY CARDS (00:28–00:35) */}
-      <SuperGallery variant="preview" />
-
-      {/* 6.5. OFFICIAL VIDEO SHOWCASE — PREMIO AVONNI (DR. BRUNO URBANO) & EtM */}
-      <section className="py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#191E1B] text-white">
-        <div className="max-w-6xl mx-auto space-y-6">
-          <ScrollReveal className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
-                {activeVideo.title}
-              </h2>
-              <p className="text-xs sm:text-sm text-white/75 max-w-2xl leading-relaxed">
-                {activeVideo.subtitle}
+      {/* 6. EVIDENCIA EN PORTADA: CMPC (7,80 ha, >98%) + ENSAYO DE ALBAHACA */}
+      <section
+        id="evidencia"
+        className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F9FBF8] border-t border-neutral-200/70 scroll-mt-18"
+      >
+        <div className="max-w-7xl mx-auto space-y-12">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#2F6B18]">
+                Evidencia en campo y ensayo controlado
               </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
+                Resultados medidos en CMPC y en ensayos agronómicos
+              </h2>
             </div>
-
-            {/* Video Switcher: Premio Avonni (Default) vs Cápsula EtM */}
-            <div
-              role="tablist"
-              aria-label="Seleccionar video oficial"
-              className="flex flex-wrap items-center gap-2 shrink-0"
+            <Link
+              href="/hydraterra#evidencia"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2F6B18] hover:underline shrink-0"
             >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeVideoKey === "avonni"}
-                onClick={() => setActiveVideoKey("avonni")}
-                className={`px-4 py-2 rounded text-xs font-bold transition-colors cursor-pointer border ${activeVideoKey === "avonni"
-                  ? "bg-[#5BAE38] border-[#5BAE38] text-white shadow-sm"
-                  : "bg-white/5 border-white/20 text-white/80 hover:bg-white/10"
-                  }`}
-              >
-                Premio Avonni · Dr. Bruno Urbano (2m 05s)
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeVideoKey === "etm"}
-                onClick={() => setActiveVideoKey("etm")}
-                className={`px-4 py-2 rounded text-xs font-bold transition-colors cursor-pointer border ${activeVideoKey === "etm"
-                  ? "bg-[#5BAE38] border-[#5BAE38] text-white shadow-sm"
-                  : "bg-white/5 border-white/20 text-white/80 hover:bg-white/10"
-                  }`}
-              >
-                Video Oficial EtM (3m 55s)
-              </button>
-            </div>
+              <span>Ver todos los ensayos</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
           </ScrollReveal>
 
-          <ScrollReveal delay={0.05}>
-            <div className="rounded-md overflow-hidden border border-white/15 bg-black shadow-2xl">
-              <video
-                key={activeVideo.id}
-                src={activeVideo.src}
-                poster={activeVideo.poster}
-                width={activeVideo.width}
-                height={activeVideo.height}
-                loading="lazy"
-                controls
-                playsInline
-                preload="none"
-                className="w-full max-h-[560px] object-contain bg-black block"
-                aria-label={activeVideo.title}
-              />
-            </div>
-          </ScrollReveal>
+          {/* Dos pruebas principales: CMPC (con clip real en terreno) + Ensayo de albahaca */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* Prueba 1: Caso CMPC */}
+            <ScrollReveal
+              direction="left"
+              className="lg:col-span-7 bg-[#191E1B] text-white rounded-md overflow-hidden shadow-lg flex flex-col justify-between"
+            >
+              <div className="aspect-[16/9] bg-black overflow-hidden">
+                <video
+                  src="/media/videos/clip-avonni-campo-cmpc.mp4"
+                  poster="/media/photos/campo-plantador-mecanizado-forestal.webp"
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                  className="w-full h-full object-cover block"
+                  aria-label="Video real en terreno de plantación forestal mecanizada CMPC con HydraTerra"
+                />
+              </div>
+              <div className="p-6 sm:p-8 space-y-4">
+                <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-[#8CE563]">
+                  Validación operacional · CMPC Forestal
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                  7,80 ha mecanizadas con más de 98% de sobrevivencia
+                </h3>
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  En suelo Trumao con <em>Pinus radiata</em>, HydraTerra® y
+                  BioShield fueron los únicos hidrogeles evaluados con flujo
+                  estable y sin obstrucción del cabezal plantador frente a dos
+                  polímeros sintéticos, recomendados por Gerencia I+D Forestal
+                  CMPC para la campaña 2026/2027.
+                </p>
+                <div className="grid grid-cols-3 gap-3 pt-1">
+                  <div className="bg-white/8 rounded p-3">
+                    <span className="block font-display text-xl sm:text-2xl font-extrabold text-[#8CE563]">
+                      7,80 ha
+                    </span>
+                    <span className="block text-[11px] text-white/75">
+                      Superficie evaluada
+                    </span>
+                  </div>
+                  <div className="bg-white/8 rounded p-3">
+                    <span className="block font-display text-xl sm:text-2xl font-extrabold text-[#8CE563]">
+                      &gt;98%
+                    </span>
+                    <span className="block text-[11px] text-white/75">
+                      Sobrevivencia
+                    </span>
+                  </div>
+                  <div className="bg-white/8 rounded p-3">
+                    <span className="block font-display text-xl sm:text-2xl font-extrabold text-[#8CE563]">
+                      0
+                    </span>
+                    <span className="block text-[11px] text-white/75">
+                      Obstrucciones
+                    </span>
+                  </div>
+                </div>
+                <div className="pt-2">
+                  <a
+                    href="/media/docs/informe-validacion-forestal-cmpc.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-[#5BAE38] hover:bg-[#4B972C] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded transition-colors"
+                  >
+                    <FileDown className="w-4 h-4" />
+                    <span>Descargar informe CMPC (PDF)</span>
+                  </a>
+                </div>
+              </div>
+            </ScrollReveal>
 
-          {/* Key Highlights from the Avonni Documentary */}
-          <ScrollReveal delay={0.08}>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-1">
-              {AVONNI_DOCUMENTARY_VIDEO.highlights.map((hl) => (
-                <div
-                  key={hl.label}
-                  className="bg-white/[0.05] border border-white/12 rounded-md p-4 space-y-1"
-                >
-                  <span className="block text-[11px] font-bold uppercase tracking-wider text-[#8CE563]">
-                    {hl.label}
+            {/* Prueba 2: Ensayo de albahaca */}
+            <ScrollReveal
+              direction="right"
+              delay={0.06}
+              className="lg:col-span-5 bg-white text-neutral-950 rounded-md border border-neutral-200 overflow-hidden shadow-md flex flex-col justify-between"
+            >
+              <div className="aspect-[16/10] bg-neutral-100 overflow-hidden">
+                <img
+                  src="/media/photos/ensayo-albahaca-con-vs-sin.webp"
+                  alt="Ensayo comparativo de albahaca sin HydraTerra versus con HydraTerra"
+                  width={1200}
+                  height={750}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-between">
+                <div className="space-y-3">
+                  <span className="inline-block text-xs font-bold uppercase tracking-[0.14em] text-[#2F6B18]">
+                    Ensayo controlado · Albahaca
                   </span>
-                  <p className="text-xs text-white/82 leading-relaxed">
-                    {hl.text}
+                  <h3 className="font-display text-xl sm:text-2xl font-extrabold text-neutral-950 leading-tight">
+                    50% menos riegos y +13 días antes de marchitez
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                    En ensayo comparativo de albahaca se mantuvo un desarrollo
+                    vegetativo equivalente pasando de 8 a 4 riegos, y bajo
+                    restricción hídrica el punto de marchitez permanente se
+                    retrasó 13 días frente al testigo sin producto.
                   </p>
                 </div>
-              ))}
-            </div>
-          </ScrollReveal>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-            <p className="text-xs text-white/65">
-              Presentado por{" "}
-              <strong className="text-white">
-                {AVONNI_DOCUMENTARY_VIDEO.speaker}
-              </strong>{" "}
-              · {AVONNI_DOCUMENTARY_VIDEO.speakerRole}
-            </p>
-            <Link
-              href="/hydraterra#resultados"
-              className="text-sm font-bold text-[#8CE563] hover:underline shrink-0"
-            >
-              Ver ensayos científicos →
-            </Link>
+                <div className="space-y-2.5 pt-2 border-t border-neutral-200 text-xs text-neutral-600">
+                  <p>
+                    <strong className="text-neutral-900">
+                      Ensayos ambientales (UDT–UdeC):
+                    </strong>{" "}
+                    {claimsCopy.standards}.
+                  </p>
+                  <p className="text-[11px] text-neutral-500">
+                    {claimsCopy.iso20200Scope}
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+          </div>
+
+          {/* 3 piezas visuales clave en vez de la galería completa de 90 piezas */}
+          <div className="space-y-5 pt-2">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+              <h3 className="font-display text-xl sm:text-2xl font-extrabold text-neutral-950">
+                Tres vistas rápidas: ensayo, campo y laboratorio
+              </h3>
+              <Link
+                href="/galeria"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2F6B18] hover:underline"
+              >
+                <span>Ver galería completa</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+
+            <ScrollStaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {CURATED_TRIO.map((item) => (
+                <ScrollStaggerItem key={item.title}>
+                  <figure className="h-full bg-white rounded-md border border-neutral-200 overflow-hidden shadow-2xs flex flex-col">
+                    <div className="aspect-[16/10] bg-neutral-100 overflow-hidden">
+                      <img
+                        src={item.src}
+                        alt={item.alt}
+                        width={800}
+                        height={500}
+                        loading="lazy"
+                        decoding="async"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="p-5 space-y-1.5 flex-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
+                        {item.tag}
+                      </span>
+                      <h4 className="font-display text-base font-bold text-neutral-950">
+                        {item.title}
+                      </h4>
+                      <p className="text-xs text-neutral-600 leading-relaxed">
+                        {item.caption}
+                      </p>
+                    </figcaption>
+                  </figure>
+                </ScrollStaggerItem>
+              ))}
+            </ScrollStaggerGrid>
           </div>
         </div>
       </section>
 
-      {/* 7. PRESS, MILESTONES & VALIDATION WITH GREEN SQUARE DATE BADGES (00:43) */}
-      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
-        {/* Top-Right Overlapping Trowel + Soil + Strawberry Sprout Cutout (00:37) */}
+      {/* 6.5. GALERÍA VISUAL INTERACTIVA (con filtros, preview de video y zoom) */}
+      <SuperGallery variant="preview" />
+
+      {/* 6.8. VIDEOS OFICIALES Y REELS PROMOCIONALES EN ACCIÓN */}
+      <OrganicWaveDivider
+        topColor="#ECF5E8"
+        bottomColor="#5BAE38"
+        accentColor="#DDA83F"
+      />
+      <PromoVideoSection />
+      <OrganicWaveDivider
+        topColor="#5BAE38"
+        bottomColor="#FFFFFF"
+        accentColor="#47A7D3"
+        flip
+      />
+
+      {/* 7. PREMIO Y PRENSA */}
+      <section
+        id="prensa"
+        className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden scroll-mt-18"
+      >
         <FloatingCutout
           src="/media/cutouts/cutout-pala-sustrato-brote.webp"
           parallax="subtle"
@@ -878,12 +906,24 @@ export default function CorporateHomeClient() {
           height={230}
           className="hidden lg:block absolute -top-10 right-6 w-56 xl:w-64 z-20"
         />
-
-        <div className="relative z-10 max-w-7xl mx-auto">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-12 space-y-2">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
-              Respaldo científico e institucional
-            </h2>
+        <div className="relative z-10 max-w-7xl mx-auto space-y-10">
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <p className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#3B7D20]">
+                <Award className="w-4 h-4" aria-hidden="true" />
+                <span>Premio y prensa</span>
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
+                Premio Nacional Avonni 2026 y cobertura en medios
+              </h2>
+            </div>
+            <Link
+              href="/nosotros#video-avonni"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#2F6B18] hover:underline shrink-0"
+            >
+              <Play className="w-4 h-4" aria-hidden="true" />
+              <span>Ver documental Avonni en Nosotros</span>
+            </Link>
           </ScrollReveal>
 
           <ScrollStaggerGrid className="grid grid-cols-1 md:grid-cols-3 gap-7">
@@ -897,13 +937,12 @@ export default function CorporateHomeClient() {
                       <img
                         src={photo}
                         width={600}
-                        height={800}
+                        height={375}
                         decoding="async"
                         alt={item.title}
                         loading="lazy"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      {/* Nature Vista Signature Green Square Date Badge (00:43) */}
                       <div className="absolute bottom-3 left-3 bg-[#5BAE38] text-white px-3 py-2 rounded text-center leading-tight shadow-md">
                         <span className="block font-display text-sm font-extrabold">
                           {badge.top}
@@ -917,7 +956,7 @@ export default function CorporateHomeClient() {
                     <div className="p-6 flex-1 flex flex-col justify-between gap-4">
                       <div className="space-y-2">
                         <span className="text-xs font-semibold text-[#3B7D20]">
-                          {item.source} · {item.dateLabel}
+                          {item.source} · {item.date}
                         </span>
                         <h3 className="font-display text-lg font-bold text-neutral-950 leading-snug">
                           {item.title}
@@ -935,15 +974,15 @@ export default function CorporateHomeClient() {
                             rel="noopener noreferrer"
                             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3B7D20] hover:text-[#5BAE38]"
                           >
-                            <span>Leer publicación oficial</span>
+                            <span>Leer publicación</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </a>
                         ) : (
                           <Link
-                            href="/nosotros#prensa"
+                            href="/nosotros"
                             className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3B7D20] hover:text-[#5BAE38]"
                           >
-                            <span>Ver trayectoria completa</span>
+                            <span>Ver trayectoria</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
                         )}
@@ -957,77 +996,153 @@ export default function CorporateHomeClient() {
         </div>
       </section>
 
-      {/* 8. GET IN TOUCH SECTION WITH POTTED PLANT & SPOON/GRANULES CUTOUTS (00:44–00:46) */}
-      <section className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#F9FBF8] border-t border-neutral-200/70 overflow-hidden">
-        {/* Top-Right Hand Tools & Plant Granules Cutout (00:44) */}
-        <FloatingCutout
-          src="/media/cutouts/cutout-cuchara-granulos.webp"
-          parallax="down"
-          width={270}
-          height={220}
-          className="hidden md:block absolute top-4 right-4 lg:right-10 w-48 lg:w-60 z-10"
-        />
-
-        <div className="relative z-10 max-w-6xl mx-auto">
-          <ScrollReveal className="text-center max-w-xl mx-auto mb-12 space-y-2">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950 leading-tight">
-              Llámanos o escríbenos en el formulario
-            </h2>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            {/* Left Column: Smiling Woman Holding Real HydraTerra 250g Cutout Over Grass Strip */}
-            <ScrollReveal
-              direction="left"
-              className="lg:col-span-5 flex flex-col items-center justify-end"
-            >
+      {/* 8. QUIÉNES SOMOS (VERSIÓN CORTA, CON EL DR. URBANO) */}
+      <section
+        id="quienes-somos"
+        className="relative pt-16 sm:pt-20 pb-0 px-4 sm:px-6 lg:px-8 bg-[#F9FBF8] border-t border-neutral-200/70 overflow-hidden scroll-mt-18"
+      >
+        <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-end">
+          <ScrollReveal
+            direction="left"
+            className="lg:col-span-5 relative flex flex-col items-center justify-end pt-4 order-2 lg:order-1"
+          >
+            <div className="relative w-full max-w-[360px] mx-auto flex justify-center">
               <img
-                src="/media/cutouts/cutout-mujer-doypack.webp"
-                alt="Especialista sonriendo con el envase real Doypack de HydraTerra 250 g"
-                width={460}
-                height={500}
+                src="/media/cutouts/cutout-cientifico.webp"
+                alt="Dr. Bruno Urbano Cantillana — Fundador y Director Científico de Andes GreenTech"
+                width={520}
+                height={700}
                 loading="lazy"
                 decoding="async"
-                className="relative z-10 w-[85%] max-w-[360px] h-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.14)]"
+                className="relative z-10 w-[76%] sm:w-[80%] h-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.14)]"
               />
+              <div className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 w-max max-w-[92%]">
+                <ScientistBadge role="Fundador & Director Científico · UdeC" />
+              </div>
+            </div>
+            <div className="relative z-20 w-[112%] -mx-[6%] -mt-10 sm:-mt-12 pointer-events-none select-none">
               <img
                 src="/media/cutouts/grass-strip.webp"
                 alt=""
                 aria-hidden="true"
-                width={540}
-                height={110}
+                width={900}
+                height={220}
                 loading="lazy"
-                className="relative z-20 w-full max-w-[400px] h-12 sm:h-14 object-cover object-top -mt-6 pointer-events-none select-none"
+                className="w-full h-14 sm:h-18 object-cover object-top"
               />
+            </div>
+          </ScrollReveal>
+
+          <ScrollReveal
+            direction="right"
+            delay={0.08}
+            className="lg:col-span-7 pb-14 lg:pb-18 space-y-5 order-1 lg:order-2"
+          >
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3B7D20]">
+              Quiénes somos
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950 leading-tight">
+              Nacimos en Concepción para llevar la química de biopolímeros al suelo real
+            </h2>
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+              <strong>Andes GreenTech</strong> es una empresa de base
+              científico-tecnológica fundada por el{" "}
+              <strong>Dr. Bruno Urbano Cantillana</strong> a partir de
+              investigación iniciada en 2021 en la Universidad de Concepción
+              (Fondef IDeA), con respaldo de CORFO y Start-Up Chile.
+            </p>
+            <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+              Nuestra tecnología cuenta con{" "}
+              <strong>{claimsCopy.patent}</strong> y ha sido{" "}
+              {claimsCopy.standards.toLowerCase()}.
+            </p>
+            <div className="pt-1 flex flex-wrap gap-3">
+              <Link
+                href="/nosotros"
+                className="inline-flex items-center gap-2 btn-brand-gradient text-white font-bold text-sm px-6 py-3 rounded shadow-sm"
+              >
+                <span>Conocer nuestra historia y video Avonni</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/servicios"
+                className="inline-flex items-center justify-center border border-neutral-300 hover:border-[#5BAE38] text-neutral-800 hover:text-[#2F6B18] font-bold text-sm px-6 py-3 rounded transition-colors"
+              >
+                Servicios I+D B2B
+              </Link>
+            </div>
+          </ScrollReveal>
+        </div>
+      </section>
+
+      {/* 9. COTIZACIÓN Y CONTACTO (UNIFICADO AL FINAL) */}
+      <section
+        id="cotizar"
+        className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#191E1B] text-white overflow-hidden scroll-mt-18"
+      >
+        <FloatingCutout
+          src="/media/cutouts/cutout-cuchara-granulos.webp"
+          parallax="down"
+          width={250}
+          height={200}
+          className="hidden lg:block absolute top-6 right-8 w-44 xl:w-52 opacity-90 z-10"
+        />
+
+        <div className="relative z-10 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <ScrollReveal direction="left" className="lg:col-span-5 space-y-5">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#8CE563]">
+                Cotización y contacto
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">
+                Te ayudamos a elegir producto y dosis
+              </h2>
+              <p className="text-sm text-white/80 leading-relaxed">
+                Cuéntanos si buscas <strong>HydraTerra® 250 g</strong> (jardín,
+                vivero, forestal) o <strong>BioShield</strong> (agricultura y
+                fertirriego), tu cultivo y volumen aproximado.
+              </p>
+
+              <div className="flex flex-col items-center lg:items-start pt-2">
+                <img
+                  src="/media/cutouts/cutout-mujer-doypack.webp"
+                  alt="Especialista con envase Doypack HydraTerra 250 g"
+                  width={360}
+                  height={400}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-56 sm:w-64 h-auto object-contain drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+                />
+              </div>
+
+              <div className="text-xs text-white/70 space-y-1">
+                <p>
+                  Teléfono y WhatsApp:{" "}
+                  <a
+                    href={companyInfo.phoneHref}
+                    className="text-[#8CE563] font-bold hover:underline"
+                  >
+                    {companyInfo.phoneDisplay}
+                  </a>
+                </p>
+                <p>
+                  Correo:{" "}
+                  <a
+                    href={`mailto:${companyInfo.email}`}
+                    className="text-white hover:text-[#8CE563]"
+                  >
+                    {companyInfo.email}
+                  </a>
+                </p>
+              </div>
             </ScrollReveal>
 
-            {/* Right Column: Clean Minimalist Contact Form (00:45–00:46) */}
             <ScrollReveal
               direction="right"
               delay={0.08}
-              className="lg:col-span-7 bg-white p-6 sm:p-9 rounded-md shadow-sm border border-neutral-200/80"
+              className="lg:col-span-7 bg-white text-neutral-950 p-6 sm:p-9 rounded-md shadow-xl"
             >
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  submitToWeb3Forms(
-                    {
-                      subject: "Nuevo mensaje desde Inicio - Andes GreenTech",
-                      ...contactForm,
-                    },
-                    setContactStatus,
-                    () =>
-                      setContactForm({
-                        name: "",
-                        email: "",
-                        phone: "",
-                        message: "",
-                        botcheck: "",
-                      })
-                  );
-                }}
-                className="space-y-4"
-              >
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <input
                   type="checkbox"
                   name="botcheck"
@@ -1043,43 +1158,73 @@ export default function CorporateHomeClient() {
                   aria-hidden="true"
                   className="hidden"
                 />
-                <input
-                  type="text"
-                  required
-                  aria-label="Nombre completo"
-                  placeholder="Nombre completo"
-                  value={contactForm.name}
-                  onChange={(e) =>
-                    setContactForm({ ...contactForm, name: e.target.value })
-                  }
-                  className="w-full min-h-12 bg-[#F2F4F2] border border-transparent focus:border-[#5BAE38] focus:bg-white text-neutral-950 placeholder-neutral-500 text-sm px-4 py-3 rounded transition-colors"
-                />
-                <input
-                  type="email"
-                  required
-                  aria-label="Correo electrónico"
-                  placeholder="Correo electrónico"
-                  value={contactForm.email}
-                  onChange={(e) =>
-                    setContactForm({ ...contactForm, email: e.target.value })
-                  }
-                  className="w-full min-h-12 bg-[#F2F4F2] border border-transparent focus:border-[#5BAE38] focus:bg-white text-neutral-950 placeholder-neutral-500 text-sm px-4 py-3 rounded transition-colors"
-                />
-                <input
-                  type="tel"
-                  aria-label="Teléfono o WhatsApp"
-                  placeholder="Teléfono / WhatsApp"
-                  value={contactForm.phone}
-                  onChange={(e) =>
-                    setContactForm({ ...contactForm, phone: e.target.value })
-                  }
-                  className="w-full min-h-12 bg-[#F2F4F2] border border-transparent focus:border-[#5BAE38] focus:bg-white text-neutral-950 placeholder-neutral-500 text-sm px-4 py-3 rounded transition-colors"
-                />
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="text"
+                    required
+                    aria-label="Nombre completo"
+                    placeholder="Nombre completo"
+                    value={contactForm.name}
+                    onChange={(e) =>
+                      setContactForm({ ...contactForm, name: e.target.value })
+                    }
+                    className="w-full min-h-12 bg-[#F2F4F2] border border-transparent focus:border-[#5BAE38] focus:bg-white text-neutral-950 placeholder-neutral-500 text-sm px-4 py-3 rounded transition-colors"
+                  />
+                  <input
+                    type="email"
+                    required
+                    aria-label="Correo electrónico"
+                    placeholder="Correo electrónico"
+                    value={contactForm.email}
+                    onChange={(e) =>
+                      setContactForm({ ...contactForm, email: e.target.value })
+                    }
+                    className="w-full min-h-12 bg-[#F2F4F2] border border-transparent focus:border-[#5BAE38] focus:bg-white text-neutral-950 placeholder-neutral-500 text-sm px-4 py-3 rounded transition-colors"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <input
+                    type="tel"
+                    aria-label="Teléfono o WhatsApp"
+                    placeholder="Teléfono / WhatsApp (opcional)"
+                    value={contactForm.phone}
+                    onChange={(e) =>
+                      setContactForm({ ...contactForm, phone: e.target.value })
+                    }
+                    className="w-full min-h-12 bg-[#F2F4F2] border border-transparent focus:border-[#5BAE38] focus:bg-white text-neutral-950 placeholder-neutral-500 text-sm px-4 py-3 rounded transition-colors"
+                  />
+                  <select
+                    aria-label="Producto o servicio de interés"
+                    value={contactForm.interest}
+                    onChange={(e) =>
+                      setContactForm({
+                        ...contactForm,
+                        interest: e.target.value,
+                      })
+                    }
+                    className="w-full min-h-12 bg-[#F2F4F2] border border-transparent focus:border-[#5BAE38] focus:bg-white text-neutral-950 text-sm px-4 py-3 rounded transition-colors"
+                  >
+                    <option value="HydraTerra® 250 g (Hogar / Viveros)">
+                      HydraTerra® 250 g (Hogar, Jardín y Viveros)
+                    </option>
+                    <option value="HydraTerra® BioShield (Agrícola / Fertirriego)">
+                      HydraTerra® BioShield (Agrícola / Fertirriego)
+                    </option>
+                    <option value="Distribución / Punto de Venta">
+                      Distribución / Punto de Venta
+                    </option>
+                    <option value="Servicios B2B e I+D">
+                      Servicios B2B e I+D Industrial
+                    </option>
+                  </select>
+                </div>
+
                 <textarea
                   rows={4}
                   required
-                  aria-label="Escribe tu mensaje"
-                  placeholder="Escribe tu consulta técnica o comercial..."
+                  aria-label="Detalles de tu cultivo o consulta"
+                  placeholder="Cuéntanos cultivo, superficie o número de plantas, y tu consulta..."
                   value={contactForm.message}
                   onChange={(e) =>
                     setContactForm({ ...contactForm, message: e.target.value })
@@ -1095,25 +1240,29 @@ export default function CorporateHomeClient() {
                   >
                     {contactStatus === "sending"
                       ? "Enviando..."
-                      : "Enviar mensaje"}
+                      : "Solicitar cotización"}
                   </button>
                   <RequestCallbackButton
-                    source="Contacto (Inicio)"
+                    source="Cotización y Contacto (Inicio)"
                     variant="light"
                     className="min-h-12"
                   />
 
                   {contactStatus === "ok" && (
                     <span className="text-xs sm:text-sm font-bold text-[#3B7D20]">
-                      ¡Mensaje enviado! Te responderemos en menos de 24 h.
+                      ¡Solicitud recibida! Te responderemos en menos de 24 h.
                     </span>
                   )}
                   {contactStatus === "error" && (
                     <span className="text-xs sm:text-sm font-bold text-[#b3261e]">
-                      Error al enviar. Usa el botón de WhatsApp abajo a la derecha.
+                      No se pudo enviar. Escríbenos por WhatsApp abajo a la
+                      derecha.
                     </span>
                   )}
                 </div>
+                <p className="text-[11px] text-neutral-500">
+                  {durationDisclaimer}
+                </p>
               </form>
             </ScrollReveal>
           </div>

@@ -32,7 +32,7 @@ const EDITORIAL_METADATA = {
   "video-avonni-bruno-urbano": {
     title: "Premio Avonni · Dr. Bruno Urbano Cantillana: De la Ciencia al Mercado",
     caption:
-      "El Dr. Bruno Urbano Cantillana (Fundador de la spin-off UdeC Andes GreenTech) explica el origen de HydraTerra® desde Fondef IDeA 2021, la regulación europea 2028 contra superabsorbentes sintéticos y su llegada a CMPC, viveros y casa y jardín.",
+      "El Dr. Bruno Urbano Cantillana (Fundador de la spin-off UdeC Andes GreenTech) explica el origen de HydraTerra® desde Fondef IDeA 2021, el contexto de la restricción UE de microplásticos (plazos agrícolas desde 2028) y su llegada a CMPC, viveros y casa y jardín.",
     badge: "Premio Avonni · 2m 05s",
     category: "videos",
     featured: true,
@@ -93,7 +93,7 @@ const EDITORIAL_METADATA = {
   "avonni-gel-hidratado-macro": {
     title: "Reserva Hídrica Activa en Placa Petri (Macro Avonni)",
     caption:
-      "Cristales de hidrogel vegetal reteniendo agua disponible para entregarla gradualmente a la planta antes de biodegradarse en ~20 días.",
+      "Cristales de hidrogel vegetal reteniendo agua disponible para entregarla gradualmente a la planta (en ensayo de laboratorio/documental ~20 días; HydraTerra® referencia hasta ~30 días entre riegos y BioShield hasta ~70 días de persistencia).",
     badge: "Hidrogel Activo",
     category: "laboratorio",
     order: 16,
@@ -276,7 +276,7 @@ const EDITORIAL_METADATA = {
   "ensayo-germinacion-fitotoxicidad": {
     title: "Ensayo de Germinación y No Fitotoxicidad (OECD 208)",
     caption:
-      "Evaluación sobre rabanito con compost residual: 97–98% germinación y ausencia total de fitotoxicidad certificada por UDT-UdeC.",
+      "Evaluación sobre rabanito con compost residual: 97–98% germinación y ausencia de fitotoxicidad en plantas (ensayado según OECD 208 por UDT–UdeC).",
     badge: "OECD 208",
     category: "ensayos",
     order: 33,
@@ -460,7 +460,7 @@ const EDITORIAL_METADATA = {
   "lab-cientifico-perfil": {
     title: "Dr. Bruno Urbano Cantillana — I+D en Concepción",
     caption:
-      "Dr. Bruno Urbano Cantillana, Fundador y Director Científico de Andes GreenTech, en laboratorio de química de biopolímeros (Patente PCT/CL2023/050098).",
+      "Dr. Bruno Urbano Cantillana, Fundador y Director Científico de Andes GreenTech, en laboratorio de química de biopolímeros (Solicitud PCT/CL2023/050098).",
     badge: "Dr. Bruno Urbano",
     category: "laboratorio",
     featured: true,
@@ -489,7 +489,7 @@ const EDITORIAL_METADATA = {
   "lab-investigacion-meson": {
     title: "Dr. Bruno Urbano Cantillana — Caracterización Fisicoquímica",
     caption:
-      "Evaluación continua de pH, conductividad eléctrica, biodegradación ISO 20200 e inocuidad OECD 208 liderada por el Dr. Bruno Urbano Cantillana.",
+      "Evaluación continua de pH (5,79, ligeramente ácido), conductividad eléctrica, desintegración en compostaje (ISO 20200) y fitotoxicidad en plantas (OECD 208) liderada por el Dr. Bruno Urbano Cantillana.",
     badge: "Dr. Bruno Urbano · I+D",
     category: "laboratorio",
     order: 11,
@@ -830,7 +830,7 @@ export const HOME_HERO_SLIDES = [
     headline: "Soluciones biodegradables de alto desempeño",
     highlight: "para múltiples industrias.",
     description:
-      "Biopolímeros 100% vegetales patentados que capturan, retienen y gestionan agua en entornos agrícolas, forestales e industriales.",
+      "Biopolímeros 100% vegetales con solicitud PCT que capturan, retienen y gestionan agua en entornos agrícolas, forestales e industriales.",
     primaryCta: { label: "Conoce HydraTerra®", href: "/hydraterra" },
     secondaryCta: {
       label: "Solicitar consultoría",
@@ -859,8 +859,8 @@ export const HOME_HERO_SLIDES = [
     headline: "Tus plantas protegidas frente",
     highlight: "al calor y estrés hídrico.",
     description:
-      "Fácil de aplicar en macetas, jardineras y almácigos. 100% libre de acrilatos y microplásticos, seguro para tu hogar y mascotas.",
-    primaryCta: { label: "Ver cómo se aplica", href: "/hydraterra#como-se-usa" },
+      "Fácil de aplicar en macetas, jardineras y almácigos. Libre de acrilatos y microplásticos, clasificado como no peligroso (DS 57/2019).",
+    primaryCta: { label: "Ver cómo se aplica", href: "/hydraterra#usos-y-dosis" },
     secondaryCta: { label: "Ver fotos y videos", href: "/galeria" },
   },
   {
@@ -868,7 +868,7 @@ export const HOME_HERO_SLIDES = [
     type: "image",
     src: "/media/photos/lab-comparativa-seco-vs-gel.webp",
     alt: "Comparativa real en laboratorio entre gránulos secos de HydraTerra y gel hidratado 300x",
-    eyebrow: "Patente Internacional PCT/CL2023/050098",
+    eyebrow: "Solicitud PCT/CL2023/050098",
     headline: "Ciencia verificada en laboratorio",
     highlight: "y escalada al campo.",
     description:
@@ -900,16 +900,16 @@ export const AVONNI_DOCUMENTARY_VIDEO = {
       text: "Proyecto Fondef IDeA en la UdeC para formular un superabsorbente 100% natural y biodegradable.",
     },
     {
-      label: "Regulación UE 2028",
-      text: "Europa prohibirá superabsorbentes petroquímicos en agricultura desde 2028, acelerando la transición vegetal.",
+      label: "Regulación UE (desde 2028)",
+      text: "El Reglamento UE 2023/2055 sobre microplásticos fija plazos de transición agrícolas desde 2028 que alcanzan a muchos retenedores sintéticos no biodegradables.",
     },
     {
       label: "3 Canales Activos",
       text: "Primeras ventas activas en Forestal (CMPC), Viveros comerciales (incl. Talca) y Casa & Jardín.",
     },
     {
-      label: "Entrega Total ~20 días",
-      text: "Se biodegrada integrando materia orgánica mientras entrega a la planta toda el agua almacenada.",
+      label: "Duración por formulación",
+      text: "En el documental se cita una liberación de ~20 días en ensayo; en Ficha Técnica v2.0, HydraTerra® rinde hasta ~30 días entre riegos y BioShield hasta ~70 días en sustrato.",
     },
   ],
 };

@@ -23,7 +23,7 @@ const DOCS = [
     title: "Informe Técnico Científico",
     pdfUrl: "/media/docs/informe-tecnico-hydraterra-udec.pdf",
     cover: "/media/thumbs/informe-tecnico-hydraterra-udec-p1.webp",
-    desc: "Fundamento molecular, ensayos en tomate/lechuga y certificación ISO 20200 / OECD 208.",
+    desc: "Fundamento molecular, ensayos en tomate/lechuga y ensayos según ISO 20200 / OECD 208.",
   },
   {
     id: "informe-validacion-forestal-cmpc",

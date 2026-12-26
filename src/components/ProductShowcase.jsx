@@ -56,8 +56,8 @@ export default function ProductShowcase() {
             </h2>
           </div>
           <p className="text-sm text-white/75 max-w-md">
-            Ambas formulaciones son 100% de origen vegetal, certificadas
-            biodegradables (ISO 20200) y disponibles en formato de{" "}
+            Ambas formulaciones son 100% de origen vegetal, ensayadas según
+            ISO 20200 (desintegración en compostaje) y disponibles en formato de{" "}
             <strong className="text-white">250 g</strong>.
           </p>
         </ScrollReveal>

@@ -4,16 +4,15 @@ import { useState } from "react";
 import { OrganicWaveDivider } from "@/components/OrganicWaves";
 import Hero from "@/components/Hero";
 import WhatIsIt from "@/components/WhatIsIt";
+import ProductComparison from "@/components/ProductComparison";
 import HowItWorks from "@/components/HowItWorks";
-import CropBenefitsSection from "@/components/CropBenefitsSection";
-import UsesSection from "@/components/UsesSection";
-import ProductShowcase from "@/components/ProductShowcase";
-import HowToUseInteractive from "@/components/HowToUseInteractive";
 import AgronomicTrialsExplorer from "@/components/AgronomicTrialsExplorer";
+import UsesAndDosage from "@/components/UsesAndDosage";
 import PromoVideoSection from "@/components/PromoVideoSection";
-import TechDocs from "@/components/TechDocs";
 import SuperGallery from "@/components/SuperGallery";
+import TechDocs from "@/components/TechDocs";
 import FaqAccordion from "@/components/FaqAccordion";
+import StoresLocations from "@/components/StoresLocations";
 import Contact from "@/components/Contact";
 import Modal from "@/components/Modal";
 import { docContent, videoContent } from "@/data/landingData";
@@ -56,16 +55,14 @@ export default function HydraTerraClient() {
   return (
     <>
       <main className="bg-white text-[#141815]">
-        {/* 1. Hero de Producto: Envases reales HydraTerra® + BioShield® en primer plano */}
+        {/* Hero de producto */}
         <Hero />
 
-        {/* 2. Primera Sección (Blanco): El producto por dentro (Doypack 250 g + Gránulo seco -> Hidrogel) */}
+        {/* 1. Qué es + comparativa HydraTerra vs. BioShield */}
         <WhatIsIt />
+        <ProductComparison id="productos" quoteHref="#contacto" />
 
-        {/* 3. Segunda Sección (Banda Carbón #191E1B): Dos Formulaciones, Una Plataforma (HydraTerra® 300× vs BioShield® 200×) */}
-        <ProductShowcase />
-
-        {/* 4. Banda Verde #5BAE38 con Olas: ¿Qué hace HydraTerra®? + Mecanismo + 3 Resultados Clave */}
+        {/* 2. Cómo funciona */}
         <OrganicWaveDivider
           topColor="#191E1B"
           bottomColor="#5BAE38"
@@ -79,19 +76,33 @@ export default function HydraTerraClient() {
           flip
         />
 
-        {/* 5. Beneficios para el Cultivo + Diagrama de Rizosfera */}
-        <CropBenefitsSection />
+        {/* 3. Evidencia */}
+        <AgronomicTrialsExplorer />
 
-        {/* 6. Más Valor para cada Cultivo (Superficie Suave #F9FBF8) */}
-        <UsesSection />
-
-        {/* 7. Banda Verde #5BAE38 con Olas: Dosis y Aplicación + Recorte Cepellón */}
+        {/* 4. Usos y dosis (una sola sección) */}
         <OrganicWaveDivider
-          topColor="#F9FBF8"
+          topColor="#FFFFFF"
           bottomColor="#5BAE38"
           accentColor="#DDA83F"
         />
-        <HowToUseInteractive />
+        <UsesAndDosage />
+        <OrganicWaveDivider
+          topColor="#5BAE38"
+          bottomColor="#ECF5E8"
+          accentColor="#47A7D3"
+          flip
+        />
+
+        {/* 4.5. Galería visual interactiva con zoom y filtros */}
+        <SuperGallery variant="section" />
+
+        {/* 4.8. Video oficial EtM, clips macro/campo y reels promocionales */}
+        <OrganicWaveDivider
+          topColor="#ECF5E8"
+          bottomColor="#5BAE38"
+          accentColor="#DDA83F"
+        />
+        <PromoVideoSection />
         <OrganicWaveDivider
           topColor="#5BAE38"
           bottomColor="#FFFFFF"
@@ -99,16 +110,15 @@ export default function HydraTerraClient() {
           flip
         />
 
-        {/* 8. Slides 8 y 10–21 (Blanco): La Diferencia se Ve en la Planta + 5 Ensayos Interactivos */}
-        <AgronomicTrialsExplorer />
+        {/* 5. Fichas técnicas PDF */}
+        <TechDocs onOpenModal={handleOpenModal} />
 
-        {/* 9. Banda Verde #5BAE38 con Olas: Video Oficial EtM + Reels Reales + Preguntas Frecuentes */}
+        {/* 6. Preguntas frecuentes */}
         <OrganicWaveDivider
           topColor="#FFFFFF"
           bottomColor="#5BAE38"
           accentColor="#DDA83F"
         />
-        <PromoVideoSection />
         <FaqAccordion />
         <OrganicWaveDivider
           topColor="#5BAE38"
@@ -117,13 +127,10 @@ export default function HydraTerraClient() {
           flip
         />
 
-        {/* 10. Verde Menta (#ECF5E8): Galería Visual con Zoom */}
-        <SuperGallery variant="section" />
+        {/* 7. Distribuidores */}
+        <StoresLocations />
 
-        {/* 11. Blanco: Biblioteca Técnica Descargable (PPT, Informes UdeC/CMPC, Fichas v2.0) */}
-        <TechDocs onOpenModal={handleOpenModal} />
-
-        {/* 12. Contacto Directo con Recorte Real de Mujer con Doypack */}
+        {/* 8. Contacto */}
         <Contact />
       </main>
 

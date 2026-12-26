@@ -23,7 +23,7 @@ const HERO_STATS = [
     desc: "Su peso en agua (p/p) en la zona radicular.",
   },
   {
-    label: "Biodegradación ISO 20200",
+    label: "Desintegración ISO 20200",
     prefix: "",
     value: 100,
     suffix: "%",
@@ -37,7 +37,7 @@ const HERO_STATS = [
   {
     label: "Perfil físico-químico",
     staticValue: "pH 5,79",
-    desc: "CE 3,52 mS/cm · No tóxico (OECD 208).",
+    desc: "Ligeramente ácido · CE 3,52 mS/cm · Sin fitotoxicidad (OECD 208).",
   },
 ];
 
@@ -82,7 +82,7 @@ export default function ScienceBehind() {
             </h2>
           </div>
           <p className="text-xs sm:text-sm text-white/75 max-w-sm">
-            Patente Internacional PCT/CL2023/050098 · Clasificación No Peligroso
+            Solicitud PCT/CL2023/050098 · Clasificación No Peligroso
             (DS 57/2019).
           </p>
         </ScrollReveal>

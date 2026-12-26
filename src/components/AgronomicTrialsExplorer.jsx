@@ -86,9 +86,10 @@ export default function AgronomicTrialsExplorer() {
 
   return (
     <section
-      id="resultados"
+      id="evidencia"
       className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-18"
     >
+      <span id="resultados" className="sr-only" aria-hidden="true" />
       <div className="max-w-7xl mx-auto space-y-14">
         {/* PART 1: PPT SLIDE 8 — "La diferencia se ve en la planta" */}
         <div className="space-y-6">
@@ -617,33 +618,43 @@ export default function AgronomicTrialsExplorer() {
               {/* TAB 5: ISO 20200, OECD 208 & CALIDAD DE AGUA (Slides 18 & 21) */}
               {activeTab === "ambiental" && (
                 <div className="space-y-6">
-                  <div className="bg-[#ECF5E8] border-l-4 border-[#5BAE38] rounded px-4 py-3 text-xs sm:text-sm text-neutral-800">
-                    <strong className="text-[#3B7D20]">
-                      CERTIFICACIÓN UDT – UNIVERSIDAD DE CONCEPCIÓN:
-                    </strong>{" "}
-                    Desintegración en compostaje aeróbico intensivo (ISO 20200;
-                    58 °C, 45 días), fitotoxicidad en rabanito (OECD 208) y
-                    evaluación química de agua en 4 cuencas de Chile.
+                  <div className="bg-[#ECF5E8] border-l-4 border-[#5BAE38] rounded px-4 py-3 text-xs sm:text-sm text-neutral-800 space-y-1">
+                    <p>
+                      <strong className="text-[#3B7D20]">
+                        ENSAYOS UDT – UNIVERSIDAD DE CONCEPCIÓN:
+                      </strong>{" "}
+                      Ensayado según ISO 20200 (desintegración en compostaje
+                      aeróbico de laboratorio; 58 °C, 45 días), ensayado según
+                      OECD 208 (efectos sobre germinación y crecimiento en
+                      rabanito) y evaluación de agua en 4 cuencas de Chile.
+                    </p>
+                    <p className="text-xs text-neutral-600">
+                      Nota metodológica: ISO 20200 mide desintegración en
+                      compostaje y no demuestra por sí sola biodegradación en
+                      suelo; OECD 208 evalúa efectos en plantas, no en personas
+                      ni animales.
+                    </p>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                     <div className="bg-white rounded-md border border-neutral-200 p-5 space-y-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
-                        Desintegración · ISO 20200
+                        Desintegración en compostaje · ISO 20200
                       </span>
                       <div className="font-display text-3xl font-extrabold text-neutral-950">
                         100% · 0 g
                       </div>
                       <p className="text-xs text-neutral-600 leading-relaxed">
-                        HydraTerra® y BioShield® logran 100% de desintegración
-                        sin masa residual recuperada (≥2 mm), frente al 0% del
-                        control de polipropileno.
+                        En condiciones de compostaje de laboratorio (58 °C, 45
+                        días), HydraTerra® y BioShield alcanzan 100% de
+                        desintegración sin masa residual recuperada (≥2 mm),
+                        frente a 0% en control de polipropileno.
                       </p>
                     </div>
 
                     <div className="bg-white rounded-md border border-neutral-200 p-5 space-y-2">
                       <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
-                        Fitotoxicidad · OECD 208
+                        Fitotoxicidad en plantas · OECD 208
                       </span>
                       <div className="font-display text-3xl font-extrabold text-neutral-950">
                         93–102%
@@ -651,7 +662,7 @@ export default function AgronomicTrialsExplorer() {
                       <p className="text-xs text-neutral-600 leading-relaxed">
                         Germinación (97–98%), altura de hipocótilo (93–102%) y
                         biomasa fresca/seca (100%): sin efectos tóxicos sobre
-                        germinación ni crecimiento temprano.
+                        germinación ni crecimiento temprano de plantas.
                       </p>
                     </div>
 

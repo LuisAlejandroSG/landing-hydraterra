@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { officialProducts } from "@/data/landingData";
 
 const SLIDE_DURATION_MS = 5400;
+const emptySubscribe = () => () => {};
 
 const HYDRATERRA_HERO_SLIDES = [
   {
@@ -25,7 +26,7 @@ const HYDRATERRA_HERO_SLIDES = [
   {
     id: "forestal-cmpc",
     headline: "CERO MICROPLÁSTICOS, FLUJO ESTABLE EN CAMPO",
-    desc: "Sin obstrucciones en plantación mecanizada, >98% de sobrevivencia en Pino radiata y 100% desintegración bajo norma ISO 20200.",
+    desc: "Sin obstrucciones en plantación mecanizada, >98% de sobrevivencia en Pino radiata y 100% de desintegración en compostaje (ensayado según ISO 20200).",
     src: "/media/photos/campo-plantador-mecanizado-forestal.webp",
     alt: "Plantación forestal mecanizada en ensayo de 7,8 hectáreas con HydraTerra",
   },
@@ -33,6 +34,11 @@ const HYDRATERRA_HERO_SLIDES = [
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
+  const hasMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const swipeStartXRef = useRef(null);
@@ -228,7 +234,7 @@ export default function Hero() {
         </div>
       </div>
 
-      {!isPaused && !prefersReducedMotion && (
+      {hasMounted && !isPaused && !prefersReducedMotion && (
         <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15 z-20">
           <motion.div
             key={activeIndex}

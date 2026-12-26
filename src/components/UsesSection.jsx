@@ -83,7 +83,7 @@ const EXTRA_SECTORS = [
     tag: "Casa & Jardín · Formato 250 g",
     title: "Maceteros, jardines, huertos y césped",
     image: "/media/photos/uso-cenital-macetas.webp",
-    desc: "Seguro hídrico 100% vegetal e inocuo para niños, mascotas y huertos comestibles: protege tus plantas frente a olas de calor o días sin riego habitual.",
+    desc: "Retenedor hídrico de origen vegetal, sin acrilatos ni microplásticos, clasificado como no peligroso (DS 57/2019): protege tus plantas frente a olas de calor o días sin riego habitual.",
   },
 ];
 

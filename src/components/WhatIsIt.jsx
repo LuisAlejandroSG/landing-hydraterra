@@ -1,20 +1,21 @@
 "use client";
 
 import { Check, ArrowRight } from "lucide-react";
+import { claimsCopy, officialProducts } from "@/data/landingData";
 import { FloatingCutout } from "@/components/FloatingCutout";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
 const CHARACTERISTICS = [
   "Gránulos secos de polisacáridos vegetales (99,2%) listos para mezclar con tierra o sustrato.",
   "Retiene hasta 300 veces su peso en agua formando micro-reservas junto a la raíz.",
-  "100% biodegradable (ISO 20200 / OECD 208): libre de polímeros derivados del petróleo.",
-  "Al degradarse aporta un 66,4% de materia orgánica funcional al suelo.",
+  `${claimsCopy.standardsShort}; libre de polímeros petroquímicos y microplásticos.`,
+  `pH ${officialProducts.hydraterra.ph} y 66,4% de materia orgánica vegetal en la formulación.`,
 ];
 
 const PROMO_REEL_HIGHLIGHTS = [
   "Formato real Doypack Kraft 250 g con ventana de control.",
-  "Reduce hasta un 50% la frecuencia de riego habitual.",
-  "Seguro para huertos comestibles, jardines, niños y mascotas.",
+  "En ensayo controlado de albahaca permitió reducir a la mitad los riegos (4 vs. 8).",
+  "Clasificado como no peligroso (DS 57/2019 · NCh 2245) y sin período de carencia.",
 ];
 
 export default function WhatIsIt() {
@@ -125,10 +126,10 @@ export default function WhatIsIt() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#como-se-usa"
+                href="#usos-y-dosis"
                 className="inline-flex items-center justify-center border border-neutral-300 hover:border-[#5BAE38] text-neutral-800 hover:text-[#2F6B18] font-bold text-xs sm:text-sm px-5 py-3 rounded transition-colors"
               >
-                Ver tabla de dosis
+                Ver usos y dosis
               </a>
             </div>
           </ScrollReveal>
@@ -191,13 +192,9 @@ export default function WhatIsIt() {
               </div>
               <div className="flex-1 bg-[#191E1B] border-l-4 border-[#5BAE38] rounded-md px-5 py-4 text-sm text-white/90 flex flex-col justify-center">
                 <strong className="text-[#8CE563] block mb-1">
-                  Alineado a la normativa UE 2028:
+                  Contexto regulatorio UE (desde 2028):
                 </strong>
-                <span>
-                  Europa prohibirá los hidrogeles sintéticos derivados del petróleo en
-                  agricultura desde 2028, validando alternativas 100% vegetales como
-                  HydraTerra®.
-                </span>
+                <span>{claimsCopy.euRegulation}</span>
               </div>
             </div>
           </div>

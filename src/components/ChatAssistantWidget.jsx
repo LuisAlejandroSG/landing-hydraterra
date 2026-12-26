@@ -25,7 +25,7 @@ const STORAGE_SESSION_KEY = "andes_chat_session_id_v1";
 const QUICK_PROMPTS = [
   "¿Cuál es la dosis para maceteros?",
   "Diferencia entre HydraTerra® y BioShield",
-  "¿Es 100% biodegradable y seguro para mascotas?",
+  "¿Qué respaldo ambiental (ISO 20200 / OECD 208) tiene HydraTerra®?",
   "Quiero cotizar para mi cultivo o vivero",
 ];
 

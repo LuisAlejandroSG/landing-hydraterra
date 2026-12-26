@@ -62,7 +62,7 @@ export const metadata = {
     template: "%s | Andes GreenTech",
   },
   description:
-    "Biomateriales funcionales biodegradables de origen vegetal para agricultura, viveros, forestal e industria. Creadores de HydraTerra® (Patente PCT/CL2023/050098).",
+    "Biomateriales funcionales de origen vegetal para agricultura, viveros, forestal e industria. Creadores de HydraTerra® (Solicitud PCT/CL2023/050098).",
   authors: [{ name: companyInfo.name, url: companyInfo.website }],
   creator: companyInfo.name,
   publisher: companyInfo.name,

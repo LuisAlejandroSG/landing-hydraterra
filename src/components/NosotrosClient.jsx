@@ -26,8 +26,8 @@ const TIMELINE = [
   },
   {
     step: "03",
-    title: "Protección intelectual (PCT)",
-    desc: `Patente Internacional ${companyInfo.patent} y marca registrada HydraTerra®.`,
+    title: "Protección intelectual (solicitud PCT)",
+    desc: `Solicitud de patente internacional ${companyInfo.patent} y marca registrada HydraTerra®.`,
   },
   {
     step: "04",
@@ -55,7 +55,7 @@ const EXPERTISE = [
   {
     num: "04",
     title: "Análisis y caracterización",
-    desc: "Ensayos de retención hídrica, biodegradación ISO 20200 e inocuidad OECD 208.",
+    desc: "Ensayos de retención hídrica, desintegración en compostaje (ISO 20200) y fitotoxicidad en plantas (OECD 208).",
   },
   {
     num: "05",
@@ -255,7 +255,7 @@ export default function NosotrosClient() {
               </div>
             </div>
             <p className="text-xs font-semibold text-[#3B7D20]">
-              Certificación independiente UDT – Universidad de Concepción ·
+              Ensayos independientes UDT – Universidad de Concepción ·
               Respaldo CORFO y Start-Up Chile.
             </p>
           </div>

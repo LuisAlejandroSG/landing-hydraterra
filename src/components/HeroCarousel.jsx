@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
@@ -8,46 +8,52 @@ import { SproutEyebrow } from "@/components/FloatingCutout";
 import ScientistBadge from "@/components/ScientistBadge";
 
 const SLIDE_DURATION_MS = 4800;
+const emptySubscribe = () => () => {};
 
 const HERO_SLIDES = [
   {
     id: "hero-jardin-doypack",
     src: "/media/photos/uso-doypack-250g-jardin.webp",
     alt: "Aplicación real de HydraTerra 250 g en jardín y macetas",
-    eyebrow: "Biotecnología Vegetal · Concepción, Chile",
-    headline: "RETENCIÓN HÍDRICA INTELIGENTE",
+    eyebrow: "HydraTerra® · Origen 100% vegetal",
+    headline: "Hidrogel vegetal para regar menos, en tu jardín, vivero o campo",
     description:
-      "Biopolímeros 100% vegetales que absorben hasta 300 veces su peso en agua, espacian la frecuencia de riego y se biodegradan sin microplásticos.",
+      "Absorbe hasta 300 veces su peso en agua junto a las raíces y la entrega gradualmente, sin polímeros petroquímicos ni microplásticos.",
     primaryCta: { label: "Conocer HydraTerra®", href: "/hydraterra" },
-    secondaryCta: { label: "Nuestros Servicios", href: "/servicios" },
+    secondaryCta: { label: "Ver cómo funciona", href: "#como-funciona" },
   },
   {
     id: "hero-frutilla-raiz",
     src: "/media/photos/manos-frutilla-gel.webp",
     alt: "Plántula de frutilla protegida en sus raíces con hidrogel vegetal HydraTerra",
-    eyebrow: "HydraTerra® 250 g & Línea Agrícola BioShield",
-    headline: "AGUA ACTIVA JUNTO A LA RAÍZ",
+    eyebrow: "HydraTerra® 250 g y BioShield",
+    headline: "Agua disponible junto a la raíz entre cada riego",
     description:
-      "Estabilidad hídrica desde macetas y viveros hasta agricultura con fertirriego y plantaciones forestales de secano.",
-    primaryCta: { label: "Solicitar Cotización", href: "#cotizar" },
-    secondaryCta: { label: "Ver Aplicaciones", href: "#aplicaciones" },
+      "Dos formulaciones vegetales según tu escala: HydraTerra® (hasta ~30 días entre riegos) y BioShield (hasta ~70 días de persistencia en sustrato, apto fertirriego).",
+    primaryCta: { label: "Comparar formulaciones", href: "#productos" },
+    secondaryCta: { label: "Ver evidencia en campo", href: "#evidencia" },
   },
   {
     id: "hero-lab-concepcion",
     src: "/media/photos/lab-cientifico-perfil.webp",
-    alt: "Dr. Bruno Urbano Cantillana investigando y formulando biopolímeros en laboratorio Andes GreenTech",
+    alt: "Dr. Bruno Urbano Cantillana formulando biopolímeros en laboratorio Andes GreenTech",
     scientistBadge: true,
-    eyebrow: "Patente Internacional PCT · Premio Avonni",
-    headline: "CIENCIA APLICADA AL SUELO VIVO",
+    eyebrow: "Solicitud PCT/CL2023/050098 · Premio Avonni 2026",
+    headline: "Ciencia chilena validada en campo y laboratorio",
     description:
-      "Formulaciones desarrolladas y caracterizadas en Chile bajo estándares ISO 20200 y OECD 208 para reemplazar polímeros derivados del petróleo.",
-    primaryCta: { label: "Ver Galería Real", href: "/galeria" },
-    secondaryCta: { label: "Sobre Nosotros", href: "/nosotros" },
+      "Ensayado según ISO 20200 (desintegración en compostaje) y OECD 208 (sin fitotoxicidad en plantas), con validación operacional en 7,80 ha forestales.",
+    primaryCta: { label: "Solicitar cotización", href: "#cotizar" },
+    secondaryCta: { label: "Sobre nosotros", href: "/nosotros" },
   },
 ];
 
 export default function HeroCarousel() {
   const prefersReducedMotion = useReducedMotion();
+  const hasMounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const swipeStartXRef = useRef(null);
@@ -191,10 +197,14 @@ export default function HeroCarousel() {
               className="space-y-4"
             >
 
+              <p className="text-xs sm:text-sm font-bold uppercase tracking-[0.14em] text-[#8CE563]">
+                {slide.eyebrow}
+              </p>
+
               <h1
                 id="contenido-principal"
                 tabIndex={-1}
-                className="font-display text-4xl sm:text-5xl lg:text-[58px] font-extrabold uppercase text-white leading-[1.03] tracking-[-0.02em] focus:outline-none"
+                className="font-display text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-white leading-[1.06] tracking-[-0.02em] focus:outline-none"
               >
                 {slide.headline}
               </h1>
@@ -233,7 +243,7 @@ export default function HeroCarousel() {
       )}
 
       {/* Subtle Bottom Autoplay Progress Line */}
-      {!isPaused && !prefersReducedMotion && (
+      {hasMounted && !isPaused && !prefersReducedMotion && (
         <div className="absolute inset-x-0 bottom-0 h-1 bg-white/15 z-20">
           <motion.div
             key={activeIndex}

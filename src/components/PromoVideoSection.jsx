@@ -91,7 +91,7 @@ export default function PromoVideoSection() {
                 Macro real: cristales de hidrogel vegetal
               </h3>
               <p className="text-xs text-white/75 leading-relaxed">
-                Comparativa cercana entre el gránulo seco y la matriz hidratada que entrega toda su agua al suelo en ~20 días.
+                Comparativa cercana entre el gránulo seco y la matriz hidratada (referencia HydraTerra®: hasta ~30 días entre riegos; BioShield: hasta ~70 días en sustrato).
               </p>
             </div>
           </div>

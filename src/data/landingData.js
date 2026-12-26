@@ -5,7 +5,9 @@ export const companyInfo = {
   brand: "Andes GreenTech",
   productBrand: "HydraTerra®",
   tagline: "Ciencia aplicada. Productos reales.",
+  // Número de SOLICITUD internacional PCT (no es una patente concedida).
   patent: "PCT/CL2023/050098",
+  patentLabel: "Solicitud de patente PCT/CL2023/050098",
   address: "Colo Colo 222 Of. 205, Concepción, Chile",
   city: "Concepción, Chile",
   region: "Región del Biobío",
@@ -26,18 +28,23 @@ export const companyInfo = {
 export const navigationConfig = {
   mainLinks: [
     { name: "Inicio", href: "/" },
-    { name: "Nosotros", href: "/nosotros" },
+    { name: "HydraTerra", href: "/hydraterra", highlight: true },
     { name: "Servicios", href: "/servicios" },
     { name: "Galería", href: "/galeria" },
-    { name: "HydraTerra", href: "/hydraterra", highlight: true },
+    { name: "Nosotros", href: "/nosotros" },
+    { name: "Contacto", href: "/contacto", cta: true },
   ],
+  // Orden de la página /hydraterra: qué es → cómo funciona → evidencia →
+  // usos y dosis → fichas → preguntas frecuentes → distribuidores → contacto
   hydraterraAnchors: [
-    { name: "¿Cómo funciona?", href: "#como-funciona" },
-    { name: "¿Cómo se usa?", href: "#como-se-usa" },
-    { name: "Aplicaciones", href: "#usos" },
-    { name: "Ciencia y Datos", href: "#resultados" },
-    { name: "Galería", href: "#galeria" },
+    { name: "Qué es", href: "#que-es" },
+    { name: "Cómo funciona", href: "#como-funciona" },
+    { name: "Evidencia", href: "#evidencia" },
+    { name: "Usos y dosis", href: "#usos-y-dosis" },
     { name: "Fichas PDF", href: "#documentacion" },
+    { name: "Preguntas frecuentes", href: "#preguntas-frecuentes" },
+    { name: "Distribuidores", href: "#distribuidores" },
+    { name: "Contacto", href: "#contacto" },
   ],
   footerServices: [
     { name: "Desarrollo de biopolímeros", href: "/servicios#biotecnologia" },
@@ -46,6 +53,56 @@ export const navigationConfig = {
     { name: "Capacitación y transferencia", href: "/servicios#capacitacion" },
   ],
 };
+
+/**
+ * Redacción verificada de afirmaciones sensibles. Usar SIEMPRE estas frases
+ * en lugar de escribirlas a mano en cada componente.
+ */
+export const claimsCopy = {
+  // Un número PCT identifica una solicitud internacional, no una patente concedida.
+  patent: "Solicitud de patente PCT/CL2023/050098",
+  patentShort: "Solicitud PCT",
+  // ISO 20200 y OECD 208 son métodos de ensayo, no certificaciones.
+  standards:
+    "Ensayado según ISO 20200 (desintegración en compostaje) y OECD 208 (efectos sobre el crecimiento de plantas)",
+  standardsShort: "Ensayado según ISO 20200 y OECD 208",
+  // ISO 20200 mide desintegración en compostaje de laboratorio; no demuestra
+  // por sí sola biodegradación en suelo.
+  iso20200Scope:
+    "ISO 20200 mide la desintegración en condiciones de compostaje de laboratorio (58 °C); no demuestra por sí sola la biodegradación en suelo.",
+  oecd208Scope:
+    "OECD 208 evalúa efectos sobre la germinación y el crecimiento de plantas; no evalúa efectos en personas ni animales.",
+  // Contexto regulatorio europeo, redactado sin exagerar su alcance.
+  euRegulation:
+    "La Unión Europea restringe los microplásticos añadidos intencionalmente (Reglamento UE 2023/2055), con plazos de transición para usos agrícolas y hortícolas que comienzan a vencer en 2028. Esto alcanza a muchos polímeros sintéticos no biodegradables usados para retener agua.",
+  euRegulationShort:
+    "Restricción UE de microplásticos (Reglamento 2023/2055): plazos agrícolas desde 2028.",
+};
+
+/**
+ * Cada cifra de duración con su producto y condición. Fuente: Fichas Técnicas v2.0.
+ */
+export const durationFacts = [
+  {
+    id: "hydraterra",
+    product: "HydraTerra® 250 g",
+    value: "Hasta ~30 días",
+    what: "Humedad disponible en la zona de raíces entre riegos",
+    condition:
+      "Referencia de Ficha Técnica v2.0. Depende del suelo o sustrato, el clima y el manejo de riego.",
+  },
+  {
+    id: "bioshield",
+    product: "HydraTerra® BioShield",
+    value: "Hasta ~70 días",
+    what: "Persistencia de la matriz en el sustrato",
+    condition:
+      "El refuerzo polifenólico la hace más duradera. Referencia de Ficha Técnica BioShield; depende de suelo, clima y riego.",
+  },
+];
+
+export const durationDisclaimer =
+  "Las duraciones son referencias de las fichas técnicas y cambian según tipo de suelo, clima y frecuencia de riego.";
 
 export const officialProducts = {
   hydraterra: {
@@ -57,8 +114,8 @@ export const officialProducts = {
     presentation: "250 g",
     presentationDetail: "Formato único Doypack Kraft 250 g con ventana de control",
     absorption: "Hasta 300× p/p",
-    persistence: "Hasta ~30 días",
-    ph: "5,79",
+    persistence: "Hasta ~30 días de humedad entre riegos",
+    ph: "5,79 (ligeramente ácido)",
     ec: "3,52 mS/cm",
     bulkDensity: "311,3 g/L",
     organicMatter: "66,4%",
@@ -95,8 +152,8 @@ export const officialProducts = {
     presentation: "250 g",
     presentationDetail: "Formato 250 g · Mayor persistencia y apto fertirriego",
     absorption: "Hasta 200× p/p",
-    persistence: "Hasta ~70 días",
-    ph: "5,8",
+    persistence: "Hasta ~70 días de persistencia en sustrato",
+    ph: "5,8 (ligeramente ácido)",
     ec: "Modulación salina",
     bulkDensity: "Polvo / granulado técnico",
     organicMatter: "66,4%",
@@ -202,7 +259,7 @@ export const docContent = {
     sections: [
       {
         label: "Identificación y Patente",
-        text: "Bioestimulante No Microbiano fabricado en Chile por Andes GreenTech SpA. Protegido por Patente Internacional PCT/CL2023/050098.",
+        text: "Bioestimulante No Microbiano fabricado en Chile por Andes GreenTech SpA. Tecnología con solicitud de patente internacional PCT/CL2023/050098.",
       },
       {
         label: "Composición Oficial",
@@ -210,11 +267,11 @@ export const docContent = {
       },
       {
         label: "Desempeño Hídrico",
-        text: "Absorbe hasta 300× su peso en agua (p/p) manteniendo humedad disponible estable en la zona radicular durante hasta ~30 días entre riegos.",
+        text: "Absorbe hasta 300× su peso en agua (p/p) y mantiene humedad disponible en la zona radicular hasta ~30 días entre riegos (referencia; depende de suelo, clima y riego).",
       },
       {
         label: "Propiedades Físico-Químicas",
-        text: "pH (1% p/v): 5,79 · Conductividad eléctrica: 3,52 mS/cm · Densidad aparente: 311,3 g/L · Clasificación DS 57/2019 / NCh 2245: No peligroso.",
+        text: "pH (1% p/v): 5,79, ligeramente ácido · Conductividad eléctrica: 3,52 mS/cm · Densidad aparente: 311,3 g/L · Clasificación DS 57/2019 / NCh 2245: No peligroso.",
       },
       {
         label: "Pre-hidratación y Almacenamiento",
@@ -238,7 +295,7 @@ export const docContent = {
       },
       {
         label: "Validación Ambiental Independiente",
-        text: "Desintegración 100% en compostaje (ISO 20200, 0 g residual), sin fitotoxicidad (OECD 208) y estabilidad de pH/CE en aguas de 4 cuencas.",
+        text: "Ensayado según ISO 20200: 100% de desintegración en compostaje de laboratorio (0 g residual). Ensayado según OECD 208: sin fitotoxicidad en plantas. Estabilidad de pH/CE en aguas de 4 cuencas.",
       },
     ],
   },
@@ -253,8 +310,8 @@ export const docContent = {
         text: "Arquitectura de reticulación dual (química covalente + física por puentes de hidrógeno polifenólicos), mecanismos de absorción osmótica y biodegradación enzimática completa.",
       },
       {
-        label: "Certificación Independiente UDT – Universidad de Concepción",
-        text: "Certificación oficial emitida el 23 de diciembre de 2025 confirmando 100% desintegración (ISO 20200) y ausencia de ecotoxicidad (OECD 208).",
+        label: "Ensayos independientes UDT – Universidad de Concepción",
+        text: "Informe emitido el 23 de diciembre de 2025: 100% de desintegración en compostaje de laboratorio (ensayado según ISO 20200) y sin fitotoxicidad en plantas (ensayado según OECD 208).",
       },
     ],
   },
@@ -306,15 +363,15 @@ export const docContent = {
     sections: [
       {
         label: "Modulación de Estrés Hídrico y Salino",
-        text: "Formulación avanzada con 65,5% de complejos polifenólicos bioestimulantes + 33,1% polisacáridos vegetales para extender la persistencia hídrica hasta ~70 días.",
+        text: "Formulación avanzada con 65,5% de complejos polifenólicos bioestimulantes + 33,1% polisacáridos vegetales que extiende la persistencia de la matriz en el sustrato hasta ~70 días (referencia; depende de suelo, clima y riego).",
       },
       {
         label: "Compatible con Fertirriego y Drench",
         text: "Aplicable en agricultura tecnificada (2–10 kg/ha vía riego/drench al 1–2% p/v) y cultivos extensivos o frutales establecidos.",
       },
       {
-        label: "Inocuidad y Biodegradación",
-        text: "100% biodegradable sin residuos persistentes ni microplásticos; aporta 66,4% de carbono orgánico funcional al suelo.",
+        label: "Origen vegetal y desintegración",
+        text: "Sin acrilatos ni microplásticos; 100% de desintegración en compostaje de laboratorio (ensayado según ISO 20200). Aporta 66,4% de materia orgánica al suelo.",
       },
     ],
   },
@@ -333,8 +390,8 @@ export const docContent = {
         text: "Hasta 300× su peso en agua, +31% agua retenida, 50% menos frecuencia de riego, +8 días de sobrevida con un riego y hasta 99% sobrevivencia forestal (ensayos de campo).",
       },
       {
-        label: "Normas Verificadas",
-        text: "ISO 20200 (100% desintegración), OECD 208 (sin ecotoxicidad), sin acrilatos ni microplásticos.",
+        label: "Métodos de ensayo",
+        text: "Ensayado según ISO 20200 (100% desintegración en compostaje) y OECD 208 (sin fitotoxicidad en plantas). Sin acrilatos ni microplásticos.",
       },
     ],
   },
@@ -383,13 +440,13 @@ export const videoContent = {
         tone: "green",
       },
       {
-        title: "Etapa 2: Liberación Gradual (Hasta ~30 días)",
+        title: "Etapa 2: Liberación Gradual (HydraTerra®: hasta ~30 días entre riegos)",
         text: "Entrega humedad estable según la demanda de la planta sin reemplazar el programa de riego, ampliando la ventana de agua útil en la rizosfera.",
         tone: "blue",
       },
       {
-        title: "Etapa 3: Biodegradación 100% en Carbono Orgánico",
-        text: "Al concluir su ciclo funcional, se biodegrada completamente aportando 66,4% de materia orgánica funcional de origen vegetal al suelo, sin microplásticos ni residuos persistentes.",
+        title: "Etapa 3: Se degrada como materia orgánica",
+        text: "Al concluir su ciclo funcional, la matriz vegetal se degrada y aporta materia orgánica al suelo (66,4% de materia orgánica en la formulación), sin microplásticos.",
         tone: "gold",
       },
     ],
