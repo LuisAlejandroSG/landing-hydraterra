@@ -82,7 +82,10 @@ export default function TechDocs({ onOpenModal }) {
       className="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto scroll-mt-18"
     >
       <ScrollReveal className="space-y-2 max-w-2xl mb-10">
-        <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
+        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1F6332]">
+          Documentación oficial
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111F17]">
           PPT Agronómica, Informes UdeC/CMPC y Fichas PDF
         </h2>
       </ScrollReveal>
@@ -90,9 +93,9 @@ export default function TechDocs({ onOpenModal }) {
       <ScrollStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {DOCS.map((doc) => (
           <ScrollStaggerItem key={doc.id}>
-            <article className="group h-full bg-white rounded-md border border-neutral-200 overflow-hidden flex flex-col justify-between hover:border-[#5BAE38]/60 hover:shadow-md transition-all">
+            <article className="interactive-card group h-full bg-white rounded-lg border border-[#DDE5DF] overflow-hidden flex flex-col justify-between">
               <div>
-                <div className="h-44 bg-neutral-100 overflow-hidden border-b border-neutral-200">
+                <div className="h-44 bg-[#F7F9F7] overflow-hidden border-b border-[#E4ECE6]">
                   <img
                     src={doc.cover}
                     width={600}
@@ -103,26 +106,26 @@ export default function TechDocs({ onOpenModal }) {
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                   />
                 </div>
-                <div className="p-4 space-y-1.5">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
+                <div className="p-4.5 space-y-1.5">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#1F6332]">
                     {doc.badge}
                   </span>
-                  <h3 className="font-display text-sm sm:text-base font-bold text-neutral-950 leading-snug">
+                  <h3 className="font-display text-base font-bold text-[#111F17] leading-snug">
                     {doc.title}
                   </h3>
-                  <p className="text-xs text-neutral-600 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#425247] leading-relaxed">
                     {doc.desc}
                   </p>
                 </div>
               </div>
 
-              <div className="px-4 pb-4 flex items-center gap-2">
+              <div className="px-4.5 pb-4.5 flex items-center gap-2">
                 <a
                   href={doc.pdfUrl}
                   download
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex-1 bg-[#5BAE38] hover:bg-[#4B972C] text-white font-bold text-xs py-2.5 px-3 rounded text-center transition-colors inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 bg-[#1F6332] hover:bg-[#2F742C] text-white font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-md text-center transition-colors inline-flex items-center justify-center gap-1.5"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>PDF</span>
@@ -130,7 +133,7 @@ export default function TechDocs({ onOpenModal }) {
                 <button
                   type="button"
                   onClick={() => onOpenModal && onOpenModal("doc", doc.id)}
-                  className="flex-1 bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-bold text-xs py-2.5 px-3 rounded text-center transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  className="flex-1 bg-[#F4F8F5] hover:bg-[#EAF4EC] text-[#2F742C] border border-[#DDE5DF] font-semibold text-xs sm:text-sm py-2.5 px-3 rounded-md text-center transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Resumen</span>

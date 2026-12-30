@@ -78,9 +78,9 @@ const PROCESS = [
 
 export default function ServiciosClient() {
   return (
-    <main className="bg-white text-neutral-950">
+    <main className="bg-white text-[#111F17]">
       {/* Editorial Hero with Botanical Leaves Cutout */}
-      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-hidden bg-white">
+      <section className="relative py-16 sm:py-24 px-4 sm:px-6 lg:px-8 overflow-clip bg-white">
         <FloatingCutout
           src="/media/cutouts/cutout-hojas-esquina.webp"
           parallax="down"
@@ -90,19 +90,22 @@ export default function ServiciosClient() {
         />
         <div className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <ScrollReveal direction="left" className="lg:col-span-6 space-y-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1F6332]">
+              Servicios B2B e I+D Aplicada
+            </p>
             <h1
               id="contenido-principal"
               tabIndex={-1}
-              className="font-display text-4xl sm:text-5xl font-extrabold text-neutral-950 leading-[1.06] focus:outline-none"
+              className="font-display text-4xl sm:text-5xl font-bold text-[#111F17] leading-[1.08] focus:outline-none"
             >
               Soluciones basadas en ciencia aplicada.
             </h1>
-            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-[#425247] leading-relaxed prose-measure">
               Diseñamos y transferimos tecnologías biobasadas desde el diagnóstico técnico hasta el escalamiento industrial.
             </p>
           </ScrollReveal>
           <ScrollReveal direction="right" delay={0.08} className="lg:col-span-6">
-            <div className="relative group rounded-md overflow-hidden bg-neutral-100 border border-neutral-200 shadow-md aspect-[16/10]">
+            <div className="interactive-media relative group rounded-lg overflow-hidden bg-[#F7F9F7] border border-[#DDE5DF] shadow-md aspect-[16/10]">
               <img
                 src="/media/photos/lab-investigacion-meson.webp"
                 width={1920}
@@ -120,36 +123,36 @@ export default function ServiciosClient() {
         </div>
       </section>
 
-      {/* 2. 4 Service Pillars — Green Wave Band */}
-      <OrganicWaveDivider topColor="#FFFFFF" bottomColor="#5BAE38" accentColor="#DDA83F" />
+      {/* 2. 4 Service Pillars — Botanical Green Wave Band */}
+      <OrganicWaveDivider topColor="#FFFFFF" bottomColor="#348536" accentColor="#DDA83F" />
       <section
         id="biotecnologia"
-        className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] overflow-hidden"
+        className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 bg-[#348536] overflow-clip"
       >
         <ScrollStaggerGrid className="relative z-10 max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
           {SERVICES.map((svc) => (
             <ScrollStaggerItem key={svc.id}>
               <article
                 id={svc.id}
-                className="h-full bg-white rounded-md shadow-md p-7 flex flex-col justify-between gap-6 scroll-mt-24 hover:-translate-y-1 transition-transform duration-300"
+                className="interactive-card h-full bg-white rounded-lg shadow-md border border-white/20 p-7 flex flex-col justify-between gap-6 scroll-mt-24"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between text-xs font-semibold">
-                    <span className="uppercase tracking-wider text-[#3F8230]">
+                    <span className="uppercase tracking-wider text-[#1F6332]">
                       {svc.tag}
                     </span>
-                    <span className="text-neutral-400">{svc.num}</span>
+                    <span className="text-[#54655A]">{svc.num}</span>
                   </div>
-                  <h2 className="font-display text-xl sm:text-2xl font-bold text-neutral-950">
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111F17]">
                     {svc.title}
                   </h2>
-                  <p className="text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-sm sm:text-base text-[#425247] leading-relaxed">
                     {svc.desc}
                   </p>
-                  <ul className="space-y-1.5 pt-2 text-xs sm:text-sm text-neutral-700">
+                  <ul className="space-y-2 pt-2 text-sm text-[#26352C]">
                     {svc.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
-                        <span className="text-[#58A646] font-bold">✓</span>
+                        <span className="text-[#1F6332] font-bold">✓</span>
                         <span>{feat}</span>
                       </li>
                     ))}
@@ -158,7 +161,7 @@ export default function ServiciosClient() {
 
                 <Link
                   href={`/contacto?interes=${encodeURIComponent(svc.interest)}`}
-                  className="inline-flex items-center justify-center bg-[#5BAE38] hover:bg-[#4B972C] text-white font-bold text-sm px-5 py-2.5 rounded transition-colors self-start shadow-sm"
+                  className="inline-flex items-center justify-center btn-brand-gradient text-white font-semibold text-sm px-5 py-2.5 rounded-md transition-colors self-start shadow-xs"
                 >
                   {svc.cta}
                 </Link>
@@ -167,10 +170,10 @@ export default function ServiciosClient() {
           ))}
         </ScrollStaggerGrid>
       </section>
-      <OrganicWaveDivider topColor="#5BAE38" bottomColor="#FFFFFF" accentColor="#47A7D3" flip />
+      <OrganicWaveDivider topColor="#348536" bottomColor="#FFFFFF" accentColor="#47A7D3" flip />
 
       {/* 3. Metodología 4 Etapas + Caso Real CMPC con Recorte Pino & Doypack */}
-      <section className="relative py-18 sm:py-22 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
+      <section className="relative py-18 sm:py-22 px-4 sm:px-6 lg:px-8 bg-white overflow-clip">
         <FloatingCutout
           src="/media/cutouts/cutout-pino-doypack.webp"
           parallax="subtle"
@@ -181,7 +184,10 @@ export default function ServiciosClient() {
         <div className="relative z-10 max-w-7xl mx-auto space-y-14">
           <div>
             <ScrollReveal className="space-y-2 mb-10">
-              <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1F6332]">
+                Metodología de transferencia
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111F17]">
                 Cómo trabajamos contigo
               </h2>
             </ScrollReveal>
@@ -189,14 +195,14 @@ export default function ServiciosClient() {
             <ScrollStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {PROCESS.map((p) => (
                 <ScrollStaggerItem key={p.step}>
-                  <div className="h-full bg-white rounded-md border border-neutral-200 border-t-3 border-t-[#5BAE38] p-6 space-y-2 shadow-sm">
-                    <span className="text-xs font-bold text-[#3B7D20]">
+                  <div className="interactive-card h-full bg-white rounded-lg border border-[#DDE5DF] border-t-3 border-t-[#1F6332] p-6 space-y-2 shadow-2xs">
+                    <span className="text-xs font-semibold text-[#1F6332]">
                       Paso {p.step}
                     </span>
-                    <h3 className="font-display text-base font-bold text-neutral-950">
+                    <h3 className="font-display text-base sm:text-lg font-bold text-[#111F17]">
                       {p.title}
                     </h3>
-                    <p className="text-sm text-neutral-600 leading-relaxed">
+                    <p className="text-sm text-[#425247] leading-relaxed">
                       {p.desc}
                     </p>
                   </div>
@@ -205,9 +211,9 @@ export default function ServiciosClient() {
             </ScrollStaggerGrid>
           </div>
 
-          {/* Real B2B Field Validation Case: CMPC 7.8 ha Mechanized Forestry + Avonni Field Clip */}
-          <ScrollReveal className="bg-[#191E1B] text-white rounded-md overflow-hidden shadow-lg grid grid-cols-1 lg:grid-cols-12 items-center">
-            <div className="lg:col-span-5 aspect-[16/10] lg:aspect-auto lg:h-full bg-black relative">
+          {/* Real B2B Field Validation Case: CMPC 7.8 ha Mechanized Forestry */}
+          <ScrollReveal className="interactive-card-dark bg-[#2F742C] text-white rounded-lg overflow-hidden shadow-lg border border-[#3F8A3B] grid grid-cols-1 lg:grid-cols-12 items-center">
+            <div className="lg:col-span-5 aspect-[16/10] lg:aspect-auto lg:h-full bg-[#286426] relative">
               <video
                 src="/media/videos/clip-avonni-campo-cmpc.mp4"
                 poster="/media/photos/campo-plantador-mecanizado-forestal.webp"
@@ -223,13 +229,13 @@ export default function ServiciosClient() {
               />
             </div>
             <div className="lg:col-span-7 p-7 sm:p-10 space-y-4">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#8CE563]">
+              <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F8C6]">
                 Caso Real de Validación Operacional · 7,80 ha
               </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-white">
                 Plantación Forestal Mecanizada (CMPC · Pino radiata)
               </h3>
-              <p className="text-sm text-white/80 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#D7E8DD] leading-relaxed">
                 Evaluamos HydraTerra® y BioShield® en cabezal plantador
                 mecanizado sobre suelo Trumao frente a polímeros sintéticos:
                 fueron los únicos productos con flujo estable sin grumos ni
@@ -242,7 +248,7 @@ export default function ServiciosClient() {
                   download
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center bg-[#5BAE38] hover:bg-[#4B972C] text-white font-bold text-xs sm:text-sm px-5 py-2.5 rounded transition-colors"
+                  className="inline-flex items-center justify-center bg-white hover:bg-[#EAF4EC] text-[#2F742C] font-semibold text-sm px-5 py-2.5 rounded-md transition-colors"
                 >
                   Descargar Informe CMPC (PDF)
                 </a>

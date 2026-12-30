@@ -44,7 +44,7 @@ export default function ProductShowcase() {
   return (
     <section
       id="productos"
-      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#191E1B] text-white scroll-mt-18 overflow-hidden"
+      className="relative py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-[#191E1B] text-white scroll-mt-18 overflow-clip"
     >
       <BotanicalWatermark className="absolute right-6 top-6 w-80 h-80" />
 

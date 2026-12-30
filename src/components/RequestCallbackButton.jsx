@@ -126,8 +126,8 @@ export default function RequestCallbackButton({
 
   const buttonClasses =
     variant === "dark"
-      ? "inline-flex items-center justify-center gap-2 border border-white/30 hover:border-[#5BAE38] bg-white/5 hover:bg-[#3E9639] text-white font-bold text-xs uppercase tracking-[0.08em] px-5 py-3.5 min-h-12 rounded transition-colors cursor-pointer"
-      : "inline-flex items-center justify-center gap-2 border-[1.5px] border-[#2E7D32] text-[#246929] hover:bg-[#2E7D32] hover:text-white font-bold text-sm px-5 py-3 min-h-11 rounded transition-colors cursor-pointer";
+      ? "inline-flex items-center justify-center gap-2 border border-white/30 hover:border-[#D2F8C6] bg-white/8 hover:bg-[#1F6332] text-white font-semibold text-sm px-5 py-3 min-h-12 rounded-md transition-colors cursor-pointer"
+      : "inline-flex items-center justify-center gap-2 border border-[#1F6332] text-[#1F6332] hover:bg-[#EAF4EC] hover:text-[#2F742C] font-semibold text-sm px-5 py-3 min-h-11 rounded-md transition-colors cursor-pointer";
 
   return (
     <>
@@ -153,22 +153,22 @@ export default function RequestCallbackButton({
             onClick={(e) => {
               if (e.target === dialogRef.current) setIsOpen(false);
             }}
-            className="hydra-dialog w-[calc(100%-2rem)] max-w-md rounded-md border border-neutral-200 bg-white p-0 text-left text-[#141815] shadow-2xl overflow-hidden"
+            className="hydra-dialog w-[calc(100%-2rem)] max-w-md rounded-lg border border-[#DDE5DF] bg-white p-0 text-left text-[#111F17] shadow-2xl overflow-hidden"
           >
-            <div className="bg-gradient-to-r from-[#3D8E3C] via-[#247D54] to-[#165B8C] text-white px-5 py-4 flex items-center justify-between gap-3">
+            <div className="bg-[#2F742C] text-white px-5 py-4 flex items-center justify-between gap-3">
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-white/80">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#D2F8C6]">
                   Andes GreenTech
                 </p>
-                <h3 id={titleId} className="font-display text-lg font-extrabold text-white">
+                <h2 id={titleId} className="font-display text-lg font-bold text-white">
                   Quiero que me contacten
-                </h3>
+                </h2>
               </div>
               <button
                 type="button"
                 onClick={() => setIsOpen(false)}
                 aria-label="Cerrar ventana"
-                className="w-9 h-9 rounded bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer shrink-0"
+                className="w-9 h-9 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer shrink-0 transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -177,26 +177,26 @@ export default function RequestCallbackButton({
             <div className="p-5 sm:p-6">
               {status === "ok" ? (
                 <div role="status" className="space-y-4 py-3 text-center">
-                  <CheckCircle2 className="w-10 h-10 text-[#5BAE38] mx-auto" aria-hidden="true" />
+                  <CheckCircle2 className="w-10 h-10 text-[#1F6332] mx-auto" aria-hidden="true" />
                   <div className="space-y-1">
-                    <p className="font-display font-bold text-lg text-[#181D1A]">
+                    <p className="font-display font-bold text-lg text-[#111F17]">
                       ¡Solicitud enviada!
                     </p>
-                    <p className="text-sm text-neutral-600 leading-relaxed">
+                    <p className="text-sm text-[#425247] leading-relaxed">
                       Recibimos tus datos. Un especialista de Andes GreenTech se pondrá en contacto contigo a la brevedad.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setIsOpen(false)}
-                    className="inline-flex items-center justify-center btn-brand-gradient text-white font-bold text-xs uppercase tracking-[0.06em] px-6 py-3 rounded cursor-pointer"
+                    className="inline-flex items-center justify-center btn-brand-gradient text-white font-semibold text-sm px-6 py-3 rounded-md cursor-pointer"
                   >
                     Cerrar
                   </button>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">
-                  <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                  <p className="text-sm text-[#425247] leading-relaxed">
                     Déjanos tus datos y nuestro equipo técnico o comercial te llamará o escribirá por WhatsApp o correo.
                   </p>
 
@@ -212,7 +212,7 @@ export default function RequestCallbackButton({
                   />
 
                   <div className="space-y-1">
-                    <label htmlFor={nameId} className="block text-xs font-bold text-[#154726]">
+                    <label htmlFor={nameId} className="block text-xs font-semibold text-[#2F742C]">
                       Tu nombre <span aria-hidden="true">*</span>
                     </label>
                     <input
@@ -226,13 +226,13 @@ export default function RequestCallbackButton({
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                       placeholder="Ej. María González"
-                      className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-neutral-300 bg-neutral-50 focus:bg-white focus:border-[#5BAE38] text-sm text-[#141815]"
+                      className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-[#CFD9D2] bg-[#F7F9F7] focus:bg-white focus:border-[#1F6332] text-sm text-[#111F17]"
                     />
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-1">
-                      <label htmlFor={phoneId} className="block text-xs font-bold text-[#154726]">
+                      <label htmlFor={phoneId} className="block text-xs font-semibold text-[#2F742C]">
                         Teléfono / WhatsApp
                       </label>
                       <input
@@ -243,11 +243,11 @@ export default function RequestCallbackButton({
                         value={form.phone}
                         onChange={(e) => setForm({ ...form, phone: e.target.value })}
                         placeholder="+56 9 1234 5678"
-                        className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-neutral-300 bg-neutral-50 focus:bg-white focus:border-[#5BAE38] text-sm text-[#141815]"
+                        className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-[#CFD9D2] bg-[#F7F9F7] focus:bg-white focus:border-[#1F6332] text-sm text-[#111F17]"
                       />
                     </div>
                     <div className="space-y-1">
-                      <label htmlFor={emailId} className="block text-xs font-bold text-[#154726]">
+                      <label htmlFor={emailId} className="block text-xs font-semibold text-[#2F742C]">
                         Correo electrónico
                       </label>
                       <input
@@ -258,14 +258,14 @@ export default function RequestCallbackButton({
                         value={form.email}
                         onChange={(e) => setForm({ ...form, email: e.target.value })}
                         placeholder="nombre@empresa.cl"
-                        className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-neutral-300 bg-neutral-50 focus:bg-white focus:border-[#5BAE38] text-sm text-[#141815]"
+                        className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-[#CFD9D2] bg-[#F7F9F7] focus:bg-white focus:border-[#1F6332] text-sm text-[#111F17]"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <label htmlFor={noteId} className="block text-xs font-bold text-[#154726]">
-                      ¿Sobre qué tema quieres que te contactemos? (opcional)
+                    <label htmlFor={noteId} className="block text-xs font-semibold text-[#2F742C]">
+                      ¿Sobre qué tema quieres que te contactemos? <span className="font-normal text-[#54655A]">(opcional)</span>
                     </label>
                     <input
                       id={noteId}
@@ -274,17 +274,17 @@ export default function RequestCallbackButton({
                       value={form.note}
                       onChange={(e) => setForm({ ...form, note: e.target.value })}
                       placeholder="Ej. Cotización HydraTerra 250 g / BioShield / Vivero"
-                      className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-neutral-300 bg-neutral-50 focus:bg-white focus:border-[#5BAE38] text-sm text-[#141815]"
+                      className="w-full min-h-11 px-3.5 py-2.5 rounded-md border border-[#CFD9D2] bg-[#F7F9F7] focus:bg-white focus:border-[#1F6332] text-sm text-[#111F17]"
                     />
                   </div>
 
-                  <label className="flex items-start gap-2.5 text-xs text-neutral-700 leading-snug cursor-pointer">
+                  <label className="flex items-start gap-2.5 text-xs text-[#34443A] leading-snug cursor-pointer">
                     <input
                       type="checkbox"
                       required
                       checked={form.consentAccepted}
                       onChange={(e) => setForm({ ...form, consentAccepted: e.target.checked })}
-                      className="mt-0.5 accent-[#5BAE38]"
+                      className="mt-0.5 accent-[#1F6332]"
                     />
                     <span>
                       Autorizo a Andes GreenTech SpA a contactarme para responder mi consulta (Ley 21.719).
@@ -292,7 +292,7 @@ export default function RequestCallbackButton({
                   </label>
 
                   {errorMsg && (
-                    <p role="alert" className="text-xs font-bold text-[#b3261e]">
+                    <p role="alert" className="text-xs font-semibold text-[#b3261e]">
                       {errorMsg}
                     </p>
                   )}
@@ -300,7 +300,7 @@ export default function RequestCallbackButton({
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full min-h-12 btn-brand-gradient disabled:opacity-60 text-white font-bold text-xs uppercase tracking-[0.08em] rounded cursor-pointer"
+                    className="w-full min-h-12 btn-brand-gradient disabled:opacity-60 text-white font-semibold text-sm rounded-md cursor-pointer"
                   >
                     {submitting ? "Enviando solicitud..." : "Solicitar que me contacten"}
                   </button>

@@ -146,7 +146,7 @@ export default function Modal({ isOpen, onClose, data }) {
       ref={dialogRef}
       {...{ closedby: "any" }}
       aria-labelledby={titleId}
-      className={`hydra-dialog bg-[#E8F3F8] border-2 border-[#58A646] rounded-sm w-[calc(100%-2rem)] p-5 sm:p-7 text-[#2C5E4F] shadow-xl ${
+      className={`hydra-dialog bg-white border border-[#DDE5DF] rounded-lg w-[calc(100%-2rem)] p-5 sm:p-7 text-[#111F17] shadow-2xl ${
         data?.pdfPreview || data?.videoUrl ? "max-w-4xl" : "max-w-lg"
       }`}
     >
@@ -156,28 +156,28 @@ export default function Modal({ isOpen, onClose, data }) {
             type="button"
             autoFocus
             onClick={() => requestAnimatedClose(dialogRef.current)}
-            className="absolute top-4 right-4 min-w-11 min-h-9 px-3 rounded-sm bg-[#154726] text-white flex items-center justify-center hover:bg-[#58A646] transition-colors cursor-pointer"
+            className="absolute top-4 right-4 min-w-11 min-h-9 px-3 rounded-md bg-[#F4F8F5] hover:bg-[#EAF4EC] border border-[#DDE5DF] text-[#2F742C] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Cerrar ventana"
           >
             <span className="text-xs font-semibold">Cerrar</span>
           </button>
 
           {data.badge && (
-            <div className="inline-flex items-center gap-1.5 bg-[#D4A843] text-[#154726] text-xs font-extrabold uppercase px-3 py-1 rounded-sm mb-3">
+            <div className="inline-flex items-center gap-1.5 bg-[#EAF4EC] text-[#1F6332] border border-[#C6DEC9] text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-md mb-3">
               <span>{data.badge}</span>
             </div>
           )}
 
-          <h1
+          <h2
             id={titleId}
-            className="text-xl sm:text-2xl font-serif font-bold text-[#154726] mb-3.5 pr-16 leading-snug"
+            className="text-xl sm:text-2xl font-display font-bold text-[#2F742C] mb-4 pr-20 leading-snug"
           >
             {data.title}
-          </h1>
+          </h2>
 
-          <div className="text-xs sm:text-sm leading-relaxed space-y-3 bg-white/95 p-4 sm:p-5 rounded-sm border border-[#8AB8C9]/40 mb-5 max-h-[70vh] overflow-y-auto">
+          <div className="text-sm leading-relaxed space-y-3 bg-[#F7F9F7] p-4 sm:p-5 rounded-lg border border-[#E4ECE6] mb-5 max-h-[70vh] overflow-y-auto text-[#34443A]">
             {data.videoUrl && (
-              <div className="rounded-sm overflow-hidden bg-[#154726] aspect-video mb-3">
+              <div className="rounded-md overflow-hidden bg-[#286426] aspect-video mb-3">
                 <video
                   src={data.videoUrl}
                   controls
@@ -192,18 +192,18 @@ export default function Modal({ isOpen, onClose, data }) {
 
             {data.pdfPreview && data.pdfUrl && (
               <div className="space-y-2.5">
-                <div className="hidden sm:block rounded-sm overflow-hidden border border-[#8AB8C9]/50 bg-white h-[58vh]">
+                <div className="hidden sm:block rounded-md overflow-hidden border border-[#DDE5DF] bg-white h-[58vh]">
                   <iframe
                     src={data.pdfUrl}
                     title={data.title}
                     className="w-full h-full border-0"
                   />
                 </div>
-                <div className="sm:hidden p-4 rounded-sm bg-[#E8F3F8]/70 border border-[#8AB8C9]/40 text-center space-y-2">
-                  <p className="text-xs font-semibold text-[#154726]">
+                <div className="sm:hidden p-4 rounded-md bg-white border border-[#DDE5DF] text-center space-y-2">
+                  <p className="text-sm font-semibold text-[#2F742C]">
                     Vista previa embebida optimizada para escritorio.
                   </p>
-                  <p className="text-xs text-[#2C5E4F]">
+                  <p className="text-xs text-[#425247]">
                     Abre o descarga el PDF oficial directamente en tu dispositivo móvil con el botón inferior.
                   </p>
                 </div>
@@ -213,7 +213,7 @@ export default function Modal({ isOpen, onClose, data }) {
             {data.sections?.map((section, idx) => (
               <p key={idx}>
                 {section.label && (
-                  <strong className="text-[#154726]">{section.label}: </strong>
+                  <strong className="text-[#111F17]">{section.label}: </strong>
                 )}
                 {section.text}
               </p>
@@ -224,14 +224,14 @@ export default function Modal({ isOpen, onClose, data }) {
                 {data.phases.map((phase) => (
                   <div
                     key={phase.title}
-                    className={`p-3 rounded-lg border ${
+                    className={`p-3.5 rounded-lg border ${
                       PHASE_TONES[phase.tone] || PHASE_TONES.green
                     }`}
                   >
-                    <strong className="text-[#154726] block text-xs font-bold mb-0.5">
+                    <strong className="text-[#2F742C] block text-xs font-bold mb-0.5">
                       {phase.title}
                     </strong>
-                    <span className="text-[#2C5E4F] text-xs leading-relaxed">
+                    <span className="text-[#34443A] text-xs sm:text-sm leading-relaxed">
                       {phase.text}
                     </span>
                   </div>
@@ -240,14 +240,14 @@ export default function Modal({ isOpen, onClose, data }) {
             )}
           </div>
 
-          <div className="flex flex-wrap justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2.5">
             {data.pdfUrl && (
               <a
                 href={data.pdfUrl}
                 download
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-[#D4A843] hover:bg-[#C89D3C] text-[#154726] text-xs sm:text-sm font-extrabold px-5 py-2.5 min-h-11 rounded-sm transition-colors inline-flex items-center justify-center"
+                className="btn-brand-gradient text-white text-sm font-semibold px-5 py-2.5 min-h-11 rounded-md shadow-xs inline-flex items-center justify-center"
               >
                 Descargar PDF oficial
               </a>
@@ -255,9 +255,9 @@ export default function Modal({ isOpen, onClose, data }) {
             <button
               type="button"
               onClick={() => requestAnimatedClose(dialogRef.current)}
-              className="bg-[#154726] text-white text-xs sm:text-sm font-bold px-6 py-2.5 min-h-11 rounded-sm hover:bg-[#1e5c33] transition-colors cursor-pointer"
+              className="border border-[#CBD6CE] hover:border-[#1F6332] bg-white text-[#2F742C] text-sm font-semibold px-5 py-2.5 min-h-11 rounded-md hover:bg-[#F4F8F5] transition-colors cursor-pointer"
             >
-              Cerrar vista previa
+              Cerrar
             </button>
           </div>
         </div>

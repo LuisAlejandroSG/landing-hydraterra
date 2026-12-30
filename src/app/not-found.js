@@ -10,30 +10,30 @@ export const metadata = {
 export default function NotFound() {
   return (
     <main className="py-24 sm:py-32 px-4 sm:px-6 max-w-2xl mx-auto text-center space-y-6">
-      <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3B7D20]">
+      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1F6332]">
         Error 404
       </p>
       <h1
         id="contenido-principal"
         tabIndex={-1}
-        className="font-display text-3xl sm:text-5xl font-extrabold text-[#181D1A] focus:outline-none"
+        className="font-display text-3xl sm:text-5xl font-bold text-[#2F742C] focus:outline-none"
       >
         Página no encontrada
       </h1>
-      <p className="text-sm sm:text-base text-neutral-600 leading-relaxed">
+      <p className="text-base text-[#425247] leading-relaxed prose-measure mx-auto">
         El enlace que visitaste no está disponible o cambió de dirección. Puedes
         volver al inicio o explorar HydraTerra®.
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
         <Link
           href="/"
-          className="inline-flex items-center justify-center bg-[#181D1A] hover:bg-[#5BAE38] text-white font-bold text-xs uppercase tracking-[0.06em] px-6 py-3 min-h-11 rounded transition-colors"
+          className="inline-flex items-center justify-center btn-brand-gradient text-white font-semibold text-sm px-6 py-3 min-h-11 rounded-md shadow-xs"
         >
           Volver al inicio
         </Link>
         <Link
           href="/hydraterra"
-          className="inline-flex items-center gap-2 border-[1.5px] border-[#5BAE38] text-[#3B7D20] hover:bg-[#5BAE38] hover:text-white font-bold text-xs uppercase tracking-[0.06em] px-6 py-3 min-h-11 rounded transition-colors"
+          className="inline-flex items-center gap-2 border border-[#1F6332] text-[#1F6332] hover:bg-[#EAF4EC] hover:text-[#2F742C] font-semibold text-sm px-6 py-3 min-h-11 rounded-md transition-colors"
         >
           <span>Conocer HydraTerra®</span>
           <IconArrowRight className="w-4 h-4" />

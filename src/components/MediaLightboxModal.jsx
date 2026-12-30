@@ -175,22 +175,22 @@ export default function MediaLightboxModal({
       closedby="any"
       aria-labelledby={titleId}
       onClose={handleClose}
-      className="m-auto w-[calc(100vw-1rem)] sm:w-[calc(100vw-3rem)] max-w-6xl max-h-[94vh] rounded-md bg-[#0F2C19] text-white p-0 border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.6)] backdrop:bg-[#0A1D11]/85 backdrop:backdrop-blur-md overflow-hidden"
+      className="m-auto w-[calc(100vw-1rem)] sm:w-[calc(100vw-3rem)] max-w-6xl max-h-[94vh] rounded-lg bg-[#286426] text-white p-0 border border-white/15 shadow-[0_32px_90px_rgba(0,0,0,0.6)] backdrop:bg-[#081910]/85 backdrop:backdrop-blur-md overflow-hidden"
     >
       {item && (
         <div className="flex flex-col max-h-[94vh]">
           {/* Top Bar */}
-          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/12 bg-[#154726]/90">
+          <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-white/12 bg-[#2F742C]">
             <div className="min-w-0 flex items-center gap-3">
-              <span className="shrink-0 bg-[#DDA83F] text-[#154726] text-[11px] font-extrabold uppercase tracking-wider px-3 py-1 rounded">
+              <span className="shrink-0 bg-[#EAF4EC] text-[#2F742C] text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-md">
                 {item.badge}
               </span>
-              <h1
+              <h2
                 id={titleId}
-                className="font-sans text-sm sm:text-base font-extrabold text-white truncate"
+                className="font-display text-sm sm:text-base font-bold text-white truncate"
               >
                 {item.title}
-              </h1>
+              </h2>
             </div>
 
             <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
@@ -377,7 +377,7 @@ export default function MediaLightboxModal({
           )}
 
           {/* Footer Caption + Filmstrip */}
-          <div className="px-4 sm:px-6 py-3.5 bg-[#154726] border-t border-white/12 space-y-3">
+          <div className="px-4 sm:px-6 py-3.5 bg-[#2F742C] border-t border-white/12 space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <p className="text-xs sm:text-sm text-white/90 leading-relaxed max-w-3xl">
                 {item.caption}

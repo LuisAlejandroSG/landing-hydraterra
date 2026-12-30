@@ -151,11 +151,11 @@ export default function Navbar() {
         isWide ? "is-wide" : ""
       } ${
         isScrolled
-          ? "bg-white/97 backdrop-blur-md border-b border-neutral-200 shadow-[0_4px_18px_rgba(22,59,107,0.08)]"
-          : "bg-white border-b border-neutral-200/90"
+          ? "bg-white/97 backdrop-blur-md border-b border-[#DDE5DF] shadow-[0_4px_18px_rgba(18,53,36,0.07)]"
+          : "bg-white border-b border-[#E5ECE7]"
       }`}
     >
-      <div className="h-[3px] w-full brand-gradient-bar" aria-hidden="true" />
+      <div className="h-[2px] w-full brand-gradient-bar" aria-hidden="true" />
       <div
         ref={innerRef}
         className="header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4"
@@ -176,7 +176,7 @@ export default function Navbar() {
         <nav aria-label="Principal" className="site-nav flex items-center">
           <button
             type="button"
-            className="menu-button inline-flex items-center gap-2 min-h-9 px-3 py-1.5 rounded border border-neutral-300 bg-white text-neutral-900 font-semibold text-xs uppercase tracking-[0.06em] hover:bg-neutral-50 transition-colors cursor-pointer"
+            className="menu-button inline-flex items-center gap-2 min-h-10 px-3.5 py-2 rounded-md border border-[#CFD9D2] bg-white text-[#111F17] font-semibold text-sm hover:bg-[#F4F8F5] transition-colors cursor-pointer"
             popoverTarget={menuId}
             popoverTargetAction="toggle"
             aria-controls={menuId}
@@ -202,27 +202,9 @@ export default function Navbar() {
                       href={link.href}
                       aria-current={isCurrent ? "page" : undefined}
                       onClick={handleCloseMenu}
-                      className="inline-flex items-center justify-center btn-brand-gradient text-white font-bold text-[11.5px] uppercase tracking-[0.07em] px-4 py-1.5 min-h-9 rounded shadow-xs"
+                      className="inline-flex items-center justify-center btn-brand-gradient text-white font-semibold text-sm px-4.5 py-2 min-h-10 rounded-md shadow-xs"
                     >
                       <span>{link.name}</span>
-                    </Link>
-                  </li>
-                );
-              }
-              if (link.highlight) {
-                return (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      aria-current={isCurrent ? "page" : undefined}
-                      onClick={handleCloseMenu}
-                      className={`inline-flex items-center justify-center px-3.5 py-1.5 min-h-9 rounded text-[11.5px] uppercase tracking-[0.07em] font-bold transition-colors border ${
-                        isCurrent
-                          ? "border-[#5BAE38] text-[#2F6B18] bg-[#ECF5E8]"
-                          : "border-[#5BAE38] text-[#2F6B18] bg-transparent hover:bg-[#5BAE38] hover:text-white"
-                      }`}
-                    >
-                      <span>{link.name}®</span>
                     </Link>
                   </li>
                 );
@@ -233,13 +215,15 @@ export default function Navbar() {
                     href={link.href}
                     aria-current={isCurrent ? "page" : undefined}
                     onClick={handleCloseMenu}
-                    className={`relative inline-flex items-center px-3 py-2 text-[11.5px] uppercase tracking-[0.07em] transition-colors rounded ${
+                    className={`relative inline-flex items-center px-3 py-2 text-sm transition-colors rounded-md ${
                       isCurrent
-                        ? "text-[#181D1A] font-bold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-[2px] after:bg-[#5BAE38]"
-                        : "text-neutral-600 font-semibold hover:text-[#181D1A]"
+                        ? "text-[#2F742C] font-bold after:content-[''] after:absolute after:left-3 after:right-3 after:bottom-0.5 after:h-[2px] after:bg-[#1F6332]"
+                        : link.highlight
+                        ? "text-[#1F6332] font-semibold hover:bg-[#F4F8F5] hover:text-[#2F742C]"
+                        : "text-[#425247] font-medium hover:text-[#111F17] hover:bg-[#F7F9F7]"
                     }`}
                   >
-                    <span>{link.name}</span>
+                    <span>{link.highlight ? `${link.name}®` : link.name}</span>
                   </Link>
                 </li>
               );
@@ -247,6 +231,11 @@ export default function Navbar() {
           </ul>
         </nav>
       </div>
+      {/* Native CSS Scroll-Driven Reading Progress Indicator */}
+      <div
+        aria-hidden="true"
+        className="scroll-progress-bar absolute inset-x-0 bottom-0 h-[2.5px] brand-gradient-bar"
+      />
     </header>
   );
 }

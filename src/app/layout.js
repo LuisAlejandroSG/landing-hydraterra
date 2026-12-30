@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ChatAssistantWidget from "@/components/ChatAssistantWidget";
+import InteractiveFeedbackLayer from "@/components/InteractiveFeedbackLayer";
 import MotionProvider from "@/components/MotionProvider";
 import AnalyticsScripts from "@/components/AnalyticsScripts";
 import { companyInfo } from "@/data/landingData";
@@ -25,7 +26,7 @@ const bodyFont = Inter({
 export const viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#154726",
+  themeColor: "#2F742C",
   colorScheme: "light",
 };
 
@@ -204,14 +205,14 @@ const siteGraphJsonLd = {
 export default function RootLayout({ children }) {
   return (
     <html lang="es" className={`${displayFont.variable} ${bodyFont.variable}`}>
-      <body className="antialiased selection:bg-[#5BAE38] selection:text-white bg-white text-[#141815] overflow-x-clip font-sans">
+      <body className="antialiased selection:bg-[#1F6332] selection:text-white bg-white text-[#111F17] overflow-x-clip font-sans">
         <JsonLd data={siteGraphJsonLd} />
         <MotionProvider>
-          <div className="min-h-screen flex flex-col bg-white text-[#141815] overflow-x-clip selection:bg-[#5BAE38] selection:text-white">
+          <div className="min-h-screen flex flex-col bg-white text-[#111F17] overflow-x-clip selection:bg-[#1F6332] selection:text-white">
             {/* Skip link for keyboard and assistive technology users */}
             <a
               href="#contenido-principal"
-              className="visually-hidden fixed top-3 left-3 z-[100] bg-[#5BAE38] text-white font-bold text-sm px-4 py-2.5 rounded-sm shadow-md"
+              className="visually-hidden fixed top-3 left-3 z-[100] bg-[#2F742C] text-white font-semibold text-sm px-4 py-2.5 rounded-md shadow-md"
             >
               Saltar al contenido principal
             </a>
@@ -222,6 +223,7 @@ export default function RootLayout({ children }) {
 
             <Footer />
             <ChatAssistantWidget />
+            <InteractiveFeedbackLayer />
           </div>
         </MotionProvider>
         <AnalyticsScripts />

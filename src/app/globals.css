@@ -1,18 +1,35 @@
 @import "tailwindcss";
 
 @theme {
+  --color-andes-forest-950: #286426;
+  --color-andes-forest-900: #2F742C;
+  --color-andes-forest-800: #256D3E;
+  --color-andes-forest-700: #2B7A3F;
+  --color-andes-green-700: #236B36;
+  --color-andes-green-600: #348536;
+  --color-andes-green-500: #4BA338;
+  --color-andes-green-100: #EAF4EC;
+  --color-andes-green-50: #F4F8F5;
+  --color-andes-ink-900: #14241A;
+  --color-andes-ink-700: #34443A;
+  --color-andes-ink-500: #54655A;
+  --color-andes-surface: #F7F9F7;
+  --color-andes-border: #DDE5DF;
+  --color-andes-blue-700: #165B8C;
+  --color-andes-blue-500: #3FA9D6;
+
   --color-hydra-bg: #FFFFFF;
-  --color-hydra-surface: #F7F8F7;
-  --color-hydra-green: #2E7D32;
-  --color-hydra-greenDark: #1F5B23;
-  --color-hydra-forest: #154726;
-  --color-hydra-forestLight: #1e5c33;
+  --color-hydra-surface: #F7F9F7;
+  --color-hydra-green: #348536;
+  --color-hydra-greenDark: #2F742C;
+  --color-hydra-forest: #2F742C;
+  --color-hydra-forestLight: #256D3E;
   --color-hydra-blue: #3FA9D6;
-  --color-hydra-blueDeep: #0B4F8A;
+  --color-hydra-blueDeep: #165B8C;
   --color-hydra-gold: #C89B3C;
   --color-hydra-goldDark: #B28529;
-  --color-hydra-tealText: #4B5550;
-  --color-hydra-borderLight: #E4E7E5;
+  --color-hydra-tealText: #425247;
+  --color-hydra-borderLight: #DDE5DF;
   --color-hydra-peach: #F4A261;
 
   --font-serif: var(--font-display-sans), 'Plus Jakarta Sans', system-ui, sans-serif;
@@ -22,6 +39,7 @@
 
 @layer base {
   html {
+    font-size: 16px;
     @media (prefers-reduced-motion: no-preference) {
       scroll-behavior: smooth;
     }
@@ -30,7 +48,9 @@
   body {
     background-color: #FFFFFF;
     font-family: var(--font-sans);
-    color: #111814;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #111F17;
     overflow-x: clip;
   }
 
@@ -40,7 +60,12 @@
   .font-display {
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
+  }
+
+  h1,
+  h2 {
+    line-height: 1.14;
   }
 
   h3,
@@ -48,6 +73,7 @@
   h5,
   h6 {
     font-family: var(--font-sans);
+    line-height: 1.28;
   }
 
   h1,
@@ -65,9 +91,14 @@
   }
 
   :where(a:any-link, button, input, textarea, select, [tabindex]):focus-visible {
-    outline: 3px solid #5BAE38;
+    outline: 3px solid #1F6332;
     outline-offset: 2px;
   }
+}
+
+/* Comfortable reading measure (~65ch) */
+.prose-measure {
+  max-width: 65ch;
 }
 
 /* Visually hidden utility (keeps content in the accessibility tree; reveals on focus for skip links) */
@@ -106,6 +137,70 @@
 
 .carousel-slide {
   scroll-snap-align: start;
+}
+
+/* Sector Solutions Looping Carousel (modern-web-guidance `carousel`) */
+.sector-carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  touch-action: manipulation;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+.sector-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+.sector-carousel-slide {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+/* Continuous looping via CSS `order` parking on first/last slide only */
+.sector-carousel-track > :first-child {
+  order: clamp(0, var(--current) - (var(--children-count, sibling-count()) - 3), 1);
+}
+
+.sector-carousel-track > :last-child {
+  order: calc(-1 * clamp(0, 2 - var(--current), 1));
+}
+
+.sector-carousel-marker {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 6px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.sector-carousel-marker-dot {
+  display: block;
+  height: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background-color: #C3D4C6;
+  transition: width 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease-out;
+}
+
+.sector-carousel-marker:hover .sector-carousel-marker-dot {
+  background-color: #5C9863;
+}
+
+.sector-carousel-marker[aria-current="true"] .sector-carousel-marker-dot {
+  width: 28px;
+  background-color: #2F742C;
 }
 
 /* Native Modal <dialog> top-layer animation & background scroll containment */
@@ -600,7 +695,7 @@ dialog::backdrop {
 
 .hydra-faq-item[open] .hydra-faq-plus {
   transform: rotate(45deg);
-  background-color: #5BAE38;
+  background-color: #1F6332;
   color: #ffffff;
 }
 
@@ -666,78 +761,323 @@ dialog::backdrop {
 
 /* ==========================================================================
    Native CSS Scroll-Driven Progressive Fade Reveal (modern-web-guidance)
-   Compositor-only (opacity + transform), gated by @supports + reduced-motion.
+   Compositor-only (opacity + translate), gated by @supports.
+   - Base / reduced-motion: smooth pure-opacity fade on scroll (vestibular-safe).
+   - Full motion (no-preference): opacity + upward/lateral glide with cascade.
    ========================================================================== */
-@keyframes scroll-reveal-up {
+@keyframes scroll-fade-only {
   from {
-    opacity: 0;
-    transform: translate3d(0, 26px, 0);
+    opacity: 0.06;
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes scroll-reveal-up {
+  from {
+    opacity: 0;
+    translate: 0 34px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
   }
 }
 
 @keyframes scroll-reveal-left {
   from {
     opacity: 0;
-    transform: translate3d(-20px, 0, 0);
+    translate: -28px 0;
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    translate: 0 0;
   }
 }
 
 @keyframes scroll-reveal-right {
   from {
     opacity: 0;
-    transform: translate3d(20px, 0, 0);
+    translate: 28px 0;
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    translate: 0 0;
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+@keyframes scroll-progress-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.scroll-progress-bar {
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress-bar {
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@supports ((animation-timeline: view()) and (animation-range: entry)) {
+  .scroll-fade-up,
+  .scroll-fade-left,
+  .scroll-fade-right,
+  .scroll-fade-stagger {
+    animation: scroll-fade-only linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% cover 18%;
+  }
+
+  /* Horizontal cascade only on multi-column viewports; never leaves stacked mobile cards faded */
+  @media (min-width: 768px) {
+    .scroll-stagger-grid > .scroll-fade-stagger:nth-child(2) {
+      animation-range: entry 2% cover 21%;
+    }
+
+    .scroll-stagger-grid > .scroll-fade-stagger:nth-child(3) {
+      animation-range: entry 4% cover 24%;
+    }
+
+    .scroll-stagger-grid > .scroll-fade-stagger:nth-child(4) {
+      animation-range: entry 6% cover 27%;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
     .scroll-fade-up {
-      animation: scroll-reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 36%;
+      animation-name: scroll-reveal-up;
     }
 
     .scroll-fade-left {
-      animation: scroll-reveal-left linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 36%;
+      animation-name: scroll-reveal-left;
     }
 
     .scroll-fade-right {
-      animation: scroll-reveal-right linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 36%;
+      animation-name: scroll-reveal-right;
     }
 
     .scroll-fade-stagger {
-      animation: scroll-reveal-up linear both;
-      animation-timeline: view();
-      animation-range: entry 4% entry 42%;
+      animation-name: scroll-reveal-up;
     }
   }
 }
 
 /* ==========================================================================
+   Tactile Hover, Focus & Click/Tap Zoom Microinteraction System
+   Works on mouse hover, keyboard focus-within, AND click/tap ([data-zoomed="true"]).
+   Compositor-only scale/transform with gentler curve under prefers-reduced-motion.
+   ========================================================================== */
+@layer components {
+  .interactive-card-dark {
+    background-color: #2F742C;
+  }
+}
+
+.interactive-card,
+.interactive-card-dark {
+  cursor: pointer;
+  transition:
+    scale 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease-out,
+    border-color 200ms ease-out,
+    background-color 200ms ease-out;
+}
+
+.interactive-callout,
+.interactive-callout-dark {
+  cursor: pointer;
+  transition:
+    scale 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease-out,
+    border-color 180ms ease-out,
+    background-color 180ms ease-out;
+}
+
+.interactive-media {
+  cursor: pointer;
+  transition:
+    scale 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease-out,
+    border-color 220ms ease-out;
+}
+
+.interactive-media img {
+  transition: scale 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.interactive-row {
+  cursor: pointer;
+  transition:
+    scale 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.interactive-icon-pop {
+  transition:
+    scale 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease-out,
+    color 180ms ease-out;
+}
+
+.interactive-card:hover,
+.interactive-card:focus-within,
+.interactive-card[data-zoomed="true"] {
+  scale: 1.032;
+  transform: translate3d(0, -4px, 0);
+  border-color: rgb(46 125 50 / 0.65);
+  box-shadow: 0 18px 38px rgb(25 78 44 / 0.16), 0 0 0 2px rgb(46 125 50 / 0.16);
+  position: relative;
+  z-index: 3;
+}
+
+.interactive-card:hover .interactive-icon-pop,
+.interactive-card:focus-within .interactive-icon-pop,
+.interactive-card[data-zoomed="true"] .interactive-icon-pop {
+  scale: 1.12;
+}
+
+.interactive-card-dark:hover,
+.interactive-card-dark:focus-within,
+.interactive-card-dark[data-zoomed="true"] {
+  scale: 1.025;
+  transform: translate3d(0, -4px, 0);
+  border-color: rgb(183 242 158 / 0.65);
+  box-shadow: 0 20px 44px rgb(10 42 22 / 0.34), 0 0 0 2px rgb(183 242 158 / 0.24);
+  position: relative;
+  z-index: 3;
+}
+
+.interactive-callout:hover,
+.interactive-callout:focus-within,
+.interactive-callout[data-zoomed="true"] {
+  scale: 1.028;
+  transform: translate3d(0, -2px, 0);
+  box-shadow: 0 14px 28px rgb(25 78 44 / 0.14), 0 0 0 2px rgb(46 125 50 / 0.16);
+  border-color: rgb(46 125 50 / 0.65);
+  position: relative;
+  z-index: 3;
+}
+
+.interactive-callout-dark:hover,
+.interactive-callout-dark:focus-within,
+.interactive-callout-dark[data-zoomed="true"] {
+  scale: 1.032;
+  transform: translate3d(0, -2px, 0);
+  background-color: rgb(255 255 255 / 0.16);
+  border-color: rgb(183 242 158 / 0.65);
+  box-shadow: 0 14px 28px rgb(10 42 22 / 0.28), 0 0 0 2px rgb(183 242 158 / 0.2);
+  position: relative;
+  z-index: 3;
+}
+
+.interactive-media:hover,
+.interactive-media:focus-within,
+.interactive-media[data-zoomed="true"] {
+  scale: 1.035;
+  transform: translate3d(0, -3px, 0);
+  box-shadow: 0 18px 36px rgb(25 78 44 / 0.18), 0 0 0 2px rgb(46 125 50 / 0.2);
+  border-color: rgb(46 125 50 / 0.6);
+  position: relative;
+  z-index: 3;
+}
+
+.interactive-media:hover img,
+.interactive-media:focus-within img,
+.interactive-media[data-zoomed="true"] img {
+  scale: 1.07;
+}
+
+.interactive-row:hover,
+.interactive-row[data-zoomed="true"] {
+  scale: 1.015;
+  background-color: #EDF6EE;
+  box-shadow: 0 4px 14px rgb(25 78 44 / 0.08);
+  position: relative;
+  z-index: 2;
+}
+
+/* Tactile button & interactive CTA response (<100ms active press) */
+:where(a.btn-brand-gradient, button.btn-brand-gradient):hover:not(:disabled) {
+  scale: 1.03;
+  transform: translate3d(0, -1.5px, 0);
+  box-shadow: 0 10px 26px rgb(22 94 150 / 0.3);
+}
+
+:where(a.btn-brand-gradient, button.btn-brand-gradient):active:not(:disabled),
+:where(button):active:not(:disabled),
+.interactive-card:active,
+.interactive-media:active,
+.interactive-callout:active {
+  scale: 0.98;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card,
+  .interactive-card-dark,
+  .interactive-callout,
+  .interactive-callout-dark,
+  .interactive-media,
+  .interactive-media img,
+  .interactive-row {
+    transition-duration: 160ms;
+  }
+
+  .interactive-card:hover,
+  .interactive-card:focus-within,
+  .interactive-card[data-zoomed="true"],
+  .interactive-card-dark:hover,
+  .interactive-card-dark:focus-within,
+  .interactive-card-dark[data-zoomed="true"],
+  .interactive-callout:hover,
+  .interactive-callout:focus-within,
+  .interactive-callout[data-zoomed="true"],
+  .interactive-callout-dark:hover,
+  .interactive-callout-dark:focus-within,
+  .interactive-callout-dark[data-zoomed="true"],
+  .interactive-media:hover,
+  .interactive-media:focus-within,
+  .interactive-media[data-zoomed="true"] {
+    transform: none;
+    scale: 1.022;
+  }
+
+  .interactive-media:hover img,
+  .interactive-media:focus-within img,
+  .interactive-media[data-zoomed="true"] img {
+    scale: 1.04;
+  }
+}
+
+/* ==========================================================================
    Gradiente corporativo Andes GreenTech (extraído directamente del logo)
-   Predominio verde hoja (#5BAE38 / #3E9639) con acento azul Andes (#165B8C)
+   Verde hoja vibrante (#4CA638 / #318B3E) hacia azul Andes (#165E96)
    ========================================================================== */
 .btn-brand-gradient {
-  background-image: linear-gradient(115deg, #5BAE38 0%, #3E9639 48%, #217D5C 78%, #165B8C 100%);
-  background-size: 120% 100%;
+  background-image: linear-gradient(115deg, #4CA638 0%, #318B3E 48%, #1E776B 76%, #165E96 100%);
+  background-size: 125% 100%;
   background-position: 0% 50%;
-  transition: background-position 0.3s ease, filter 0.2s ease, box-shadow 0.2s ease;
+  text-shadow: 0 1px 2px rgba(14, 48, 24, 0.22);
+  transition:
+    background-position 0.28s ease,
+    filter 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.14s ease-out;
 }
 
 .btn-brand-gradient:hover:not(:disabled) {
@@ -745,8 +1085,12 @@ dialog::backdrop {
   filter: brightness(1.04);
 }
 
+.btn-brand-gradient:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
 .brand-gradient-bar {
-  background-image: linear-gradient(90deg, #5BAE38 0%, #4BA13A 62%, #1667A6 88%, #163B6B 100%);
+  background-image: linear-gradient(90deg, #4CA638 0%, #348536 58%, #1667A6 100%);
 }
 
 /* ==========================================================================

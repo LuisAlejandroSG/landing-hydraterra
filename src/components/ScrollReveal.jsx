@@ -3,12 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * ScrollReveal — Aparición progresiva (fade-in) al hacer scroll.
+ * ScrollReveal — Aparición progresiva (fade + suave escala) al hacer scroll.
  *
  * - En navegadores modernos usa CSS Scroll-Driven Animations nativo
- *   (`animation-timeline: view()` + `animation-range: entry 0% entry 36%`)
- *   para que los elementos aparezcan gradualmente en el hilo compositor
- *   al ritmo del scroll del usuario.
+ *   (`animation-timeline: view(block)` + `animation-range: entry 0% cover 30%`)
+ *   en el hilo compositor, con cascada por hijo dentro de `ScrollStaggerGrid`.
  * - En navegadores sin soporte completo cae a un fallback suave con
  *   IntersectionObserver, respetando siempre `prefers-reduced-motion`.
  */
@@ -16,7 +15,7 @@ export function ScrollReveal({
   children,
   className = "",
   delay = 0,
-  y = 22,
+  y = 28,
   direction = "up",
 }) {
   const ref = useRef(null);
@@ -36,11 +35,7 @@ export function ScrollReveal({
       return undefined;
     }
 
-    // Respetar preferencia de movimiento reducido
-    if (
-      typeof IntersectionObserver === "undefined" ||
-      !window.matchMedia("(prefers-reduced-motion: no-preference)").matches
-    ) {
+    if (typeof IntersectionObserver === "undefined") {
       return undefined;
     }
 
@@ -49,7 +44,12 @@ export function ScrollReveal({
       return undefined;
     }
 
-    const hideRaf = window.requestAnimationFrame(() => setFallbackState("hidden"));
+    const reduceMotion = !window.matchMedia(
+      "(prefers-reduced-motion: no-preference)"
+    ).matches;
+    const hideRaf = window.requestAnimationFrame(() =>
+      setFallbackState(reduceMotion ? "hidden-reduced" : "hidden")
+    );
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -58,7 +58,7 @@ export function ScrollReveal({
           observer.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "0px 0px -48px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -36px 0px" }
     );
 
     observer.observe(el);
@@ -78,23 +78,28 @@ export function ScrollReveal({
 
   const hiddenTransform =
     direction === "left"
-      ? "translate3d(-20px, 0, 0)"
+      ? "translate3d(-26px, 0, 0) scale(0.98)"
       : direction === "right"
-      ? "translate3d(20px, 0, 0)"
-      : `translate3d(0, ${y}px, 0)`;
+      ? "translate3d(26px, 0, 0) scale(0.98)"
+      : `translate3d(0, ${y}px, 0) scale(0.97)`;
 
   const fallbackStyle =
     fallbackState === "hidden"
       ? {
           opacity: 0,
           transform: hiddenTransform,
-          transition: `opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
+          transition: `opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
+        }
+      : fallbackState === "hidden-reduced"
+      ? {
+          opacity: 0.08,
+          transition: `opacity 0.4s ease-out ${delay}s`,
         }
       : fallbackState === "visible"
       ? {
           opacity: 1,
-          transform: "translate3d(0, 0, 0)",
-          transition: `opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
+          transform: "translate3d(0, 0, 0) scale(1)",
+          transition: `opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) ${delay}s`,
         }
       : undefined;
 
@@ -110,7 +115,9 @@ export function ScrollReveal({
 }
 
 export function ScrollStaggerGrid({ children, className = "" }) {
-  return <div className={className}>{children}</div>;
+  return (
+    <div className={`scroll-stagger-grid ${className}`.trim()}>{children}</div>
+  );
 }
 
 export function ScrollStaggerItem({ children, className = "", delay = 0 }) {
@@ -118,7 +125,7 @@ export function ScrollStaggerItem({ children, className = "", delay = 0 }) {
     <ScrollReveal
       className={`scroll-fade-stagger ${className}`.trim()}
       delay={delay}
-      y={20}
+      y={28}
     >
       {children}
     </ScrollReveal>

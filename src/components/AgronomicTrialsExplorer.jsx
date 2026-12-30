@@ -1,88 +1,382 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Droplets,
   CalendarClock,
   Layers,
   Trees,
   ShieldCheck,
-  Check,
-  AlertTriangle,
-  X,
+  ChevronLeft,
+  ChevronRight,
+  FileDown,
 } from "lucide-react";
-import { SproutEyebrow } from "@/components/FloatingCutout";
+import { claimsCopy } from "@/data/landingData";
 import { ScrollReveal } from "@/components/ScrollReveal";
 
-const TRIAL_TABS = [
-  { id: "persistencia", label: "Persistencia (+13 días)", icon: CalendarClock },
-  { id: "riego50", label: "50% Menos Riego", icon: Droplets },
-  { id: "suelos", label: "Texturas de Suelo (6×)", icon: Layers },
-  { id: "viveros-cmpc", label: "Viveros & Forestal CMPC", icon: Trees },
-  { id: "ambiental", label: "ISO 20200, OECD 208 & Agua", icon: ShieldCheck },
+const SOIL_BARS = [
+  { name: "Suelo arenoso", factor: "6,0× más agua", pct: 100 },
+  { name: "Areno-francoso", factor: "3,9× más agua", pct: 65 },
+  { name: "Franco-limoso", factor: "1,2× más agua", pct: 24 },
+  { name: "Franco-arenoso", factor: "1,1× más agua", pct: 20 },
 ];
 
-const IRRIGATION_PROTOCOL = [
-  { ht: "3/Nov · Riego 1", ctrl: "3/Nov · Riego 1" },
-  { ht: "—", ctrl: "17/Nov · Riego 2" },
-  { ht: "01/Dic · Riego 2", ctrl: "01/Dic · Riego 3" },
-  { ht: "—", ctrl: "08/Dic · Riego 4" },
-  { ht: "15/Dic · Riego 3", ctrl: "15/Dic · Riego 5" },
-  { ht: "—", ctrl: "22/Dic · Riego 6" },
-  { ht: "29/Dic · Riego 4", ctrl: "29/Dic · Riego 7" },
-  { ht: "—", ctrl: "05/Ene · Riego 8" },
-];
-
-const SOIL_TEXTURES = [
-  { name: "Arenoso", factor: "6,0×", pct: 100 },
-  { name: "Areno-francoso", factor: "3,9×", pct: 65 },
-  { name: "Franco-limoso", factor: "1,2×", pct: 20 },
-  { name: "Franco-arenoso", factor: "1,1×", pct: 18 },
-];
-
-const CMPC_ROWS = [
+const TRIAL_SLIDES = [
   {
-    name: "1 · Control (sin gel)",
-    stability: "N/A (agua)",
-    clogs: "Sin obstrucción",
-    impact: "Funcionamiento normal",
-    status: "ok",
+    id: "persistencia",
+    badge: "Duración sin riego",
+    icon: CalendarClock,
+    headline: "Tus plantas aguantan 13 días más antes de marchitarse",
+    summary:
+      "Con un solo riego inicial, las plantas sin producto se marchitaron al día 9. Con HydraTerra® se mantuvieron hidratadas y sanas hasta el día 22.",
+    metrics: [
+      { value: "+13 días", label: "más sin marchitarse" },
+      { value: "+46%", label: "más agua disponible en raíz" },
+    ],
+    photo: "/media/photos/ensayo-albahaca-marchitez-dia-21.webp",
+    photoAlt:
+      "Comparación al día 21 sin riego: albahaca sin gel marchita frente a albahaca viva con HydraTerra",
+    caption: "Día 21 después de un único riego (ensayo en albahaca).",
   },
   {
-    name: "2 · Polímero sintético 1",
-    stability: "Grumos tras reposo",
-    clogs: "Obstrucción de tuberías",
-    impact: "Tiempo perdido en limpieza",
-    status: "warn",
+    id: "riego50",
+    badge: "Ahorro de riego",
+    icon: Droplets,
+    headline: "El mismo crecimiento regando la mitad de veces",
+    summary:
+      "Al regar cada 15 días con HydraTerra® (4 riegos) se logró el mismo tamaño y vigor que regando todas las semanas sin producto (8 riegos).",
+    metrics: [
+      { value: "50% menos", label: "frecuencia de riego" },
+      { value: "4 vs. 8", label: "riegos en igual período" },
+    ],
+    photo: "/media/photos/ensayo-albahaca-50-menos-riego.webp",
+    photoAlt:
+      "Plantas de albahaca vigorosas con 50% menos frecuencia de riego usando HydraTerra",
+    caption: "Igual desarrollo vegetativo con la mitad de agua aplicada.",
   },
   {
-    name: "3 · HydraTerra®",
-    stability: "Estable y homogéneo",
-    clogs: "Sin obstrucción",
-    impact: "Excelente rendimiento sin pérdidas",
-    status: "ok",
-    highlight: true,
+    id: "suelos",
+    badge: "Suelos difíciles",
+    icon: Layers,
+    headline: "Hasta 6 veces más agua útil en suelos arenosos",
+    summary:
+      "En suelos livianos o arenosos donde el agua se escapa rápido, HydraTerra® retiene la humedad junto a las raíces donde la planta sí la aprovecha.",
+    metrics: [
+      { value: "Hasta 6×", label: "más agua en suelo arenoso" },
+      { value: "3,9×", label: "en suelo areno-francoso" },
+    ],
+    bars: SOIL_BARS,
+    caption: "Evaluado en 4 suelos de la Región de Ñuble (dosis 7 g/L).",
   },
   {
-    name: "4 · HydraTerra® BioShield®",
-    stability: "Estable y homogéneo",
-    clogs: "Sin obstrucción",
-    impact: "Excelente rendimiento sin pérdidas",
-    status: "ok",
-    highlight: true,
+    id: "viveros-cmpc",
+    badge: "Campo real y viveros",
+    icon: Trees,
+    headline: "Probado en 7,8 hectáreas forestales sin tapar maquinaria",
+    summary:
+      "En plantación mecanizada de Pino radiata (CMPC), HydraTerra® y BioShield fluyeron sin grumos ni detenciones. En almácigos de vivero retuvieron +31,9% más agua.",
+    metrics: [
+      { value: ">98%", label: "sobrevivencia en campo" },
+      { value: "0", label: "obstrucciones en maquinaria" },
+    ],
+    photo: "/media/photos/campo-plantador-mecanizado-forestal.webp",
+    photoAlt:
+      "Plantación forestal mecanizada CMPC en 7,8 hectáreas con HydraTerra",
+    caption: "Recomendado por Gerencia I+D Forestal CMPC para campaña 2026/2027.",
   },
   {
-    name: "5 · Polímero sintético 2",
-    stability: "Alta viscosidad y grumos",
-    clogs: "Obstrucción recurrente",
-    impact: "Prueba finalizada antes de tiempo",
-    status: "fail",
+    id: "ambiental",
+    badge: "Seguro y vegetal · UdeC",
+    icon: ShieldCheck,
+    headline: "Sin microplásticos y sin dañar tus plantas ni el agua",
+    summary:
+      "Libre de acrilatos derivados del petróleo. Evaluado en la UDT–Universidad de Concepción con germinación normal (97–98%) y probado en aguas de 4 cuencas de Chile.",
+    metrics: [
+      { value: "100%", label: "desintegración en compostaje" },
+      { value: "97–98%", label: "germinación sin toxicidad" },
+    ],
+    photo: "/media/photos/lab-comparativa-seco-vs-gel.webp",
+    photoAlt:
+      "Comparación en laboratorio entre gránulos vegetales secos e hidrogel HydraTerra",
+    caption: `${claimsCopy.standardsShort}.`,
+    footnote: `${claimsCopy.iso20200Scope} ${claimsCopy.oecd208Scope}`,
   },
 ];
 
 export default function AgronomicTrialsExplorer() {
-  const [activeTab, setActiveTab] = useState("persistencia");
+  const trackRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [statusText, setStatusText] = useState("");
+
+  const currentIdxRef = useRef(0);
+  const settledIdxRef = useRef(0);
+  const pendingTargetRef = useRef(null);
+  const pendingScrollPosRef = useRef(null);
+  const queuedDirectionRef = useRef(null);
+  const isCompensatingRef = useRef(false);
+  const hasInteractedRef = useRef(false);
+  const rafIdRef = useRef(null);
+  const fallbackTimerRef = useRef(null);
+
+  const count = TRIAL_SLIDES.length;
+
+  const getSlideElements = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return [];
+    return Array.from(track.children);
+  }, []);
+
+  const getVisualOrderedSlides = useCallback(() => {
+    return getSlideElements()
+      .map((el, domIndex) => ({ el, domIndex, offsetLeft: el.offsetLeft }))
+      .sort((a, b) => a.offsetLeft - b.offsetLeft);
+  }, [getSlideElements]);
+
+  const getNearestDomIndex = useCallback(() => {
+    const track = trackRef.current;
+    if (!track) return 0;
+    const slides = getSlideElements();
+    if (!slides.length) return 0;
+
+    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    let bestIdx = 0;
+    let bestDist = Infinity;
+
+    slides.forEach((el, idx) => {
+      const center = el.offsetLeft + el.offsetWidth / 2;
+      const dist = Math.abs(center - trackCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIdx = idx;
+      }
+    });
+
+    return bestIdx;
+  }, [getSlideElements]);
+
+  const applyParking = useCallback(
+    (targetIdx, { lockOverflow = true } = {}) => {
+      const track = trackRef.current;
+      if (!track || count < 3) return;
+      const slides = getSlideElements();
+      const currentSlide = slides[targetIdx];
+      if (!currentSlide) return;
+
+      const nextValue = String(targetIdx);
+      if (track.style.getPropertyValue("--current") === nextValue) return;
+
+      const beforeOffset = currentSlide.offsetLeft;
+      isCompensatingRef.current = true;
+      track.style.scrollSnapType = "none";
+      if (lockOverflow) track.style.overflowX = "hidden";
+
+      track.style.setProperty("--current", nextValue);
+
+      const delta = currentSlide.offsetLeft - beforeOffset;
+      if (delta !== 0) track.scrollLeft += delta;
+
+      track.style.scrollSnapType = "";
+
+      if (lockOverflow) {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (trackRef.current) trackRef.current.style.overflowX = "";
+            isCompensatingRef.current = false;
+          });
+        });
+      } else {
+        isCompensatingRef.current = false;
+      }
+    },
+    [count, getSlideElements]
+  );
+
+  const scrollToSlideElement = useCallback((el) => {
+    const track = trackRef.current;
+    if (!track || !el) return;
+
+    const targetScrollLeft =
+      el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2;
+    const delta = targetScrollLeft - track.scrollLeft;
+
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    track.scrollBy({
+      left: delta,
+      behavior: prefersReduced ? "instant" : "smooth",
+    });
+  }, []);
+
+  const navigateStep = useCallback(
+    (direction) => {
+      const track = trackRef.current;
+      if (!track || count < 2) return;
+
+      hasInteractedRef.current = true;
+
+      if (count >= 3 && !track.style.getPropertyValue("--current")) {
+        queuedDirectionRef.current = direction;
+        return;
+      }
+
+      const visualSlides = getVisualOrderedSlides();
+      const baseDomIdx =
+        pendingTargetRef.current != null
+          ? pendingTargetRef.current
+          : getNearestDomIndex();
+
+      const visualPos = visualSlides.findIndex(
+        (s) => s.domIndex === baseDomIdx
+      );
+      if (visualPos < 0) return;
+
+      const nextVisualPos =
+        direction === "next"
+          ? (visualPos + 1) % visualSlides.length
+          : (visualPos - 1 + visualSlides.length) % visualSlides.length;
+
+      const targetSlide = visualSlides[nextVisualPos];
+      if (!targetSlide) return;
+
+      pendingTargetRef.current = targetSlide.domIndex;
+      pendingScrollPosRef.current = Math.round(track.scrollLeft);
+      currentIdxRef.current = targetSlide.domIndex;
+      setActiveIndex(targetSlide.domIndex);
+      scrollToSlideElement(targetSlide.el);
+    },
+    [count, getNearestDomIndex, getVisualOrderedSlides, scrollToSlideElement]
+  );
+
+  const navigateToMarker = useCallback(
+    (targetDomIdx) => {
+      const track = trackRef.current;
+      if (!track || targetDomIdx === currentIdxRef.current) return;
+      const slides = getSlideElements();
+      const currentSlide = slides[currentIdxRef.current];
+      const targetSlide = slides[targetDomIdx];
+      if (!targetSlide) return;
+
+      hasInteractedRef.current = true;
+
+      if (count >= 3 && currentSlide) {
+        const beforeOffset = currentSlide.offsetLeft;
+        isCompensatingRef.current = true;
+        track.style.scrollSnapType = "none";
+        track.style.setProperty("--current", "initial");
+        const delta = currentSlide.offsetLeft - beforeOffset;
+        if (delta !== 0) track.scrollLeft += delta;
+        track.style.scrollSnapType = "";
+        isCompensatingRef.current = false;
+      }
+
+      pendingTargetRef.current = targetDomIdx;
+      pendingScrollPosRef.current = Math.round(track.scrollLeft);
+      currentIdxRef.current = targetDomIdx;
+      setActiveIndex(targetDomIdx);
+      scrollToSlideElement(targetSlide);
+    },
+    [count, getSlideElements, scrollToSlideElement]
+  );
+
+  useEffect(() => {
+    const track = trackRef.current;
+    if (!track || count === 0) return undefined;
+
+    if (
+      typeof CSS !== "undefined" &&
+      typeof CSS.supports === "function" &&
+      !CSS.supports("order: sibling-count()")
+    ) {
+      track.style.setProperty("--children-count", String(count));
+    }
+
+    if (count >= 3) {
+      applyParking(0, { lockOverflow: false });
+    }
+
+    const handleSettled = () => {
+      if (isCompensatingRef.current) return;
+
+      const currentScrollRounded = Math.round(track.scrollLeft);
+      if (
+        pendingTargetRef.current != null &&
+        pendingScrollPosRef.current != null &&
+        Math.abs(currentScrollRounded - pendingScrollPosRef.current) < 2
+      ) {
+        return;
+      }
+
+      const settledIdx = getNearestDomIndex();
+      pendingTargetRef.current = null;
+      pendingScrollPosRef.current = null;
+      currentIdxRef.current = settledIdx;
+      setActiveIndex(settledIdx);
+
+      const queuedDir = queuedDirectionRef.current;
+      queuedDirectionRef.current = null;
+
+      if (count >= 3) {
+        applyParking(settledIdx, { lockOverflow: !queuedDir });
+      }
+
+      if (hasInteractedRef.current && settledIdx !== settledIdxRef.current) {
+        settledIdxRef.current = settledIdx;
+        const slide = TRIAL_SLIDES[settledIdx];
+        if (slide) {
+          setStatusText(
+            `Resultado ${settledIdx + 1} de ${count}: ${slide.badge}`
+          );
+        }
+      }
+
+      if (queuedDir) {
+        requestAnimationFrame(() => navigateStep(queuedDir));
+      }
+    };
+
+    const supportsScrollEnd = "onscrollend" in window;
+
+    const handleScroll = () => {
+      if (isCompensatingRef.current) return;
+
+      if (pendingTargetRef.current == null) {
+        hasInteractedRef.current = true;
+        if (rafIdRef.current == null) {
+          rafIdRef.current = requestAnimationFrame(() => {
+            rafIdRef.current = null;
+            const nearest = getNearestDomIndex();
+            if (nearest !== currentIdxRef.current) {
+              currentIdxRef.current = nearest;
+              setActiveIndex(nearest);
+            }
+          });
+        }
+      }
+
+      if (!supportsScrollEnd) {
+        clearTimeout(fallbackTimerRef.current);
+        fallbackTimerRef.current = setTimeout(handleSettled, 140);
+      }
+    };
+
+    track.addEventListener("scroll", handleScroll, { passive: true });
+    if (supportsScrollEnd) {
+      track.addEventListener("scrollend", handleSettled);
+    }
+
+    return () => {
+      track.removeEventListener("scroll", handleScroll);
+      if (supportsScrollEnd) {
+        track.removeEventListener("scrollend", handleSettled);
+      }
+      if (rafIdRef.current != null) cancelAnimationFrame(rafIdRef.current);
+      clearTimeout(fallbackTimerRef.current);
+    };
+  }, [applyParking, count, getNearestDomIndex, navigateStep]);
+
+  const currentSlide = TRIAL_SLIDES[activeIndex] || TRIAL_SLIDES[0];
 
   return (
     <section
@@ -90,29 +384,31 @@ export default function AgronomicTrialsExplorer() {
       className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-white scroll-mt-18"
     >
       <span id="resultados" className="sr-only" aria-hidden="true" />
-      <div className="max-w-7xl mx-auto space-y-14">
-        {/* PART 1: PPT SLIDE 8 — "La diferencia se ve en la planta" */}
+      <div className="max-w-7xl mx-auto space-y-16">
+        {/* PART 1: VISUAL COMPARISON — "La diferencia se ve en la planta" */}
         <div className="space-y-6">
           <ScrollReveal className="space-y-2 max-w-2xl">
-            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950">
-              HydraTerra®: La diferencia se ve en la planta
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2F742C]">
+              Evidencia visual
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111F17]">
+              HydraTerra®: la diferencia se ve en la planta
             </h2>
           </ScrollReveal>
 
           <ScrollReveal delay={0.05}>
-            <div className="bg-[#F9FBF8] border border-neutral-200 rounded-md p-5 sm:p-7 space-y-5 shadow-sm">
+            <div className="bg-[#F7F9F7] border border-[#DDE5DF] rounded-xl p-5 sm:p-7 space-y-5 shadow-2xs">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                {/* Real Basil Comparison Photo (Slide 8) */}
-                <div className="lg:col-span-7 space-y-2">
+                <div className="lg:col-span-7 space-y-2.5">
                   <div className="grid grid-cols-2 gap-3 text-center">
-                    <div className="bg-neutral-500 text-white font-display font-bold text-xs sm:text-sm py-2 rounded">
+                    <div className="bg-[#54655A] text-white font-display font-semibold text-xs sm:text-sm py-2 rounded-md">
                       SIN HydraTerra®
                     </div>
-                    <div className="bg-[#5BAE38] text-white font-display font-bold text-xs sm:text-sm py-2 rounded">
+                    <div className="bg-[#2F742C] text-white font-display font-semibold text-xs sm:text-sm py-2 rounded-md">
                       CON HydraTerra®
                     </div>
                   </div>
-                  <div className="rounded-md overflow-hidden border border-neutral-200 bg-white">
+                  <div className="interactive-media rounded-lg overflow-hidden border border-[#DDE5DF] bg-white">
                     <img
                       src="/media/photos/ensayo-albahaca-con-vs-sin.webp"
                       width={1600}
@@ -125,7 +421,6 @@ export default function AgronomicTrialsExplorer() {
                   </div>
                 </div>
 
-                {/* Clean 3D Studio Cutout + Key Message */}
                 <div className="lg:col-span-5 flex flex-col items-center text-center gap-4">
                   <img
                     src="/media/cutouts/cutout-albahaca-comparativa.webp"
@@ -133,557 +428,233 @@ export default function AgronomicTrialsExplorer() {
                     width={460}
                     height={340}
                     loading="lazy"
-                    className="w-full max-w-[340px] h-auto object-contain"
+                    className="w-full max-w-[330px] h-auto object-contain"
                   />
-                  <p className="text-xs sm:text-sm text-neutral-600 max-w-sm leading-relaxed">
-                    Ensayos controlados en albahaca, lechuga, tomate, suelos de
-                    Ñuble y 7,8 ha de plantación forestal mecanizada confirman
-                    una mayor reserva de agua útil junto a la raíz.
+                  <p className="text-sm sm:text-base text-[#425247] max-w-sm leading-relaxed">
+                    Más agua retenida junto a la raíz se traduce en plantas más
+                    sanas y menos riegos semanales.
                   </p>
                 </div>
-              </div>
-
-              <div className="bg-[#191E1B] text-white rounded px-5 py-3.5 text-center font-display text-sm sm:text-base font-bold">
-                Más agua disponible en la raíz. Mejor respuesta de la planta.
               </div>
             </div>
           </ScrollReveal>
         </div>
 
-        {/* PART 2: PPT ANNEX SLIDES 10–21 — INTERACTIVE 5-TAB SCIENTIFIC EXPLORER */}
-        <div className="space-y-6">
-          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <div className="space-y-1.5">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#3B7D20]">
-                Anexo de Ensayos Agronómicos y Ambientales
+        {/* PART 2: FRIENDLY, SIMPLIFIED RESULTS CAROUSEL */}
+        <div
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Resultados verificados en laboratorio y campo"
+          className="space-y-6"
+        >
+          {/* Header + Controls (before track in DOM order) */}
+          <ScrollReveal className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+            <div className="space-y-1.5 max-w-2xl">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2F742C]">
+                Resultados comprobados
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-neutral-950">
-                Resultados verificados en laboratorio, invernadero y campo
+              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111F17]">
+                Lo que logras con HydraTerra®, en datos simples
               </h3>
+              <p className="text-sm sm:text-base text-[#425247]">
+                Recorre los 5 resultados clave medidos en pruebas reales de
+                laboratorio, invernadero y campo.
+              </p>
             </div>
+
+            <div className="flex items-center gap-3 shrink-0 self-start md:self-end">
+              <span
+                aria-hidden="true"
+                className="text-sm font-semibold text-[#425247] tabular-nums pr-1"
+              >
+                <span className="text-[#2F742C] font-bold">
+                  {activeIndex + 1}
+                </span>{" "}
+                / {count}
+              </span>
+              <button
+                type="button"
+                onClick={() => navigateStep("previous")}
+                aria-label="Resultado anterior"
+                className="w-11 h-11 rounded-md border border-[#CFD9D2] bg-white hover:bg-[#EAF4EC] hover:border-[#2F742C] text-[#111F17] hover:text-[#2F742C] flex items-center justify-center transition-colors shadow-2xs cursor-pointer"
+                style={{ touchAction: "manipulation" }}
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateStep("next")}
+                aria-label="Resultado siguiente"
+                className="w-11 h-11 rounded-md btn-brand-gradient text-white flex items-center justify-center shadow-sm cursor-pointer"
+                style={{ touchAction: "manipulation" }}
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+          </ScrollReveal>
+
+          {/* Native Scroll-Snap Carousel Track */}
+          <div
+            ref={trackRef}
+            tabIndex={0}
+            role="group"
+            aria-label="Tarjetas de resultados verificados"
+            className="sector-carousel-track pb-2"
+          >
+            {TRIAL_SLIDES.map((slide, idx) => {
+              const Icon = slide.icon;
+              return (
+                <article
+                  key={slide.id}
+                  role="group"
+                  aria-roledescription="slide"
+                  aria-label={`${idx + 1} de ${count}: ${slide.badge}`}
+                  className="sector-carousel-slide bg-[#F7F9F7] border border-[#DDE5DF] rounded-xl p-5 sm:p-8 lg:p-10 shadow-2xs"
+                >
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    {/* Left: Clear human-friendly copy + 2 big numbers */}
+                    <div className="lg:col-span-6 space-y-5">
+                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#EAF4EC] border border-[#C6DEC9] text-[#2F742C] text-xs font-semibold">
+                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                        <span>{slide.badge}</span>
+                      </div>
+
+                      <h4 className="font-display text-2xl sm:text-3xl font-bold text-[#111F17] leading-tight">
+                        {slide.headline}
+                      </h4>
+
+                      <p className="text-base text-[#425247] leading-relaxed prose-measure">
+                        {slide.summary}
+                      </p>
+
+                      {/* Just 2 big, clean, easy-to-scan numbers */}
+                      <div className="grid grid-cols-2 gap-4 pt-1">
+                        {slide.metrics.map((m) => (
+                          <div
+                            key={m.label}
+                            className="interactive-card bg-white rounded-lg border border-[#DDE5DF] p-4 space-y-1 shadow-2xs"
+                          >
+                            <span className="block font-display text-2xl sm:text-3xl font-bold text-[#2F742C]">
+                              {m.value}
+                            </span>
+                            <span className="block text-xs sm:text-sm font-medium text-[#425247] leading-snug">
+                              {m.label}
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {slide.footnote && (
+                        <p className="text-xs text-[#54655A] leading-relaxed">
+                          {slide.footnote}
+                        </p>
+                      )}
+                    </div>
+
+                    {/* Right: Real Photo OR Clean 4-Bar Soil Visual */}
+                    <div className="lg:col-span-6">
+                      {slide.bars ? (
+                        <div className="interactive-card bg-white rounded-xl border border-[#DDE5DF] p-6 sm:p-7 space-y-5 shadow-2xs">
+                          <h5 className="font-display text-base font-bold text-[#111F17]">
+                            Agua útil retenida según tipo de suelo
+                          </h5>
+                          <div className="space-y-4">
+                            {slide.bars.map((bar) => (
+                              <div key={bar.name} className="space-y-1.5">
+                                <div className="flex items-center justify-between text-sm font-semibold">
+                                  <span className="text-[#111F17]">
+                                    {bar.name}
+                                  </span>
+                                  <span className="text-[#2F742C]">
+                                    {bar.factor}
+                                  </span>
+                                </div>
+                                <div className="w-full h-3.5 bg-[#EAF4EC] rounded-full overflow-hidden">
+                                  <div
+                                    className="h-full bg-[#2F742C] rounded-full"
+                                    style={{ width: `${bar.pct}%` }}
+                                  />
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                          <p className="text-xs text-[#54655A] pt-1">
+                            {slide.caption}
+                          </p>
+                        </div>
+                      ) : (
+                        <figure className="interactive-media bg-white rounded-xl border border-[#DDE5DF] overflow-hidden shadow-sm">
+                          <div className="aspect-[16/10] overflow-hidden bg-[#EAF4EC]">
+                            <img
+                              src={slide.photo}
+                              alt={slide.photoAlt}
+                              width={900}
+                              height={560}
+                              loading={idx === 0 ? undefined : "lazy"}
+                              decoding="async"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <figcaption className="px-4 py-3 text-xs sm:text-sm font-medium text-[#425247] bg-white border-t border-[#E4ECE6]">
+                            {slide.caption}
+                          </figcaption>
+                        </figure>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          <p className="visually-hidden" role="status" aria-live="polite">
+            {statusText}
+          </p>
+
+          {/* Bottom Markers + Full Technical PDF Link for Specialists */}
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-1">
+            <nav
+              aria-label="Elegir resultado"
+              className="flex items-center gap-3"
+            >
+              <div className="flex items-center gap-1.5">
+                {TRIAL_SLIDES.map((s, idx) => {
+                  const isCurrent = idx === activeIndex;
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => navigateToMarker(idx)}
+                      aria-label={`Ver resultado ${idx + 1} de ${count}: ${s.badge}`}
+                      aria-current={isCurrent ? "true" : undefined}
+                      className="sector-carousel-marker rounded-full"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="sector-carousel-marker-dot"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+              {currentSlide && (
+                <span className="text-xs sm:text-sm font-medium text-[#54655A]">
+                  {currentSlide.badge}
+                </span>
+              )}
+            </nav>
+
             <a
               href="/media/docs/ppt-agronomica-hydraterra.pdf"
               download
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs sm:text-sm font-bold text-[#3B7D20] hover:underline shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#2F742C] hover:underline"
             >
-              Descargar PPT Agronómica completa (22 láminas) →
+              <FileDown className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>¿Buscas los datos técnicos completos? Descargar PPT (PDF)</span>
             </a>
-          </ScrollReveal>
-
-          {/* 5 Interactive Rectangular Tabs */}
-          <div
-            role="tablist"
-            aria-label="Ensayos científicos HydraTerra"
-            className="flex flex-wrap gap-2.5"
-          >
-            {TRIAL_TABS.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              return (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded text-xs sm:text-sm font-bold transition-all cursor-pointer border ${isActive
-                      ? "bg-[#5BAE38] border-[#5BAE38] text-white shadow-sm"
-                      : "bg-[#F8FAF7] border-neutral-200 text-neutral-700 hover:border-[#5BAE38] hover:text-[#3B7D20]"
-                    }`}
-                >
-                  <Icon className="w-4 h-4 shrink-0" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
           </div>
-
-          {/* Animated Tab Panels */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              className="bg-[#F9FBF8] border border-neutral-200 rounded-md p-6 sm:p-8"
-            >
-              {/* TAB 1: PERSISTENCIA HÍDRICA (Slides 10-11) */}
-              {activeTab === "persistencia" && (
-                <div className="space-y-6">
-                  <div className="bg-[#ECF5E8] border-l-4 border-[#5BAE38] rounded px-4 py-3 text-xs sm:text-sm text-neutral-800">
-                    <strong className="text-[#3B7D20]">OBJETIVO:</strong> Evaluar
-                    el efecto de HydraTerra sobre la retención de humedad del
-                    sustrato y la supervivencia de las plantas sin reposición de
-                    riego (albahaca en suelo franco arcilloso, un único riego al
-                    trasplante, seguimiento 27 días).
-                  </div>
-
-                  <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                    {[
-                      { v: "+29%", t: "Mayor capacidad de retención", s: "30,5% → 39,4%" },
-                      { v: "+46%", t: "Más agua disponible", s: "215 g → 314 g sobre PMP" },
-                      { v: "0,2%", t: "Dosis de aplicación", s: "2 g/kg de sustrato" },
-                      { v: "D9 vs D22", t: "Día en que alcanza el PMP", s: "Control vs. HydraTerra" },
-                    ].map((k) => (
-                      <div
-                        key={k.t}
-                        className="bg-white rounded-md border border-neutral-200 p-4 space-y-1"
-                      >
-                        <div className="font-display text-2xl sm:text-3xl font-extrabold text-[#3B7D20]">
-                          {k.v}
-                        </div>
-                        <div className="text-xs font-bold text-neutral-950">
-                          {k.t}
-                        </div>
-                        <div className="text-[11px] text-neutral-500">{k.s}</div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    {/* Clean SVG Retention Curve (Slide 11) */}
-                    <div className="lg:col-span-7 bg-white rounded-md border border-neutral-200 p-5 space-y-3">
-                      <h4 className="font-display text-sm font-bold text-neutral-950 text-center">
-                        Agua retenida en maceta (g) según días desde el riego
-                      </h4>
-                      <svg
-                        viewBox="0 0 560 220"
-                        className="w-full h-auto"
-                        role="img"
-                        aria-label="Curva de agua retenida: HydraTerra se mantiene sobre el umbral de marchitez de 120 g hasta el día 22, frente al día 9 del control"
-                      >
-                        {/* Horizontal grid */}
-                        {[40, 80, 120, 160, 190].map((y, idx) => (
-                          <g key={y}>
-                            <line
-                              x1="48"
-                              y1={y}
-                              x2="540"
-                              y2={y}
-                              stroke="#E5E7EB"
-                              strokeWidth="1"
-                            />
-                            <text
-                              x="40"
-                              y={y + 4}
-                              textAnchor="end"
-                              fontSize="10"
-                              fill="#6B7280"
-                            >
-                              {[400, 300, 200, 100, 0][idx]}
-                            </text>
-                          </g>
-                        ))}
-                        {/* PMP Threshold 120g dashed red line */}
-                        <line
-                          x1="48"
-                          y1="145"
-                          x2="540"
-                          y2="145"
-                          stroke="#B91C1C"
-                          strokeWidth="1.8"
-                          strokeDasharray="6 4"
-                        />
-                        <text x="536" y="138" textAnchor="end" fontSize="10" fontWeight="700" fill="#B91C1C">
-                          PMP ≈ 120 g (Umbral marchitez)
-                        </text>
-                        {/* Control curve (gray) */}
-                        <polyline
-                          fill="none"
-                          stroke="#7B878F"
-                          strokeWidth="2.8"
-                          points="55,66 85,84 115,96 165,105 190,118 215,130 235,145 260,158 340,166 420,174 460,180 530,185"
-                        />
-                        {/* HydraTerra curve (green) */}
-                        <polyline
-                          fill="none"
-                          stroke="#5BAE38"
-                          strokeWidth="3.2"
-                          points="55,28 85,38 115,47 165,58 190,68 215,79 235,90 260,104 340,115 420,126 460,141 530,158"
-                        />
-                        {/* Day markers */}
-                        {[
-                          { x: 55, l: "0" },
-                          { x: 125, l: "4" },
-                          { x: 195, l: "8" },
-                          { x: 265, l: "12" },
-                          { x: 335, l: "16" },
-                          { x: 405, l: "20" },
-                          { x: 475, l: "24" },
-                          { x: 535, l: "28 d" },
-                        ].map((d) => (
-                          <text
-                            key={d.l}
-                            x={d.x}
-                            y="208"
-                            textAnchor="middle"
-                            fontSize="10"
-                            fill="#6B7280"
-                          >
-                            {d.l}
-                          </text>
-                        ))}
-                      </svg>
-                      <div className="flex flex-wrap items-center justify-center gap-5 text-xs font-semibold">
-                        <span className="inline-flex items-center gap-1.5 text-[#3B7D20]">
-                          <span className="w-3 h-1 bg-[#5BAE38] inline-block" />
-                          HydraTerra® (PMP Día 22)
-                        </span>
-                        <span className="inline-flex items-center gap-1.5 text-neutral-600">
-                          <span className="w-3 h-1 bg-[#7B878F] inline-block" />
-                          Control sin gel (PMP Día 9)
-                        </span>
-                      </div>
-                    </div>
-
-                    {/* Real Day 21 Photo */}
-                    <figure className="lg:col-span-5 bg-white rounded-md border border-neutral-200 overflow-hidden">
-                      <img
-                        src="/media/photos/ensayo-albahaca-marchitez-dia-21.webp"
-                        width={784}
-                        height={589}
-                        decoding="async"
-                        alt="Ensayo de persistencia hídrica en albahaca día 21 post riego: control marchito vs HydraTerra viva"
-                        loading="lazy"
-                        className="w-full h-56 sm:h-60 object-cover"
-                      />
-                      <figcaption className="p-3.5 text-xs text-neutral-700 text-center">
-                        <strong>Día 21 post riego:</strong> HydraTerra mantuvo el
-                        agua sobre el umbral de marchitez{" "}
-                        <strong className="text-[#3B7D20]">
-                          13 días más que el control
-                        </strong>
-                        .
-                      </figcaption>
-                    </figure>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 2: 50% MENOS FRECUENCIA DE RIEGO (Slides 12-13) */}
-              {activeTab === "riego50" && (
-                <div className="space-y-6">
-                  <div className="bg-[#ECF5E8] border-l-4 border-[#5BAE38] rounded px-4 py-3 text-xs sm:text-sm text-neutral-800">
-                    <strong className="text-[#3B7D20]">METODOLOGÍA:</strong>{" "}
-                    Albahaca en suelo franco arcilloso (2 g HydraTerra vs.
-                    Control), volumen fijo de 180 cc por evento. HydraTerra
-                    regado cada 15 días (4 riegos) frente a Control regado
-                    semanalmente (8 riegos).
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-                    <div className="lg:col-span-5 bg-white rounded-md border border-neutral-200 overflow-hidden">
-                      <table className="w-full text-center text-xs sm:text-sm border-collapse">
-                        <thead>
-                          <tr>
-                            <th className="py-3 px-3 bg-[#5BAE38] text-white font-bold">
-                              HydraTerra® (4)
-                            </th>
-                            <th className="py-3 px-3 bg-neutral-500 text-white font-bold">
-                              Control (8)
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody className="divide-y divide-neutral-200">
-                          {IRRIGATION_PROTOCOL.map((r, i) => (
-                            <tr key={r.ctrl} className={i % 2 === 1 ? "bg-neutral-50" : "bg-white"}>
-                              <td className={`py-2.5 px-3 font-semibold ${r.ht === "—" ? "text-neutral-400" : "text-[#3B7D20]"}`}>
-                                {r.ht}
-                              </td>
-                              <td className="py-2.5 px-3 text-neutral-700 font-medium">
-                                {r.ctrl}
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-
-                    <div className="lg:col-span-7 space-y-4">
-                      <div className="rounded-md overflow-hidden border border-neutral-200 bg-white">
-                        <img
-                          src="/media/photos/ensayo-albahaca-50-menos-riego.webp"
-                          width={784}
-                          height={589}
-                          decoding="async"
-                          alt="Albahaca con 50% menos frecuencia de riego usando HydraTerra con igual vigor que el control"
-                          loading="lazy"
-                          className="w-full h-56 sm:h-64 object-cover"
-                        />
-                      </div>
-                      <div className="grid grid-cols-3 gap-3">
-                        <div className="bg-white rounded-md border border-neutral-200 p-3.5">
-                          <div className="font-display text-2xl font-extrabold text-[#3B7D20]">
-                            50%
-                          </div>
-                          <div className="text-xs font-bold text-neutral-900">
-                            menos agua aplicada
-                          </div>
-                          <div className="text-[11px] text-neutral-500">
-                            4 vs. 8 riegos
-                          </div>
-                        </div>
-                        <div className="bg-white rounded-md border border-neutral-200 p-3.5">
-                          <div className="font-display text-2xl font-extrabold text-[#3B7D20]">
-                            Igual
-                          </div>
-                          <div className="text-xs font-bold text-neutral-900">
-                            vigor y desarrollo
-                          </div>
-                          <div className="text-[11px] text-neutral-500">
-                            visualmente comparables
-                          </div>
-                        </div>
-                        <div className="bg-white rounded-md border border-neutral-200 p-3.5">
-                          <div className="font-display text-2xl font-extrabold text-[#3B7D20]">
-                            180 cc
-                          </div>
-                          <div className="text-xs font-bold text-neutral-900">
-                            volumen por evento
-                          </div>
-                          <div className="text-[11px] text-neutral-500">
-                            misma especie
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 3: TEXTURAS DE SUELO - ÑUBLE (Slides 14-16) */}
-              {activeTab === "suelos" && (
-                <div className="space-y-6">
-                  <div className="bg-[#ECF5E8] border-l-4 border-[#5BAE38] rounded px-4 py-3 text-xs sm:text-sm text-neutral-800">
-                    <strong className="text-[#3B7D20]">METODOLOGÍA:</strong>{" "}
-                    Cuatro suelos de la Región de Ñuble (arenoso, areno-francoso,
-                    franco-arenoso y franco-limoso) evaluados en olla de presión
-                    entre capacidad de campo (33 kPa) y punto de marchitez
-                    permanente (1.500 kPa) con dosis de 4, 7, 11 y 14 g/L.
-                  </div>
-
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div className="lg:col-span-5 space-y-4">
-                      <div className="bg-[#191E1B] text-white rounded-md p-6 space-y-1.5">
-                        <span className="font-display text-4xl font-extrabold text-[#7EE054]">
-                          5,4× a 6,0×
-                        </span>
-                        <h4 className="font-display text-base font-bold text-white">
-                          Más agua útil en suelo arenoso (7 g/L)
-                        </h4>
-                        <p className="text-xs text-white/80 leading-relaxed">
-                          A capacidad de campo (33 kPa), el suelo arenoso con 7
-                          g/L de HydraTerra retuvo{" "}
-                          <strong>0,287 m³/m³</strong> frente a{" "}
-                          <strong>0,053 m³/m³</strong> del suelo sin tratar.
-                        </p>
-                      </div>
-                      <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed">
-                        <strong>Conclusión técnica:</strong> El beneficio es
-                        máximo en suelos de textura gruesa (arenosos y
-                        areno-francosos), donde el agua es el principal factor
-                        limitante para los cultivos.
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-7 bg-white rounded-md border border-neutral-200 p-6 space-y-4">
-                      <h4 className="font-display text-sm sm:text-base font-bold text-neutral-950">
-                        Agua útil respecto al control (veces) · Dosis 7 g/L
-                      </h4>
-                      <div className="space-y-4">
-                        {SOIL_TEXTURES.map((soil) => (
-                          <div key={soil.name} className="space-y-1.5">
-                            <div className="flex items-center justify-between text-xs sm:text-sm font-bold">
-                              <span className="text-neutral-800">{soil.name}</span>
-                              <span className="text-[#3B7D20]">{soil.factor}</span>
-                            </div>
-                            <div className="w-full h-4 bg-neutral-100 rounded overflow-hidden">
-                              <div
-                                className="h-full bg-[#5BAE38] rounded"
-                                style={{ width: `${soil.pct}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 4: VIVEROS (LECHUGA/TOMATE) & VALIDACIÓN FORESTAL CMPC (Slides 17, 19-20) */}
-              {activeTab === "viveros-cmpc" && (
-                <div className="space-y-6">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <div className="lg:col-span-7 space-y-4">
-                      <div className="space-y-1">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#3B7D20]">
-                          Validación Operacional en Plantación Forestal · Febrero 2026
-                        </span>
-                        <h4 className="font-display text-xl font-extrabold text-neutral-950">
-                          7,80 ha de Pino radiata en suelo Trumao (Fundo Sanmarkanda)
-                        </h4>
-                      </div>
-
-                      <div className="bg-white rounded-md border border-neutral-200 overflow-x-auto">
-                        <table className="w-full text-left text-xs border-collapse">
-                          <thead>
-                            <tr className="bg-[#191E1B] text-white">
-                              <th className="py-2.5 px-3">Tratamiento</th>
-                              <th className="py-2.5 px-3">Estabilidad</th>
-                              <th className="py-2.5 px-3">Obstrucciones</th>
-                              <th className="py-2.5 px-3 text-center">Resultado</th>
-                            </tr>
-                          </thead>
-                          <tbody className="divide-y divide-neutral-200">
-                            {CMPC_ROWS.map((row) => (
-                              <tr
-                                key={row.name}
-                                className={row.highlight ? "bg-[#ECF5E8]/80 font-semibold" : "bg-white"}
-                              >
-                                <td className="py-2.5 px-3 text-neutral-950">{row.name}</td>
-                                <td className="py-2.5 px-3 text-neutral-700">{row.stability}</td>
-                                <td className="py-2.5 px-3 text-neutral-700">{row.clogs}</td>
-                                <td className="py-2.5 px-3 text-center">
-                                  {row.status === "ok" && (
-                                    <Check className="w-4 h-4 text-[#3B7D20] mx-auto stroke-[2.6]" />
-                                  )}
-                                  {row.status === "warn" && (
-                                    <AlertTriangle className="w-4 h-4 text-amber-600 mx-auto" />
-                                  )}
-                                  {row.status === "fail" && (
-                                    <X className="w-4 h-4 text-red-600 mx-auto stroke-[2.6]" />
-                                  )}
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-
-                      <div className="bg-[#191E1B] text-white rounded-md p-4 text-xs sm:text-sm leading-relaxed">
-                        <strong className="text-[#7EE054]">
-                          Recomendación Gerencia I+D Forestal CMPC:
-                        </strong>{" "}
-                        utilizar HydraTerra® y/o BioShield® en la campaña de
-                        plantación 2026/2027 (únicos geles sin obstrucción y{" "}
-                        <strong>&gt;98% de sobrevivencia</strong> vs. límite
-                        solicitado de 95%).
-                      </div>
-                    </div>
-
-                    <div className="lg:col-span-5 space-y-4">
-                      <figure className="bg-white rounded-md border border-neutral-200 overflow-hidden">
-                        <img
-                          src="/media/photos/campo-plantador-mecanizado-forestal.webp"
-                          width={784}
-                          height={589}
-                          decoding="async"
-                          alt="Cabezal plantador mecanizado en ensayo forestal de 7,8 hectáreas con HydraTerra"
-                          loading="lazy"
-                          className="w-full h-48 object-cover"
-                        />
-                        <figcaption className="p-3 text-xs text-neutral-600">
-                          <strong>Ensayo mecanizado CMPC:</strong> continuidad
-                          operacional sin tiempos muertos de limpieza.
-                        </figcaption>
-                      </figure>
-
-                      <div className="grid grid-cols-2 gap-3">
-                        <div className="bg-white rounded-md border border-neutral-200 p-3.5">
-                          <div className="font-display text-2xl font-extrabold text-[#3B7D20]">
-                            +31,9%
-                          </div>
-                          <div className="text-[11px] text-neutral-600 mt-0.5">
-                            Retención en almácigos de lechuga a 10 g/L
-                          </div>
-                        </div>
-                        <div className="bg-white rounded-md border border-neutral-200 p-3.5">
-                          <div className="font-display text-2xl font-extrabold text-[#3B7D20]">
-                            119%
-                          </div>
-                          <div className="text-[11px] text-neutral-600 mt-0.5">
-                            Longitud de raíz en tomate vs. 41% sintético
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* TAB 5: ISO 20200, OECD 208 & CALIDAD DE AGUA (Slides 18 & 21) */}
-              {activeTab === "ambiental" && (
-                <div className="space-y-6">
-                  <div className="bg-[#ECF5E8] border-l-4 border-[#5BAE38] rounded px-4 py-3 text-xs sm:text-sm text-neutral-800 space-y-1">
-                    <p>
-                      <strong className="text-[#3B7D20]">
-                        ENSAYOS UDT – UNIVERSIDAD DE CONCEPCIÓN:
-                      </strong>{" "}
-                      Ensayado según ISO 20200 (desintegración en compostaje
-                      aeróbico de laboratorio; 58 °C, 45 días), ensayado según
-                      OECD 208 (efectos sobre germinación y crecimiento en
-                      rabanito) y evaluación de agua en 4 cuencas de Chile.
-                    </p>
-                    <p className="text-xs text-neutral-600">
-                      Nota metodológica: ISO 20200 mide desintegración en
-                      compostaje y no demuestra por sí sola biodegradación en
-                      suelo; OECD 208 evalúa efectos en plantas, no en personas
-                      ni animales.
-                    </p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    <div className="bg-white rounded-md border border-neutral-200 p-5 space-y-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
-                        Desintegración en compostaje · ISO 20200
-                      </span>
-                      <div className="font-display text-3xl font-extrabold text-neutral-950">
-                        100% · 0 g
-                      </div>
-                      <p className="text-xs text-neutral-600 leading-relaxed">
-                        En condiciones de compostaje de laboratorio (58 °C, 45
-                        días), HydraTerra® y BioShield alcanzan 100% de
-                        desintegración sin masa residual recuperada (≥2 mm),
-                        frente a 0% en control de polipropileno.
-                      </p>
-                    </div>
-
-                    <div className="bg-white rounded-md border border-neutral-200 p-5 space-y-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
-                        Fitotoxicidad en plantas · OECD 208
-                      </span>
-                      <div className="font-display text-3xl font-extrabold text-neutral-950">
-                        93–102%
-                      </div>
-                      <p className="text-xs text-neutral-600 leading-relaxed">
-                        Germinación (97–98%), altura de hipocótilo (93–102%) y
-                        biomasa fresca/seca (100%): sin efectos tóxicos sobre
-                        germinación ni crecimiento temprano de plantas.
-                      </p>
-                    </div>
-
-                    <div className="bg-white rounded-md border border-neutral-200 p-5 space-y-2">
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#3B7D20]">
-                        Calidad de Agua (4 Cuencas)
-                      </span>
-                      <div className="font-display text-3xl font-extrabold text-neutral-950">
-                        pH 6,5–8,4
-                      </div>
-                      <p className="text-xs text-neutral-600 leading-relaxed">
-                        Evaluado en Quillón, Malloco, San Fernando y Colina
-                        (0–0,8 g/L): variación de pH ≤0,5 y CE moderada (+0,3 a
-                        +0,4 dS/m) sin afectar calidad del agua de riego.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
         </div>
       </div>
     </section>

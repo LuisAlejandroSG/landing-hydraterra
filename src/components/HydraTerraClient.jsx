@@ -5,7 +5,6 @@ import { OrganicWaveDivider } from "@/components/OrganicWaves";
 import Hero from "@/components/Hero";
 import WhatIsIt from "@/components/WhatIsIt";
 import ProductComparison from "@/components/ProductComparison";
-import HowItWorks from "@/components/HowItWorks";
 import AgronomicTrialsExplorer from "@/components/AgronomicTrialsExplorer";
 import UsesAndDosage from "@/components/UsesAndDosage";
 import PromoVideoSection from "@/components/PromoVideoSection";
@@ -54,41 +53,33 @@ export default function HydraTerraClient() {
 
   return (
     <>
-      <main className="bg-white text-[#141815]">
+      <main className="bg-white text-[#111F17]">
         {/* Hero de producto */}
         <Hero />
 
-        {/* 1. Qué es + comparativa HydraTerra vs. BioShield */}
+        {/* 1. Qué es + 4 mecanismos de acción + cómo se aplica + comparativa */}
         <WhatIsIt />
         <ProductComparison id="productos" quoteHref="#contacto" />
-
-        {/* 2. Cómo funciona */}
         <OrganicWaveDivider
-          topColor="#191E1B"
-          bottomColor="#5BAE38"
-          accentColor="#DDA83F"
-        />
-        <HowItWorks />
-        <OrganicWaveDivider
-          topColor="#5BAE38"
+          topColor="#2F742C"
           bottomColor="#FFFFFF"
           accentColor="#47A7D3"
           flip
         />
 
-        {/* 3. Evidencia */}
+        {/* 2. Evidencia */}
         <AgronomicTrialsExplorer />
 
         {/* 4. Usos y dosis (una sola sección) */}
         <OrganicWaveDivider
           topColor="#FFFFFF"
-          bottomColor="#5BAE38"
+          bottomColor="#348536"
           accentColor="#DDA83F"
         />
         <UsesAndDosage />
         <OrganicWaveDivider
-          topColor="#5BAE38"
-          bottomColor="#ECF5E8"
+          topColor="#348536"
+          bottomColor="#EAF4EC"
           accentColor="#47A7D3"
           flip
         />
@@ -98,13 +89,13 @@ export default function HydraTerraClient() {
 
         {/* 4.8. Video oficial EtM, clips macro/campo y reels promocionales */}
         <OrganicWaveDivider
-          topColor="#ECF5E8"
-          bottomColor="#5BAE38"
+          topColor="#EAF4EC"
+          bottomColor="#348536"
           accentColor="#DDA83F"
         />
         <PromoVideoSection />
         <OrganicWaveDivider
-          topColor="#5BAE38"
+          topColor="#348536"
           bottomColor="#FFFFFF"
           accentColor="#47A7D3"
           flip
@@ -116,13 +107,13 @@ export default function HydraTerraClient() {
         {/* 6. Preguntas frecuentes */}
         <OrganicWaveDivider
           topColor="#FFFFFF"
-          bottomColor="#5BAE38"
+          bottomColor="#348536"
           accentColor="#DDA83F"
         />
         <FaqAccordion />
         <OrganicWaveDivider
-          topColor="#5BAE38"
-          bottomColor="#ECF5E8"
+          topColor="#348536"
+          bottomColor="#EAF4EC"
           accentColor="#47A7D3"
           flip
         />

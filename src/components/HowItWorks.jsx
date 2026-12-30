@@ -5,27 +5,23 @@ import { ScrollReveal, ScrollStaggerGrid, ScrollStaggerItem } from "@/components
 
 const MECHANISM_STEPS = [
   {
-    n: "1",
-    title: "ABSORBE",
-    color: "bg-[#2C7FB8]",
-    desc: "Captura el agua de riego o lluvia y se expande formando un hidrogel junto a las raíces (hasta 300× en HydraTerra® y hasta 200× en BioShield).",
+    n: "01",
+    title: "Absorbe",
+    desc: "Captura el agua de riego o lluvia y se expande junto a las raíces (hasta 300× en HydraTerra® y hasta 200× en BioShield).",
   },
   {
-    n: "2",
-    title: "RETIENE",
-    color: "bg-[#3B7D20]",
-    desc: "Mantiene el agua almacenada en una matriz vegetal tridimensional, reduciendo pérdidas por drenaje rápido y evaporación.",
+    n: "02",
+    title: "Retiene",
+    desc: "Mantiene el agua almacenada en una matriz vegetal estable, reduciendo pérdidas por drenaje rápido y evaporación.",
   },
   {
-    n: "3",
-    title: "LIBERA",
-    color: "bg-[#191E1B]",
-    desc: "Entrega gradualmente el agua retenida a medida que baja la humedad del sustrato, manteniendo el bulbo húmedo más estable entre riegos.",
+    n: "03",
+    title: "Libera",
+    desc: "Entrega gradualmente el agua retenida a medida que baja la humedad del sustrato, estabilizando el bulbo húmedo.",
   },
   {
-    n: "4",
-    title: "SE DEGRADA",
-    color: "bg-[#B86A22]",
+    n: "04",
+    title: "Se degrada",
     desc: "Al completar su ciclo, la matriz vegetal se desintegra sin dejar microplásticos y aporta materia orgánica al suelo.",
   },
 ];
@@ -34,7 +30,7 @@ export default function HowItWorks() {
   return (
     <section
       id="como-funciona"
-      className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white scroll-mt-18 overflow-hidden"
+      className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#348536] text-white scroll-mt-18 overflow-clip"
     >
       <img
         src="/media/photos/manos-frutilla-gel.webp"
@@ -44,41 +40,39 @@ export default function HowItWorks() {
         alt=""
         aria-hidden="true"
         loading="lazy"
-        className="absolute inset-0 w-full h-full object-cover opacity-18 mix-blend-multiply pointer-events-none select-none"
+        className="absolute inset-0 w-full h-full object-cover opacity-15 mix-blend-multiply pointer-events-none select-none"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-b from-[#5BAE38] via-transparent to-[#5BAE38] pointer-events-none"
+        className="absolute inset-0 bg-gradient-to-b from-[#348536] via-transparent to-[#348536] pointer-events-none"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto space-y-10">
         <ScrollReveal className="max-w-3xl space-y-2.5">
-          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/85">
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C8F2B8]">
             Cómo funciona
           </p>
-          <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-white">
-            Mecanismo de acción en 4 pasos
+          <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
+            Mecanismo de acción en cuatro pasos
           </h2>
-          <p className="text-sm sm:text-base text-white/92 leading-relaxed">
+          <p className="text-base text-[#E5F3E8] leading-relaxed prose-measure">
             HydraTerra® complementa tu riego: captura el agua que normalmente se
-            perdería por drenaje o evaporación, la retiene en la zona radicular
-            y la libera gradualmente según la demanda de la planta.
+            perdería por drenaje o evaporación y la libera gradualmente según la
+            demanda de la planta.
           </p>
         </ScrollReveal>
 
         <ScrollStaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {MECHANISM_STEPS.map((st) => (
             <ScrollStaggerItem key={st.n}>
-              <article className="h-full bg-white text-neutral-950 rounded-md p-6 shadow-md space-y-3">
-                <span
-                  className={`inline-flex items-center justify-center w-9 h-9 rounded ${st.color} text-white font-display font-extrabold text-sm`}
-                >
+              <article className="interactive-card h-full bg-white text-[#111F17] rounded-lg p-6 shadow-md border border-white/20 space-y-3">
+                <span className="interactive-icon-pop inline-flex items-center justify-center px-2.5 py-1 rounded-md bg-[#EAF4EC] text-[#2F742C] font-display font-bold text-xs tracking-wider">
                   {st.n}
                 </span>
-                <h3 className="font-display text-base font-extrabold tracking-wide text-neutral-950">
+                <h3 className="font-display text-lg font-bold text-[#111F17]">
                   {st.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed">
+                <p className="text-sm text-[#425247] leading-relaxed">
                   {st.desc}
                 </p>
               </article>
@@ -92,19 +86,23 @@ export default function HowItWorks() {
             {durationFacts.map((item) => (
               <div
                 key={item.id}
-                className="bg-[#191E1B]/85 border border-white/20 rounded-md p-5 space-y-1"
+                className="interactive-callout-dark bg-[#2F742C]/92 border border-white/18 rounded-lg p-5 space-y-1.5 shadow-sm"
               >
-                <span className="text-xs font-bold uppercase tracking-wider text-[#8CE563]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#D2F8C6]">
                   {item.product} · {item.value}
                 </span>
-                <p className="text-sm font-semibold text-white">{item.what}</p>
-                <p className="text-xs text-white/75 leading-relaxed">
+                <p className="text-sm sm:text-base font-semibold text-white">
+                  {item.what}
+                </p>
+                <p className="text-xs sm:text-sm text-[#CFE2D5] leading-relaxed">
                   {item.condition}
                 </p>
               </div>
             ))}
           </div>
-          <p className="text-xs text-white/85">{durationDisclaimer}</p>
+          <p className="text-xs sm:text-sm text-[#D9ECDD]">
+            {durationDisclaimer}
+          </p>
         </ScrollReveal>
       </div>
     </section>

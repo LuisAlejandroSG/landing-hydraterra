@@ -92,7 +92,7 @@ function ContactFormInner() {
       <div>
         <label
           htmlFor="corp-name"
-          className="block text-xs font-bold text-[#154726] mb-1.5"
+          className="block text-xs font-semibold text-[#2F742C] mb-1.5"
         >
           Nombre completo <span aria-hidden="true">*</span>
         </label>
@@ -106,7 +106,7 @@ function ContactFormInner() {
           value={formData.name}
           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
           placeholder="Juan Pérez"
-          className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
+          className="contact-field-control w-full min-h-12 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] px-4 py-3 rounded-md text-sm font-medium focus:border-[#1F6332] focus:bg-white transition-colors"
         />
       </div>
 
@@ -114,7 +114,7 @@ function ContactFormInner() {
         <div>
           <label
             htmlFor="corp-email"
-            className="block text-xs font-bold text-[#154726] mb-1.5"
+            className="block text-xs font-semibold text-[#2F742C] mb-1.5"
           >
             Email <span aria-hidden="true">*</span>
           </label>
@@ -127,16 +127,16 @@ function ContactFormInner() {
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="nombre@empresa.cl"
-            className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="contact-field-control w-full min-h-12 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] px-4 py-3 rounded-md text-sm font-medium focus:border-[#1F6332] focus:bg-white transition-colors"
           />
         </div>
 
         <div>
           <label
             htmlFor="corp-phone"
-            className="block text-xs font-bold text-[#154726] mb-1.5"
+            className="block text-xs font-semibold text-[#2F742C] mb-1.5"
           >
-            Teléfono / WhatsApp
+            Teléfono / WhatsApp <span className="font-normal text-[#54655A]">(opcional)</span>
           </label>
           <input
             id="corp-phone"
@@ -146,7 +146,7 @@ function ContactFormInner() {
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+56 9 1234 5678"
-            className="w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="w-full min-h-12 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] px-4 py-3 rounded-md text-sm font-medium focus:border-[#1F6332] focus:bg-white transition-colors"
           />
         </div>
       </div>
@@ -155,9 +155,9 @@ function ContactFormInner() {
         <div>
           <label
             htmlFor="corp-company"
-            className="block text-xs font-bold text-[#154726] mb-1.5"
+            className="block text-xs font-semibold text-[#2F742C] mb-1.5"
           >
-            Empresa / Predio / Vivero
+            Empresa / Predio / Vivero <span className="font-normal text-[#54655A]">(opcional)</span>
           </label>
           <input
             id="corp-company"
@@ -169,14 +169,14 @@ function ContactFormInner() {
               setFormData({ ...formData, company: e.target.value })
             }
             placeholder="Agrícola / Institución"
-            className="w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="w-full min-h-12 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] px-4 py-3 rounded-md text-sm font-medium focus:border-[#1F6332] focus:bg-white transition-colors"
           />
         </div>
 
         <div>
           <label
             htmlFor="corp-interest"
-            className="block text-xs font-bold text-[#154726] mb-1.5"
+            className="block text-xs font-semibold text-[#2F742C] mb-1.5"
           >
             ¿En qué estás interesado? <span aria-hidden="true">*</span>
           </label>
@@ -188,7 +188,7 @@ function ContactFormInner() {
             onChange={(e) =>
               setFormData({ ...formData, interest: e.target.value })
             }
-            className="contact-field-control w-full min-h-12 bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium focus:border-[#58A646] focus:bg-white"
+            className="contact-field-control w-full min-h-12 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] px-4 py-3 rounded-md text-sm font-medium focus:border-[#1F6332] focus:bg-white transition-colors"
           >
             <option value="">Selecciona una opción</option>
             {INTEREST_OPTIONS.map((opt) => (
@@ -203,7 +203,7 @@ function ContactFormInner() {
       <div>
         <label
           htmlFor="corp-message"
-          className="block text-xs font-bold text-[#154726] mb-1.5"
+          className="block text-xs font-semibold text-[#2F742C] mb-1.5"
         >
           Mensaje <span aria-hidden="true">*</span>
         </label>
@@ -216,12 +216,12 @@ function ContactFormInner() {
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Cuéntanos sobre tu cultivo, hectáreas, proyecto industrial o consulta técnica..."
-          className="contact-field-control w-full bg-[#E8F3F8]/60 border border-[#8AB8C9] text-[#154726] px-4 py-3 rounded-md text-sm font-medium resize-y focus:border-[#58A646] focus:bg-white"
+          className="contact-field-control w-full bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] px-4 py-3 rounded-md text-sm font-medium resize-y focus:border-[#1F6332] focus:bg-white transition-colors"
         />
       </div>
 
       {errorMsg && (
-        <p role="alert" className="text-xs font-bold text-[#b3261e]">
+        <p role="alert" className="text-sm font-semibold text-[#b3261e]">
           {errorMsg}
         </p>
       )}
@@ -230,7 +230,7 @@ function ContactFormInner() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 btn-brand-gradient text-white font-bold text-sm px-7 py-3.5 min-h-12 rounded shadow-md cursor-pointer disabled:opacity-70"
+          className="inline-flex items-center gap-2 btn-brand-gradient text-white font-semibold text-sm px-7 py-3.5 min-h-12 rounded-md shadow-sm cursor-pointer disabled:opacity-70"
         >
           <span>{isSubmitting ? "Enviando..." : "Enviar mensaje"}</span>
           <IconArrowRight className="w-4 h-4" />
@@ -242,9 +242,9 @@ function ContactFormInner() {
           href={`${companyInfo.whatsappUrl}?text=${encodeURIComponent("Hola Andes GreenTech, quiero hacer una consulta técnica.")}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#236B36] hover:bg-[#165B8C] text-white font-bold text-sm px-6 py-3.5 min-h-12 rounded shadow-md transition-colors"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1F6332] hover:text-[#2F742C] hover:underline px-2 py-2 transition-colors"
         >
-          <span>Escribir por WhatsApp</span>
+          <span>O escribir por WhatsApp →</span>
         </a>
       </div>
     </form>
@@ -253,25 +253,25 @@ function ContactFormInner() {
 
 export default function ContactoClient() {
   return (
-    <main className="bg-white text-neutral-950">
-      {/* Hero — Green Wave Band */}
-      <section className="relative py-14 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white overflow-hidden">
+    <main className="bg-white text-[#111F17]">
+      {/* Hero — Botanical Green Wave Band */}
+      <section className="relative py-14 sm:py-18 px-4 sm:px-6 lg:px-8 bg-[#348536] text-white overflow-clip">
         <ScrollReveal className="relative z-10 max-w-7xl mx-auto">
           <div className="max-w-3xl space-y-3">
             <h1
               id="contenido-principal"
               tabIndex={-1}
-              className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-[1.06] focus:outline-none"
+              className="font-display text-4xl sm:text-5xl font-bold text-white leading-[1.08] focus:outline-none"
             >
               Conversemos sobre tu proyecto.
             </h1>
-            <p className="text-base text-white/92 leading-relaxed">
+            <p className="text-base text-[#E5F3E8] leading-relaxed prose-measure">
               Nuestro equipo técnico te asesora en dosis, distribución y pilotos en menos de 24 horas hábiles.
             </p>
           </div>
         </ScrollReveal>
       </section>
-      <OrganicWaveDivider topColor="#5BAE38" bottomColor="#FFFFFF" accentColor="#47A7D3" flip />
+      <OrganicWaveDivider topColor="#348536" bottomColor="#FFFFFF" accentColor="#47A7D3" flip />
 
       {/* Form + Info Card + Cutouts */}
       <section className="relative py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
@@ -283,13 +283,13 @@ export default function ContactoClient() {
           className="hidden lg:block absolute -top-8 right-6 w-52 z-10"
         />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          <div className="lg:col-span-7 bg-white rounded-md p-6 sm:p-8 border border-neutral-200">
+          <div className="lg:col-span-7 bg-white rounded-lg p-6 sm:p-8 border border-[#DDE5DF] shadow-2xs">
             <div className="mb-6">
-              <h2 className="font-display text-xl font-bold text-neutral-950">
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-[#111F17]">
                 Envíanos un mensaje
               </h2>
-              <p className="text-xs sm:text-sm text-neutral-500 mt-1">
-                Respuesta directa en menos de 24 horas hábiles.
+              <p className="text-sm text-[#54655A] mt-1">
+                Respuesta directa en menos de 24 horas hábiles. Campos marcados con * son obligatorios.
               </p>
             </div>
             <Suspense fallback={<div className="h-64" />}>
@@ -298,29 +298,31 @@ export default function ContactoClient() {
           </div>
 
           <aside className="lg:col-span-5 space-y-6">
-            <div className="rounded-md bg-[#191E1B] text-white p-7 sm:p-8 space-y-6 shadow-md">
+            <div className="rounded-lg bg-[#2F742C] text-white p-7 sm:p-8 space-y-6 shadow-md border border-[#3F8A3B]">
               <div className="border-b border-white/15 pb-5">
-
-                <h2 className="font-serif text-2xl sm:text-3xl text-white mt-1.5">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F8C6]">
+                  Canales directos
+                </p>
+                <h2 className="font-display text-2xl font-bold text-white mt-1.5">
                   Atención técnica y comercial
                 </h2>
-                <p className="text-xs sm:text-sm text-white/80 mt-2 leading-relaxed">
+                <p className="text-sm text-[#D7E8DD] mt-2 leading-relaxed">
                   Lunes a Viernes · 9:00 a 18:00 hrs. Respondemos cotizaciones, distribución y consultas agronómicas.
                 </p>
               </div>
 
               <ul className="space-y-5 text-sm">
                 <li className="flex items-start gap-3.5">
-                  <span className="w-10 h-10 rounded bg-white/12 text-[#3FA9D6] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-md bg-white/10 text-[#D2F8C6] flex items-center justify-center shrink-0">
                     <IconMail className="w-4 h-4" />
                   </span>
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
+                    <span className="block text-xs uppercase tracking-wider text-[#B8D0C0] font-semibold">
                       Email
                     </span>
                     <a
                       href={`mailto:${companyInfo.email}`}
-                      className="font-bold text-white hover:text-[#DDA83F] transition-colors"
+                      className="font-semibold text-white hover:text-[#D2F8C6] transition-colors"
                     >
                       {companyInfo.email}
                     </a>
@@ -328,16 +330,16 @@ export default function ContactoClient() {
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <span className="w-10 h-10 rounded bg-white/12 text-[#A6E28F] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-md bg-white/10 text-[#D2F8C6] flex items-center justify-center shrink-0">
                     <IconPhone className="w-4 h-4" />
                   </span>
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
-                      Teléfono &amp; WhatsApp
+                    <span className="block text-xs uppercase tracking-wider text-[#B8D0C0] font-semibold">
+                      Teléfono y WhatsApp
                     </span>
                     <a
                       href={companyInfo.phoneHref}
-                      className="font-bold text-white hover:text-[#DDA83F] transition-colors"
+                      className="font-semibold text-white hover:text-[#D2F8C6] transition-colors"
                     >
                       {companyInfo.phoneDisplay}
                     </a>
@@ -345,18 +347,18 @@ export default function ContactoClient() {
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <span className="w-10 h-10 rounded bg-white/12 text-[#DDA83F] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-md bg-white/10 text-[#D2F8C6] flex items-center justify-center shrink-0">
                     <IconInstagram className="w-4 h-4" />
                   </span>
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
+                    <span className="block text-xs uppercase tracking-wider text-[#B8D0C0] font-semibold">
                       Instagram Oficial
                     </span>
                     <a
                       href={companyInfo.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-bold text-white hover:text-[#DDA83F] transition-colors"
+                      className="font-semibold text-white hover:text-[#D2F8C6] transition-colors"
                     >
                       {companyInfo.instagram}
                     </a>
@@ -364,18 +366,28 @@ export default function ContactoClient() {
                 </li>
 
                 <li className="flex items-start gap-3.5">
-                  <span className="w-10 h-10 rounded bg-white/12 text-[#DDA83F] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-md bg-white/10 text-[#D2F8C6] flex items-center justify-center shrink-0">
                     <IconMapPin className="w-4 h-4" />
                   </span>
                   <div>
-                    <span className="block text-[11px] uppercase tracking-wider text-white/65 font-bold">
+                    <span className="block text-xs uppercase tracking-wider text-[#B8D0C0] font-semibold">
                       Ubicación
                     </span>
-                    <p className="font-bold text-white">{companyInfo.address}</p>
-                    <p className="text-xs text-white/70">{companyInfo.region}</p>
+                    <p className="font-semibold text-white">{companyInfo.address}</p>
+                    <p className="text-xs text-[#C4DACB]">{companyInfo.region}</p>
                   </div>
                 </li>
               </ul>
+
+              <div className="pt-4 border-t border-white/15 text-xs text-[#CFE2D5]">
+                ¿Necesitas fichas técnicas o tabla de dosis antes de escribirnos?{" "}
+                <a
+                  href="/hydraterra#documentacion"
+                  className="font-semibold text-[#D2F8C6] hover:underline"
+                >
+                  Descargar fichas PDF →
+                </a>
+              </div>
             </div>
             <div className="hidden lg:flex flex-col items-center pt-2">
               <img

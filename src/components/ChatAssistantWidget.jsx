@@ -317,21 +317,21 @@ export default function ChatAssistantWidget() {
   )}`;
 
   return (
-    <div className="fixed bottom-14 right-5 z-40 flex flex-col items-end gap-2.5">
+    <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
       {/* Panel de chat no-modal usando <dialog> nativo (modern-web-guidance `dialog` Rule 2) */}
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
-        className="andes-chat-dialog fixed bottom-28 right-4 sm:right-5 z-50 w-[calc(100vw-2rem)] sm:w-[395px] max-h-[min(76vh,600px)] rounded-md bg-white border border-neutral-300 shadow-[0_20px_50px_rgba(14,22,16,0.26)] overflow-hidden"
+        className="andes-chat-dialog fixed bottom-20 right-4 sm:bottom-22 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-[395px] max-h-[min(76vh,600px)] rounded-lg bg-white border border-[#CFD9D2] shadow-[0_20px_50px_rgba(25,78,44,0.24)] overflow-hidden"
       >
         {/* Header del asistente */}
-        <header className="bg-gradient-to-r from-[#3D8E3C] via-[#247D54] to-[#165B8C] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
+        <header className="bg-gradient-to-r from-[#348536] via-[#1F6A4A] to-[#165E96] text-white px-4 py-3.5 flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
             <h2
               id={titleId}
               className="font-display text-sm sm:text-[15px] font-bold text-white leading-tight truncate"
             >
-              Asistente Técnico
+              Asistente Técnico · Andes GreenTech
             </h2>
           </div>
 
@@ -342,41 +342,33 @@ export default function ChatAssistantWidget() {
               rel="noopener noreferrer"
               title="Abrir chat completo en otra pantalla (chat.andesgreentech.cl)"
               aria-label="Abrir chat completo en otra pantalla"
-              className="inline-flex items-center gap-1 h-8 px-2.5 rounded bg-white/10 hover:bg-[#5BAE38] text-white text-[11px] font-semibold transition-colors"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-md bg-white/10 hover:bg-[#1F6332] text-white text-xs font-medium transition-colors"
             >
               <Maximize2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-              <span className="hidden sm:inline">Otra pantalla</span>
+              <span className="hidden sm:inline">Pantalla completa</span>
             </a>
 
             <button
               type="button"
               onClick={closeChat}
               aria-label="Cerrar asistente técnico"
-              className="w-8 h-8 rounded bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+              className="w-8 h-8 rounded-md bg-white/10 hover:bg-white/20 text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        {/* Barra de acceso rápido a pantalla completa / WhatsApp / Quiero que me contacten */}
-        <div className="bg-[#F5F6F5] border-b border-neutral-200 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px] shrink-0">
-          <a
-            href={companyInfo.chatAppUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-neutral-800 hover:text-[#3B7D20] transition-colors"
-          >
-            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            <span>Abrir chat completo</span>
-          </a>
+        {/* Barra de acceso rápido a WhatsApp y solicitud de contacto */}
+        <div className="bg-[#F4F8F5] border-b border-[#DDE5DF] px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
           <a
             href={whatsappHandoffHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 font-semibold text-neutral-800 hover:text-[#3B7D20] transition-colors"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#34443A] hover:text-[#1F6332] transition-colors"
           >
-            <span>WhatsApp</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            <span>Continuar por WhatsApp</span>
           </a>
           <button
             type="button"
@@ -384,9 +376,9 @@ export default function ChatAssistantWidget() {
               setShowLeadForm((prev) => !prev);
               setLeadFeedback("");
             }}
-            className="inline-flex items-center gap-1 font-bold text-[#2F6B18] hover:underline cursor-pointer"
+            className="inline-flex items-center gap-1 font-semibold text-[#1F6332] hover:text-[#2F742C] hover:underline cursor-pointer"
           >
-            <PhoneCall className="w-3 h-3 shrink-0" aria-hidden="true" />
+            <PhoneCall className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{showLeadForm ? "Volver al chat" : "Quiero que me contacten"}</span>
           </button>
         </div>
@@ -619,7 +611,7 @@ export default function ChatAssistantWidget() {
         </form>
       </dialog>
 
-      {/* Launcher flotante con el gradiente azul-verde del logo Andes GreenTech */}
+      {/* Launcher flotante con el gradiente verde-azul del logo Andes GreenTech */}
       <button
         type="button"
         onClick={() => (isOpen ? closeChat() : openChat())}
@@ -631,14 +623,14 @@ export default function ChatAssistantWidget() {
             ? "Cerrar asistente técnico de Andes GreenTech"
             : "Abrir asistente técnico de Andes GreenTech"
         }
-        className="group inline-flex items-center gap-2.5 btn-brand-gradient text-white font-bold text-xs uppercase tracking-[0.07em] px-4 py-3 min-h-11 rounded-md border border-white/20 shadow-[0_10px_28px_rgba(22,59,107,0.32)] cursor-pointer"
+        className="group inline-flex items-center gap-2.5 btn-brand-gradient active:scale-[0.98] text-white font-semibold text-sm px-4 py-3 min-h-11 rounded-lg border border-white/25 shadow-[0_10px_28px_rgba(22,91,140,0.28)] transition-all cursor-pointer"
       >
         {isOpen ? (
           <X className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
         ) : (
-          <MessageSquare className="w-4 h-4 text-white/95 shrink-0" aria-hidden="true" />
+          <MessageSquare className="w-4 h-4 text-white shrink-0" aria-hidden="true" />
         )}
-        <span>{isOpen ? "Cerrar" : "Asistente Técnico"}</span>
+        <span>{isOpen ? "Cerrar" : "Asistente técnico"}</span>
       </button>
     </div>
   );

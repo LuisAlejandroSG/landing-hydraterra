@@ -39,7 +39,7 @@ function GalleryOverlayCard({ item, index, onOpen }) {
       animate={{ opacity: 1, y: 0 }}
       exit={prefersReducedMotion ? undefined : { opacity: 0, scale: 0.96 }}
       transition={{ duration: 0.32, delay: Math.min(index * 0.03, 0.22) }}
-      className="group relative rounded-lg overflow-hidden bg-neutral-900 shadow-[0_10px_28px_rgba(16,28,18,0.12)] aspect-[4/4.7]"
+      className="interactive-card-dark group relative rounded-lg overflow-hidden bg-[#2F742C] shadow-[0_10px_28px_rgba(18,53,36,0.12)] aspect-[4/4.7]"
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
@@ -79,16 +79,16 @@ function GalleryOverlayCard({ item, index, onOpen }) {
           />
         )}
 
-        {/* Nature Vista Dark Bottom Scrim Overlay (00:31–00:35) */}
+        {/* Dark Forest Bottom Scrim Overlay */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/32 to-black/5 group-hover:from-black/92 transition-colors"
+          className="absolute inset-0 bg-gradient-to-t from-[#286426]/90 via-[#286426]/32 to-transparent group-hover:from-[#286426]/95 transition-colors"
         />
 
         {/* Top-Right Subtle Media Type Indicator */}
         <span
-          className={`absolute top-3.5 right-3.5 w-9 h-9 rounded bg-white/92 text-neutral-900 flex items-center justify-center shadow-md transition-all duration-200 ${item.type === "video"
-              ? "opacity-100 group-hover:bg-[#5BAE38] group-hover:text-white"
+          className={`absolute top-3.5 right-3.5 w-9 h-9 rounded-md bg-white/95 text-[#2F742C] flex items-center justify-center shadow-md transition-all duration-200 ${item.type === "video"
+              ? "opacity-100 group-hover:bg-[#1F6332] group-hover:text-white"
               : "opacity-0 group-hover:opacity-100"
             }`}
         >
@@ -148,13 +148,13 @@ export default function SuperGallery({ variant = "section" }) {
   return (
     <section
       id="galeria"
-      className={`relative scroll-mt-20 bg-[#ECF5E8] ${isFull ? "py-14 sm:py-18" : "py-20 sm:py-24"
+      className={`relative scroll-mt-20 bg-[#EAF4EC] ${isFull ? "py-14 sm:py-18" : "py-20 sm:py-24"
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {!isFull && (
           <ScrollReveal className="text-center max-w-2xl mx-auto mb-9 space-y-2.5">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-neutral-950">
+            <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111F17]">
               {isPreview
                 ? "Laboratorio, producto y aplicación real"
                 : "Galería Visual HydraTerra®"}
@@ -162,11 +162,33 @@ export default function SuperGallery({ variant = "section" }) {
           </ScrollReveal>
         )}
 
-        {/* Centered Rectangular Filter Tabs (Nature Vista 00:28–00:34) */}
+        {/* Centered Filter Tabs with Arrow-Key Navigation */}
         <ScrollReveal delay={0.04}>
           <div
             role="tablist"
             aria-label="Filtrar galería por categoría"
+            onKeyDown={(e) => {
+              const visibleCats = GALLERY_CATEGORIES.filter(
+                (c) => c.id === "all" || (counts[c.id] || 0) > 0
+              );
+              const idx = visibleCats.findIndex((c) => c.id === activeCategory);
+              if (idx < 0) return;
+              if (e.key === "ArrowRight") {
+                e.preventDefault();
+                setActiveCategory(visibleCats[(idx + 1) % visibleCats.length].id);
+              } else if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                setActiveCategory(
+                  visibleCats[(idx - 1 + visibleCats.length) % visibleCats.length].id
+                );
+              } else if (e.key === "Home") {
+                e.preventDefault();
+                setActiveCategory(visibleCats[0].id);
+              } else if (e.key === "End") {
+                e.preventDefault();
+                setActiveCategory(visibleCats[visibleCats.length - 1].id);
+              }
+            }}
             className="flex flex-wrap items-center justify-center gap-2.5 mb-10"
           >
             {GALLERY_CATEGORIES.map((cat) => {
@@ -181,14 +203,14 @@ export default function SuperGallery({ variant = "section" }) {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveCategory(cat.id)}
-                  className={`inline-flex items-center gap-2 px-4 py-2 rounded text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${isSelected
-                      ? "bg-[#5BAE38] border-[#5BAE38] text-white shadow-sm"
-                      : "bg-white/70 border-[#5BAE38]/25 text-neutral-700 hover:border-[#5BAE38] hover:text-[#3B7D20]"
+                  className={`inline-flex items-center gap-2 px-4 py-2 rounded-md text-xs sm:text-sm font-semibold transition-all cursor-pointer border ${isSelected
+                      ? "bg-[#2F742C] border-[#2F742C] text-white shadow-sm"
+                      : "bg-white/85 border-[#C6DEC9] text-[#34443A] hover:border-[#1F6332] hover:text-[#2F742C]"
                     }`}
                 >
                   <span>{cat.label}</span>
                   <span
-                    className={`text-[11px] ${isSelected ? "text-white/85" : "text-neutral-500"
+                    className={`text-xs ${isSelected ? "text-[#D2F8C6]" : "text-[#54655A]"
                       }`}
                   >
                     ({count})
@@ -224,7 +246,7 @@ export default function SuperGallery({ variant = "section" }) {
           <div className="text-center mt-11">
             <Link
               href="/galeria"
-              className="inline-flex items-center gap-2 bg-[#5BAE38] hover:bg-[#4B972C] text-white font-bold text-sm px-7 py-3.5 rounded transition-colors shadow-sm"
+              className="inline-flex items-center gap-2 btn-brand-gradient text-white font-semibold text-sm px-7 py-3.5 rounded-md shadow-sm"
             >
               <span>Explorar las {VISUAL_GALLERY_ITEMS.length} piezas en Galería</span>
               <ArrowRight className="w-4 h-4" />

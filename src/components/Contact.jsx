@@ -204,7 +204,7 @@ export default function Contact() {
   return (
     <section
       id="contacto"
-      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#F9FBF8] overflow-hidden"
+      className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[#F7F9F7] border-t border-[#DDE5DF] overflow-clip"
     >
       <FloatingCutout
         src="/media/cutouts/cutout-cuchara-granulos.webp"
@@ -215,7 +215,7 @@ export default function Contact() {
       />
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-          {/* Left Column: Sprout Eyebrow, Heading & Potted Plant Cutout */}
+          {/* Left Column: Heading & Cutout */}
           <motion.div
             initial={{ opacity: 0, y: 15 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -223,16 +223,18 @@ export default function Contact() {
             transition={{ duration: 0.5 }}
             className="md:col-span-5 space-y-4"
           >
-
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1F6332]">
+              Asesoría directa
+            </p>
             <h2
               id="contacto-heading"
-              className="font-display text-3xl sm:text-4xl font-extrabold text-neutral-950"
+              className="font-display text-3xl sm:text-4xl font-bold text-[#111F17]"
             >
               Contáctanos
             </h2>
 
-            <p className="text-sm text-neutral-600 leading-relaxed">
-              Déjanos tus datos y un especialista de nuestro equipo técnico te contactará a la brevedad para resolver tus dudas o coordinar tu pedido.
+            <p className="text-base text-[#425247] leading-relaxed">
+              Déjanos tus datos y un especialista de nuestro equipo técnico te contactará en menos de 24 horas hábiles para resolver dudas o coordinar tu pedido.
             </p>
 
             <div className="pt-2 flex flex-col items-center md:items-start">
@@ -262,7 +264,7 @@ export default function Contact() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="md:col-span-7 bg-white p-6 sm:p-8 rounded-md border border-neutral-200/80 shadow-sm"
+            className="md:col-span-7 bg-white p-6 sm:p-8 rounded-lg border border-[#DDE5DF] shadow-sm"
           >
             <form
               ref={formRef}
@@ -280,7 +282,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-name"
-                  className="block text-xs sm:text-sm font-bold text-[#3F8230] mb-1"
+                  className="block text-xs font-semibold text-[#2F742C] mb-1.5"
                 >
                   Nombre y Apellido <span aria-hidden="true">*</span>
                 </label>
@@ -297,7 +299,7 @@ export default function Contact() {
                     setFormData({ ...formData, name: e.target.value })
                   }
                   placeholder="Ej. María González"
-                  className="contact-field-control w-full min-h-12 bg-neutral-50 border border-neutral-300 text-neutral-950 placeholder-neutral-400 text-sm font-medium px-4 py-3 rounded focus:bg-white focus:border-[#58A646] transition-colors"
+                  className="contact-field-control w-full min-h-12 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] text-sm font-medium px-4 py-3 rounded-md focus:bg-white focus:border-[#1F6332] transition-colors"
                 />
                 <p
                   id="contact-name-error"
@@ -313,7 +315,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-email"
-                  className="block text-xs sm:text-sm font-bold text-[#3F8230] mb-1"
+                  className="block text-xs font-semibold text-[#2F742C] mb-1.5"
                 >
                   Correo electrónico <span aria-hidden="true">*</span>
                 </label>
@@ -333,7 +335,7 @@ export default function Contact() {
                     setFormData({ ...formData, email: e.target.value })
                   }
                   placeholder="ejemplo@correo.cl"
-                  className="contact-field-control w-full min-h-12 bg-neutral-50 border border-neutral-300 text-neutral-950 placeholder-neutral-400 text-sm font-medium px-4 py-3 rounded focus:bg-white focus:border-[#58A646] transition-colors"
+                  className="contact-field-control w-full min-h-12 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] text-sm font-medium px-4 py-3 rounded-md focus:bg-white focus:border-[#1F6332] transition-colors"
                 />
                 <p
                   id="contact-email-error"
@@ -351,7 +353,7 @@ export default function Contact() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-xs sm:text-sm font-bold text-[#3F8230] mb-1"
+                  className="block text-xs font-semibold text-[#2F742C] mb-1.5"
                 >
                   Mensaje / Tipo de cultivo o consulta <span aria-hidden="true">*</span>
                 </label>
@@ -367,7 +369,7 @@ export default function Contact() {
                     setFormData({ ...formData, message: e.target.value })
                   }
                   placeholder="Cuéntanos sobre tu cultivo, hectáreas o consulta"
-                  className="contact-field-control w-full min-h-24 bg-neutral-50 border border-neutral-300 text-neutral-950 placeholder-neutral-400 text-sm font-medium px-4 py-3 rounded focus:bg-white focus:border-[#58A646] transition-colors resize-y"
+                  className="contact-field-control w-full min-h-24 bg-[#F7F9F7] border border-[#CFD9D2] text-[#111F17] placeholder-[#6B7D72] text-sm font-medium px-4 py-3 rounded-md focus:bg-white focus:border-[#1F6332] transition-colors resize-y"
                 />
                 <p
                   id="contact-message-error"
@@ -384,7 +386,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="btn-brand-gradient text-white font-bold text-sm px-7 py-3 min-h-11 rounded cursor-pointer disabled:opacity-75 inline-flex items-center gap-2 shadow-sm"
+                  className="btn-brand-gradient text-white font-semibold text-sm px-7 py-3 min-h-11 rounded-md cursor-pointer disabled:opacity-75 inline-flex items-center gap-2 shadow-sm"
                 >
                   <span>{isSubmitting ? "Enviando..." : "Enviar consulta"}</span>
                 </button>
@@ -395,9 +397,9 @@ export default function Contact() {
                   href={`${companyInfo.whatsappUrl}?text=${encodeURIComponent("Hola Andes GreenTech, quiero consultar por HydraTerra®.")}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-neutral-100 hover:bg-neutral-200 text-neutral-900 font-semibold text-sm px-5 py-3 min-h-11 rounded transition-colors inline-flex items-center gap-2"
+                  className="text-sm font-semibold text-[#1F6332] hover:text-[#2F742C] hover:underline px-2 py-2 transition-colors inline-flex items-center gap-1"
                 >
-                  <span>WhatsApp Técnico</span>
+                  <span>WhatsApp Técnico →</span>
                 </a>
 
                 <div role="status" aria-live="polite" className="min-h-6 w-full">
@@ -407,7 +409,7 @@ export default function Contact() {
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 10 }}
-                        className="text-xs sm:text-sm font-bold text-[#3F8230] inline-flex items-center gap-1.5"
+                        className="text-sm font-semibold text-[#1F6332] inline-flex items-center gap-1.5"
                       >
                         <span>¡Mensaje enviado con éxito! Te responderemos en menos de 24 horas hábiles.</span>
                       </motion.span>
@@ -417,7 +419,7 @@ export default function Contact() {
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         exit={{ opacity: 0, x: 10 }}
-                        className="text-xs sm:text-sm font-bold text-[#b3261e] inline-flex items-center gap-1.5"
+                        className="text-sm font-semibold text-[#b3261e] inline-flex items-center gap-1.5"
                       >
                         <span>{submitError}</span>
                       </motion.span>

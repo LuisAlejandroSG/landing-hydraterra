@@ -75,7 +75,7 @@ export default function HowToUseInteractive() {
   return (
     <section
       id="como-se-usa"
-      className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white overflow-hidden scroll-mt-18"
+      className="relative py-16 sm:py-22 px-4 sm:px-6 lg:px-8 bg-[#5BAE38] text-white overflow-clip scroll-mt-18"
     >
       <div className="relative z-10 max-w-7xl mx-auto space-y-12">
         <ScrollReveal className="space-y-2 max-w-2xl">
