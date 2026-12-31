@@ -514,10 +514,7 @@ export default function AgronomicTrialsExplorer() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                     {/* Left: Clear human-friendly copy + 2 big numbers */}
                     <div className="lg:col-span-6 space-y-5">
-                      <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#EAF4EC] border border-[#C6DEC9] text-[#2F742C] text-xs font-semibold">
-                        <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                        <span>{slide.badge}</span>
-                      </div>
+
 
                       <h4 className="font-display text-2xl sm:text-3xl font-bold text-[#111F17] leading-tight">
                         {slide.headline}

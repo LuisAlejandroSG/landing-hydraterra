@@ -30,6 +30,7 @@ import RequestCallbackButton from "@/components/RequestCallbackButton";
 import { PRESS_MILESTONES } from "@/data/pressData";
 import { OrganicWaveDivider } from "@/components/OrganicWaves";
 import HeroCarousel from "@/components/HeroCarousel";
+import WhatIsIt from "@/components/WhatIsIt";
 import ProductComparison from "@/components/ProductComparison";
 import SectorCarousel from "@/components/SectorCarousel";
 import SuperGallery from "@/components/SuperGallery";
@@ -292,31 +293,13 @@ export default function CorporateHomeClient() {
                     aria-label={AVONNI_DOCUMENTARY_VIDEO.title}
                   />
                 </div>
-                <div className="lg:col-span-5 p-6 sm:p-8 space-y-4">
-                  <span className="inline-block text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F8C6]">
-                    {AVONNI_DOCUMENTARY_VIDEO.eyebrow}
-                  </span>
-                  <h3 className="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
+                <div className="lg:col-span-5 p-7 sm:p-10 space-y-4">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold text-white leading-snug">
                     {AVONNI_DOCUMENTARY_VIDEO.speaker} explica cómo nace HydraTerra®
                   </h3>
-                  <p className="text-sm text-[#D7E8DD] leading-relaxed">
+                  <p className="text-base text-[#E2EFE6] leading-relaxed">
                     {AVONNI_DOCUMENTARY_VIDEO.subtitle}
                   </p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-                    {AVONNI_DOCUMENTARY_VIDEO.highlights.slice(0, 2).map((hl) => (
-                      <div
-                        key={hl.label}
-                        className="interactive-callout-dark bg-white/[0.08] border border-white/15 rounded-md p-3.5 space-y-1"
-                      >
-                        <span className="block text-xs font-semibold uppercase tracking-wider text-[#D2F8C6]">
-                          {hl.label}
-                        </span>
-                        <p className="text-xs text-[#DFECE3] leading-relaxed">
-                          {hl.text}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
             </div>
@@ -324,9 +307,12 @@ export default function CorporateHomeClient() {
         </div>
       </section>
 
-      {/* 3. HYDRATERRA VS. BIOSHIELD, COMPARADOS */}
+      {/* 3. LA SOLUCIÓN: QUÉ ES HYDRATERRA®, 4 MECANISMOS, CÓMO SE APLICA Y ASISTENTE IA */}
+      <WhatIsIt eyebrow="La solución" dosageHref="/hydraterra#usos-y-dosis" />
+
+      {/* 4. HYDRATERRA VS. BIOSHIELD, COMPARADOS */}
       <OrganicWaveDivider
-        topColor="#F7F9F7"
+        topColor="#FFFFFF"
         bottomColor="#2F742C"
         accentColor="#DDA83F"
       />

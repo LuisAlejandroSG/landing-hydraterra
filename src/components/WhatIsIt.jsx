@@ -99,7 +99,10 @@ const AI_CASE_PROMPTS = [
   "Tengo un vivero: ¿uso HydraTerra® o BioShield?",
 ];
 
-export default function WhatIsIt() {
+export default function WhatIsIt({
+  eyebrow = "",
+  dosageHref = "#usos-y-dosis",
+}) {
   const [selectedStep, setSelectedStep] = useState(0);
 
   const openAiAssistant = (prefill) => {
@@ -152,6 +155,11 @@ export default function WhatIsIt() {
             className="lg:col-span-6 space-y-6"
           >
             <div className="space-y-3">
+              {eyebrow && (
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#2F742C]">
+                  {eyebrow}
+                </p>
+              )}
               <h2 className="font-display text-3xl sm:text-4xl font-bold text-[#111F17] leading-tight">
                 ¿Qué es HydraTerra®?
               </h2>
@@ -224,7 +232,7 @@ export default function WhatIsIt() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="#usos-y-dosis"
+                href={dosageHref}
                 className="inline-flex items-center justify-center border border-[#CBD6CE] hover:border-[#1F6332] text-[#2F742C] hover:text-[#1F6332] font-semibold text-sm px-5 py-3 rounded-md transition-colors"
               >
                 Ver usos y dosis
@@ -247,14 +255,7 @@ export default function WhatIsIt() {
                 Cómo actúa en el suelo, paso a paso
               </h3>
             </div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-              <span className="px-3 py-1.5 rounded-full bg-[#EAF4EC] border border-[#C6DEC9] text-[#2F742C]">
-                HydraTerra®: hasta ~30 días entre riegos
-              </span>
-              <span className="px-3 py-1.5 rounded-full bg-white border border-[#DDE5DF] text-[#34443A]">
-                BioShield: hasta ~70 días en sustrato
-              </span>
-            </div>
+
           </ScrollReveal>
 
           <div className="relative">
@@ -323,11 +324,10 @@ export default function WhatIsIt() {
                   <article
                     onMouseEnter={() => setSelectedStep(idx)}
                     onClick={() => setSelectedStep(idx)}
-                    className={`interactive-card h-full rounded-xl overflow-hidden flex flex-col border transition-colors ${
-                      isSelected
-                        ? "bg-white border-[#2F742C] shadow-md"
-                        : "bg-[#F7F9F7] border-[#DDE5DF] shadow-2xs"
-                    }`}
+                    className={`interactive-card h-full rounded-xl overflow-hidden flex flex-col border transition-colors ${isSelected
+                      ? "bg-white border-[#2F742C] shadow-md"
+                      : "bg-[#F7F9F7] border-[#DDE5DF] shadow-2xs"
+                      }`}
                   >
                     <div className="relative aspect-[4/3] overflow-hidden bg-[#EAF4EC]">
                       <img
@@ -366,10 +366,7 @@ export default function WhatIsIt() {
             <div className="interactive-card-dark bg-[#2F742C] text-white rounded-xl p-6 sm:p-8 border border-[#3F8A3B] shadow-lg">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
                 <div className="lg:col-span-7 space-y-3">
-                  <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#D2F8C6]">
-                    <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-                    <span>Asistente Técnico IA · Guía para tu caso</span>
-                  </div>
+
                   <h4 className="font-display text-xl sm:text-2xl font-bold text-white leading-snug">
                     ¿Quieres saber cómo aplicarlo exactamente en tu planta o cultivo?
                   </h4>

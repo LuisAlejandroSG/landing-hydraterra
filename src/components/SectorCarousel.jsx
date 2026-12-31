@@ -374,9 +374,7 @@ export default function SectorCarousel({ items = [] }) {
           aria-label="Sectores de aplicación"
           className="sector-carousel-track pb-2"
         >
-          {items.map((app, idx) => {
-            const Icon = app.icon;
-            return (
+          {items.map((app, idx) => (
               <article
                 key={app.id}
                 role="group"
@@ -385,8 +383,8 @@ export default function SectorCarousel({ items = [] }) {
                 className="sector-carousel-slide bg-[#F7F9F7] border border-[#DDE5DF] rounded-xl p-5 sm:p-8 lg:p-10 shadow-2xs"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                  {/* Left: Editorial Photo + Dose Badge */}
-                  <div className="lg:col-span-5 relative sm:pr-5">
+                  {/* Left: Clean Unobstructed Editorial Photo */}
+                  <div className="lg:col-span-5">
                     <div className="interactive-media rounded-lg overflow-hidden aspect-[4/3.3] bg-white border border-[#DDE5DF] shadow-md">
                       <img
                         src={app.img}
@@ -398,23 +396,10 @@ export default function SectorCarousel({ items = [] }) {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="interactive-callout-dark mt-3 sm:mt-0 sm:absolute sm:top-1/2 sm:-translate-y-1/2 sm:right-0 bg-[#2F742C] text-white px-5 py-3.5 rounded-lg shadow-lg border border-white/18 max-w-[225px]">
-                      <span className="block font-display text-sm sm:text-base font-bold leading-tight">
-                        {app.title}
-                      </span>
-                      <span className="block text-xs text-[#D2F8C6] font-medium mt-1">
-                        {app.badgeLabel}
-                      </span>
-                    </div>
                   </div>
 
                   {/* Right: Details + Checklist + CTA */}
                   <div className="lg:col-span-7 space-y-5">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md bg-[#EAF4EC] border border-[#C6DEC9] text-[#2F742C] text-xs font-semibold">
-                      <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                      <span>{app.title}</span>
-                    </div>
-
                     <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#111F17] leading-tight">
                       {app.headline}
                     </h3>
@@ -461,8 +446,7 @@ export default function SectorCarousel({ items = [] }) {
                   </div>
                 </div>
               </article>
-            );
-          })}
+            ))}
         </div>
 
         {/* Polite live status announcement for assistive technology */}

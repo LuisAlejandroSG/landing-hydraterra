@@ -108,9 +108,7 @@ export default function HeroCarousel() {
       {/* Fixed Editorial Hero Content */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl space-y-5">
-          <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#B7F29E]">
-            Andes GreenTech · Premio Avonni 2026
-          </p>
+
 
           <h1
             id="contenido-principal"
